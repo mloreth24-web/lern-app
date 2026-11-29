@@ -1,0 +1,251 @@
+/* =========================================================
+   Aussehen der Lern-App
+   Farben kannst du oben bei :root ganz leicht ändern.
+   ========================================================= */
+:root {
+  --lila: #6c5ce7;
+  --lila-dunkel: #5443d6;
+  --lila-hell: #efecff;
+  --gruen: #00a884;
+  --gruen-hell: #e2f8f1;
+  --rot: #e5604a;
+  --rot-hell: #fdecea;
+  --orange: #ff9f43;
+  --text: #2d3142;
+  --text-leise: #6b7083;
+  --karte: #ffffff;
+  --rand: #e4e0f5;
+  --radius: 22px;
+  --schatten: 0 8px 24px rgba(76, 60, 180, 0.10);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #efeaff 0%, #e4f6f1 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Abstand zu Notch, Rundungen und Home-Leiste am iPhone */
+  padding:
+    calc(env(safe-area-inset-top) + 14px)
+    calc(env(safe-area-inset-right) + 16px)
+    calc(env(safe-area-inset-bottom) + 28px)
+    calc(env(safe-area-inset-left) + 16px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app { max-width: 680px; margin: 0 auto; }
+
+button {
+  font: inherit; color: inherit; border: 0; background: none;
+  cursor: pointer; touch-action: manipulation;
+}
+button:disabled { cursor: default; }
+
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.2rem; }
+sup { font-size: 0.7em; line-height: 0; }
+
+.laden { text-align: center; padding: 40vh 0; color: var(--text-leise); }
+
+.karte {
+  background: var(--karte);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Startbildschirm ---------- */
+.kopf {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin: 8px 0 22px;
+}
+.kopf p { color: var(--text-leise); margin-top: 4px; }
+.punkte-badge {
+  background: var(--karte); border-radius: 999px; padding: 10px 16px;
+  font-weight: 700; box-shadow: var(--schatten); white-space: nowrap;
+}
+
+.fach h2 { margin: 6px 4px 12px; }
+.themen { display: grid; gap: 14px; margin-bottom: 26px; }
+@media (min-width: 640px) { .themen { grid-template-columns: 1fr 1fr; } }
+
+.thema-karte {
+  display: block; width: 100%; text-align: left;
+  background: var(--karte); border-radius: var(--radius); box-shadow: var(--schatten);
+  padding: 18px; border-left: 7px solid var(--farbe, var(--lila));
+  transition: transform .12s ease;
+}
+.thema-karte:active { transform: scale(0.97); }
+.thema-oben { display: flex; align-items: center; gap: 14px; }
+.thema-icon {
+  font-size: 1.8rem; width: 54px; height: 54px; flex-shrink: 0;
+  display: grid; place-items: center; border-radius: 16px; background: var(--lila-hell);
+}
+.thema-name { font-weight: 700; font-size: 1.08rem; }
+.thema-meta { color: var(--text-leise); font-size: 0.88rem; margin-top: 3px; }
+.balken { height: 10px; background: #eeebf8; border-radius: 99px; overflow: hidden; margin-top: 14px; }
+.balken > div {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--farbe, var(--lila)), var(--gruen));
+  transition: width .4s ease;
+}
+
+.fuss { text-align: center; margin-top: 10px; }
+.link-knopf { color: var(--text-leise); text-decoration: underline; padding: 12px; font-size: 0.9rem; }
+
+/* ---------- Knöpfe ---------- */
+.haupt {
+  display: block; width: 100%; min-height: 56px; border-radius: 16px;
+  background: var(--lila); color: #fff; font-weight: 700; font-size: 1.08rem;
+  box-shadow: 0 5px 0 var(--lila-dunkel); transition: transform .08s, box-shadow .08s;
+}
+.haupt:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lila-dunkel); }
+.zweit {
+  display: block; width: 100%; min-height: 52px; border-radius: 16px;
+  background: var(--lila-hell); color: var(--lila-dunkel); font-weight: 700; margin-top: 12px;
+}
+.leiste { margin-bottom: 12px; }
+.zurueck { padding: 10px 6px; font-weight: 600; color: var(--lila-dunkel); font-size: 1.05rem; }
+
+/* ---------- Stufenwahl ---------- */
+.thema-titel { text-align: center; }
+.gross-icon { font-size: 3.2rem; margin-bottom: 6px; }
+.statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 4px; }
+.statistik div { background: var(--lila-hell); border-radius: 14px; padding: 10px 4px; text-align: center; }
+.statistik strong { display: block; font-size: 1.25rem; }
+.statistik span { font-size: 0.78rem; color: var(--text-leise); }
+
+.stufen { display: grid; gap: 12px; margin-top: 14px; }
+.stufe-knopf {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 64px; padding: 0 18px; border-radius: 16px;
+  background: var(--karte); border: 2px solid var(--rand); font-weight: 700; font-size: 1.05rem;
+  transition: transform .1s;
+}
+.stufe-knopf:active { transform: scale(0.97); }
+.stufe-knopf small { font-weight: 500; color: var(--text-leise); }
+.stufe-knopf:disabled { opacity: .45; }
+.stufe-knopf.gemischt { background: var(--lila-hell); border-color: transparent; }
+
+.hinweis { border-radius: 14px; padding: 12px 14px; margin-top: 14px; font-size: 0.9rem; line-height: 1.45; }
+.hinweis.warnung { background: #fff4e0; color: #8a5300; }
+.hinweis.fehler  { background: var(--rot-hell); color: #9b2c1b; }
+.hinweis ul { padding-left: 18px; margin-top: 6px; }
+
+/* ---------- Quiz ---------- */
+.quiz-leiste { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.abbrechen {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--karte);
+  box-shadow: var(--schatten); font-size: 1.1rem; flex-shrink: 0;
+}
+.fortschritt { flex: 1; height: 14px; background: #fff; border-radius: 99px; overflow: hidden; }
+.fortschritt > div { height: 100%; background: linear-gradient(90deg, var(--lila), var(--gruen)); transition: width .35s; }
+.punkte-anzeige { font-weight: 800; white-space: nowrap; }
+.punkte-anzeige.hupf { animation: hupf .45s ease; }
+@keyframes hupf { 40% { transform: scale(1.35); color: var(--gruen); } }
+
+.serie {
+  text-align: center; font-weight: 800; color: #d35400; margin-bottom: 10px;
+  animation: hupf .5s ease;
+}
+.frage-meta { color: var(--text-leise); font-size: 0.88rem; margin-bottom: 10px; }
+.frage-text { font-size: 1.3rem; line-height: 1.45; margin-bottom: 20px; font-weight: 700; }
+
+.optionen { display: grid; gap: 12px; }
+.option {
+  min-height: 58px; padding: 12px 16px; border-radius: 16px; text-align: left;
+  background: var(--karte); border: 2px solid var(--rand); font-size: 1.1rem; font-weight: 600;
+  transition: transform .1s, background .2s, border-color .2s;
+}
+.option:active:not(:disabled) { transform: scale(0.97); }
+.option.richtig { background: var(--gruen-hell); border-color: var(--gruen); }
+.option.falsch  { background: var(--rot-hell); border-color: var(--rot); }
+.option:disabled:not(.richtig):not(.falsch) { opacity: .55; }
+
+.eingabe {
+  width: 100%; min-height: 60px; border-radius: 16px; border: 2px solid var(--rand);
+  font: inherit; font-size: 1.35rem; text-align: center; padding: 0 12px; outline: none;
+  -webkit-appearance: none; appearance: none; background: #fbfaff;
+}
+.eingabe:focus { border-color: var(--lila); }
+.eingabe.richtig { border-color: var(--gruen); background: var(--gruen-hell); }
+.eingabe.falsch  { border-color: var(--rot); background: var(--rot-hell); }
+.eingabe.wackel { animation: wackel .35s; }
+@keyframes wackel { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+.tasten { display: flex; gap: 8px; margin: 12px 0 16px; }
+.tasten button {
+  flex: 1; min-height: 48px; border-radius: 12px; background: var(--lila-hell);
+  font-size: 1.25rem; font-weight: 700; color: var(--lila-dunkel);
+}
+.tasten button:active { background: #ddd7ff; }
+
+.feedback { border-radius: 18px; padding: 18px; margin-top: 20px; animation: rein .3s ease; }
+@keyframes rein { from { opacity: 0; transform: translateY(12px); } }
+.feedback.richtig { background: var(--gruen-hell); }
+.feedback.falsch  { background: var(--rot-hell); }
+.feedback-titel { font-size: 1.25rem; font-weight: 800; }
+.feedback.richtig .feedback-titel { color: #007a60; }
+.feedback.falsch  .feedback-titel { color: #b23a26; }
+.bonus { font-weight: 700; color: #d35400; margin-top: 4px; }
+.loesung { margin-top: 8px; }
+.erklaerung { background: rgba(255,255,255,.75); border-radius: 12px; padding: 12px 14px; margin: 14px 0 16px; line-height: 1.55; }
+
+[hidden] { display: none !important; }
+
+/* Tipp */
+.tipp-knopf {
+  display: block; margin: -6px 0 18px; padding: 10px 16px; border-radius: 999px;
+  background: #fff6d9; color: #8a5a00; font-weight: 700; font-size: 0.98rem;
+}
+.tipp-knopf small { font-weight: 500; opacity: .8; }
+.tipp-knopf:active { transform: scale(0.96); }
+.tipp-box {
+  background: #fff6d9; color: #5c3d00; border-radius: 14px; padding: 12px 14px;
+  margin: -6px 0 18px; line-height: 1.5; animation: rein .3s ease;
+}
+
+/* Lösungsschritte */
+.schritte { margin: 8px 0 0; padding-left: 0; list-style: none; counter-reset: schritt; }
+.schritte li {
+  counter-increment: schritt; position: relative; padding: 6px 0 6px 38px; line-height: 1.5;
+  animation: rein .3s ease;
+}
+.schritte li::before {
+  content: counter(schritt); position: absolute; left: 0; top: 5px;
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--lila); color: #fff; font-size: 0.82rem; font-weight: 800;
+}
+.feedback.richtig .schritte li::before { background: var(--gruen); }
+
+.fehler-box {
+  background: #fff4e0; color: #6b4000; border-radius: 12px; padding: 12px 14px;
+  margin: -4px 0 16px; line-height: 1.5; animation: rein .3s ease;
+}
+.fehler-box p + p { margin-top: 8px; }
+.alle-zeigen { display: block; margin: 6px auto 0; }
+
+/* ---------- Ergebnis ---------- */
+.ergebnis { text-align: center; }
+.ergebnis .gross-icon { font-size: 4rem; }
+.ergebnis p { color: var(--text-leise); margin-top: 8px; line-height: 1.45; }
+.rekord {
+  display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 999px;
+  background: linear-gradient(90deg, #ffd166, #ff9f43); color: #5a3200; font-weight: 800;
+  animation: hupf .6s ease 2;
+}
+
+/* Konfetti bei neuem Highscore */
+.konfetti { position: fixed; top: -40px; font-size: 1.6rem; pointer-events: none; z-index: 10;
+  animation: fallen linear forwards; }
+@keyframes fallen { to { transform: translateY(110vh) rotate(540deg); opacity: .7; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .konfetti { display: none; }
+}
