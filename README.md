@@ -10,7 +10,8 @@ Eine Quiz-App zum Lernen – läuft im Browser auf iPhone, iPad und PC und läss
 
 - **Kein Login, keine Datenbank, keine Analytics, keine Werbung, keine externen Schriften oder Dienste.**
 - Der **Vorname** wird beim ersten Start abgefragt (freiwillig) und steht nirgends im Code – nur auf dem Gerät.
-- Das **Datum der nächsten Mathe-Arbeit** wird genauso nur auf dem Gerät gespeichert.
+- Die **Daten der nächsten Mathe- und Englisch-Arbeit** werden genauso nur auf dem Gerät gespeichert.
+- Auch die **eigenen Texte** aus dem Englisch-Schreibtrainer und die gewussten **Vokabelkarten** bleiben nur auf dem Gerät.
 - Punkte, Highscores, Tagesziele, Themen-Stand und Fortschritt liegen nur im **localStorage des Browsers** auf dem jeweiligen Gerät (Schlüssel `lernapp-spielstand-v1`). Sie werden nie gesendet.
 - Die App lädt ausschließlich ihre eigenen Dateien (HTML, CSS, JS, Icons, Fragen-JSON). Das wird doppelt abgesichert:
   1. Eine **Content-Security-Policy** in `index.html` verbietet dem Browser jede Verbindung zu fremden Servern.
@@ -33,10 +34,12 @@ Lern-App/
 ├── icons/              App-Icons
 └── data/
     ├── faecher.json    Liste aller Fächer und Themen
-    └── mathe/
-        ├── potenzen.json
-        ├── potenzfunktionen.json
-        └── nullstellen.json
+    ├── mathe/          Mathe-Themen (Potenzen, Funktionen …)
+    └── englisch/       Lektüre „The Absolutely True Diary of a Part-Time Indian“
+        ├── kapitel-01-05.json   Quiz (auch -06-10, -11-15)
+        ├── figurenvergleich.json  Schreibtrainer
+        ├── tagebuch.json        Schreibtrainer
+        └── vokabeln.json        Karteikarten
 ```
 
 **Du musst normalerweise nur in `data/` etwas ändern**, um neue Fragen oder Fächer hinzuzufügen.
@@ -109,6 +112,8 @@ Lern-App/
 | `erklaerung` | Ältere Schreibweise statt `schritte`: ein Text, bei dem jede Zeile (`\n`) als ein Schritt gilt. Funktioniert weiterhin. |
 | `tastatur` | Optional, nur bei `eingabe`: `"text"` zeigt die normale Tastatur statt der Zahlentastatur (z. B. wenn die Antwort ein Wort ist). |
 | `mischen` | Optional, nur bei `auswahl`: `false`, wenn die Optionen in deiner Reihenfolge bleiben sollen. |
+| `kapitel` | Optional: Kapitelnummer einer Lektüre. Wird über der Frage als „📖 Chapter 3“ angezeigt. |
+| `pruefen` | Optional: eine Notiz für uns („mit dem Buch abgleichen …“). Die App zeigt sie nicht an. |
 
 ### Kleine Schreib-Tricks
 
@@ -160,6 +165,52 @@ Keine Sorge: Wenn etwas nicht stimmt, zeigt die App beim Thema eine Meldung an, 
    (Das kommt in die Liste `"faecher": [ ... ]` – mit Komma hinter dem vorherigen Fach!)
 
 Fertig – beim nächsten Öffnen erscheint das neue Fach.
+
+### Andere Themen-Arten: Karteikarten und Schreibtrainer
+
+Neben dem Quiz kennt die App zwei weitere Arten. Man erkennt sie am Feld `"art"` ganz oben in der Datei.
+
+**Karteikarten** (`"art": "karten"`) – vorne das Wort, hinten die Übersetzung. Antippen dreht die Karte um, „Gewusst“ merkt sie sich, „Nochmal“ legt sie ein paar Karten weiter nach hinten.
+```json
+{
+  "art": "karten",
+  "sprachen": ["English", "Deutsch"],
+  "karten": [
+    { "id": "v01", "kapitel": 1, "vorne": "reservation", "hinten": "Reservat", "beispiel": "Junior lives on a reservation." }
+  ]
+}
+```
+Mit `kapitel` gibt es automatisch Filter wie „Ch. 1–5“. `kapitel: 0` heißt: allgemeines Wort, nur unter „Alle“.
+
+**Schreibtrainer** (`"art": "schreiben"`) – Aufgabe, Hilfen, nützliche Wendungen, eine Sortier-Übung, ein Textfeld (speichert automatisch nur auf dem Gerät), eine Checkliste zum Abhaken und eine Musterlösung.
+```json
+{
+  "art": "schreiben",
+  "einleitung": "Kurzer Text über der Aufgabenliste",
+  "aufgaben": [
+    {
+      "id": "tagebuch-1",
+      "titel": "My first day",
+      "auftrag": "Write a diary entry …",
+      "hilfen": ["Leitfrage 1", "Leitfrage 2"],
+      "wendungen": [{ "en": "Dear Diary, …", "de": "Liebes Tagebuch, …" }],
+      "sortieren": {
+        "titel": "Who is it?",
+        "anleitung": "Tippe an, wer passt.",
+        "spalten": ["Junior", "Rowdy", "both"],
+        "karten": [{ "text": "loves comics", "spalte": "both", "warum": "Begründung" }]
+      },
+      "checkliste": ["Punkt 1", "Punkt 2"],
+      "woerter": "150–200",
+      "musterHinweis": "Erst selbst schreiben!",
+      "muster": "Absatz 1\n\nAbsatz 2"
+    }
+  ]
+}
+```
+`sortieren` ist optional. In `muster` und `auftrag` trennt eine Leerzeile (`\n\n`) die Absätze. Eine Aufgabe gilt als erledigt, wenn der Text mindestens 20 Wörter hat und alle Haken gesetzt sind.
+
+> 📅 Einen Countdown gibt es für Mathe und Englisch. Die smarte Tagesmission wählt nur Mathe-Aufgaben aus, aber jede beantwortete Quizfrage, auch in Englisch, zählt fürs Tagesziel.
 
 ---
 
@@ -221,7 +272,7 @@ Die Werte kannst du ganz oben in `app.js` ändern (z. B. `FRAGEN_PRO_RUNDE`, ode
 ## 📅 Lernplan bis zur Klassenarbeit
 
 - **Datum der Arbeit:** wird beim ersten Start gefragt und lässt sich über das ⚙️-Zahnrad ändern. Es steht nur auf dem Gerät, nie im Code.
-- **Countdown:** „Noch X Tage bis zur Mathe-Arbeit“. Am Tag selbst kommt ein Mutmacher, danach kann man das nächste Datum eintragen.
+- **Countdown:** „Noch X Tage bis zur Mathe-Arbeit“ und daneben (auf dem iPhone darunter) „… bis zur Englisch-Arbeit“. Jedes Fach hat sein eigenes Datum, einzutragen über den Countdown oder das Zahnrad. Am Tag selbst kommt ein Mutmacher, danach kann man das nächste Datum eintragen. Weitere Fächer bekommen einen Countdown über die Liste `ARBEITEN` in `app.js`.
 - **Tagesziel:** 10 Aufgaben pro Tag (`TAGESZIEL`). Jede beantwortete Frage zählt, egal in welchem Modus. Ist das Ziel erreicht, gibt es Konfetti; alles danach zählt als Bonus.
 - **Serie:** wie viele Tage am Stück das Tagesziel geschafft wurde.
 - **Themen-Stand:** aus den letzten 20 Antworten pro Thema: ✅ *sitzt* (über 80 %), 🟡 *fast* (50–80 %), 🔴 *noch üben* (unter 50 %). Unter 5 Antworten steht dort ✨ *neu*.

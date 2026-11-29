@@ -1,0 +1,193 @@
+{
+  "art": "schreiben",
+  "einleitung": "Compare Junior with the most important people in his life – and think about his big decision. First sort the cards, then write your own text. Your text is saved only on this device.",
+  "aufgaben": [
+    {
+      "id": "vergleich-rowdy",
+      "titel": "Junior vs. Rowdy 🥊",
+      "auftrag": "Compare Junior and Rowdy (chapters 1–15).\n\nDescribe how they are different and what they have in common. Explain why their friendship breaks when Junior goes to Reardan.",
+      "hilfen": [
+        "Appearance and body: Who is weak, who is strong?",
+        "Family: What is home like for each of them?",
+        "Hobbies: cartoons, comics, basketball …",
+        "How do they deal with feelings? (crying vs. fighting)",
+        "Chapter 7: What happens when Junior tells Rowdy about Reardan?",
+        "Chapter 14: Is there still hope for their friendship?"
+      ],
+      "sortieren": {
+        "titel": "Who is it?",
+        "anleitung": "Tap who the sentence fits: Junior, Rowdy or both.",
+        "spalten": ["Junior", "Rowdy", "both"],
+        "karten": [
+          { "text": "is physically weak and often gets beaten up", "spalte": "Junior", "warum": "Junior is small, sick and a target for bullies (ch. 1)." },
+          { "text": "is the toughest kid on the reservation", "spalte": "Rowdy", "warum": "Rowdy fights a lot and everybody is afraid of him." },
+          { "text": "has a violent father who drinks", "spalte": "Rowdy", "warum": "Rowdy's father beats him (ch. 3). Junior's father drinks, but he is not violent towards Junior." },
+          { "text": "loves comics and cartoons", "spalte": "both", "warum": "Junior draws cartoons, Rowdy secretly reads old comics (ch. 1, 3)." },
+          { "text": "grows up poor on the Spokane reservation", "spalte": "both", "warum": "Both are from Wellpinit and both families are poor." },
+          { "text": "shows his pain as anger and violence", "spalte": "Rowdy", "warum": "When he is hurt, Rowdy hits people – for example Junior in chapter 7." },
+          { "text": "decides to leave the reservation school", "spalte": "Junior", "warum": "Junior goes to Reardan, Rowdy stays in Wellpinit (ch. 6)." },
+          { "text": "feels lonely after the friendship ends", "spalte": "both", "warum": "Junior misses Rowdy (ch. 10, 14) – and Rowdy feels left behind (ch. 7)." }
+        ]
+      },
+      "wendungen": [
+        { "en": "Both … and … are …", "de": "Sowohl … als auch … sind …" },
+        { "en": "In contrast to Junior, Rowdy …", "de": "Im Gegensatz zu Junior …" },
+        { "en": "While Junior …, Rowdy …", "de": "Während Junior …, …" },
+        { "en": "What they have in common is …", "de": "Was sie gemeinsam haben, ist …" },
+        { "en": "This shows that …", "de": "Das zeigt, dass …" },
+        { "en": "On the one hand … on the other hand …", "de": "Einerseits … andererseits …" }
+      ],
+      "checkliste": [
+        "I wrote an introduction (who are Junior and Rowdy?).",
+        "I named at least two differences.",
+        "I named at least two things they have in common.",
+        "I explained why the friendship breaks (ch. 7).",
+        "I used examples from the book.",
+        "I wrote a conclusion with my own opinion.",
+        "I wrote in the present tense (simple present)."
+      ],
+      "woerter": "150–200",
+      "musterHinweis": "Sample solution – write your own text first! Use it to compare ideas, not to copy.",
+      "muster": "Junior and Rowdy are best friends who grow up together on the Spokane Indian Reservation. Although they are very close, they are very different.\n\nJunior is physically weak. He was born with a brain problem, he stutters and he is often beaten up. Rowdy, in contrast, is the toughest kid on the reservation and protects Junior. While Junior shows his feelings by crying or drawing, Rowdy hides his pain behind anger. This comes from his violent father, who drinks and beats him.\n\nWhat they have in common is their poverty and their love for cartoons and comics. Both also feel lonely without the other one.\n\nWhen Junior decides to go to Reardan, Rowdy feels betrayed. He punches Junior, and his best friend becomes his worst enemy. In my opinion, Rowdy reacts so strongly because Junior is the only person he really trusts. At Thanksgiving, Rowdy is still angry, but he does not destroy Junior's drawing. This shows that their friendship is not completely over."
+    },
+    {
+      "id": "vergleich-gordy",
+      "titel": "Junior vs. Gordy 🤓",
+      "auftrag": "Compare Junior and Gordy.\n\nWho is Gordy and how do the two become friends? What does Junior learn from him? Compare Gordy with Junior's old friend Rowdy, too.",
+      "hilfen": [
+        "Chapter 12: What happens in Mr. Dodge's class?",
+        "Why does Gordy help Junior?",
+        "What does Gordy teach Junior about books and knowledge?",
+        "Are Gordy and Junior outsiders? Why?",
+        "Gordy vs. Rowdy: What kind of friend is each of them?"
+      ],
+      "sortieren": {
+        "titel": "Who is it?",
+        "anleitung": "Tap who the sentence fits: Junior, Gordy or both.",
+        "spalten": ["Junior", "Gordy", "both"],
+        "karten": [
+          { "text": "is called the genius of the class", "spalte": "Gordy", "warum": "Gordy is the smartest student at Reardan (ch. 12)." },
+          { "text": "is the only Indian at his new school", "spalte": "Junior", "warum": "Only the mascot is 'Indian' at Reardan (ch. 8)." },
+          { "text": "is smart and loves to learn", "spalte": "both", "warum": "Junior loves geometry (ch. 4) and Gordy loves books (ch. 12)." },
+          { "text": "is a kind of outsider", "spalte": "both", "warum": "Junior is the Indian kid, Gordy is the nerd – both don't really fit in." },
+          { "text": "says Junior is right about petrified wood 'for science'", "spalte": "Gordy", "warum": "He supports the truth, not just Junior (ch. 12)." },
+          { "text": "learns to read books more than once", "spalte": "Junior", "warum": "Gordy shows him that books get better every time (ch. 12)." },
+          { "text": "grew up in a white farm town", "spalte": "Gordy", "warum": "Gordy is from Reardan." }
+        ]
+      },
+      "wendungen": [
+        { "en": "Gordy is described as …", "de": "Gordy wird als … beschrieben" },
+        { "en": "Unlike Rowdy, Gordy …", "de": "Anders als Rowdy …" },
+        { "en": "Junior learns from Gordy that …", "de": "Junior lernt von Gordy, dass …" },
+        { "en": "They are both outsiders because …", "de": "Beide sind Außenseiter, weil …" },
+        { "en": "Their friendship is based on …", "de": "Ihre Freundschaft beruht auf …" }
+      ],
+      "checkliste": [
+        "I introduced Gordy (who is he?).",
+        "I explained how they become friends (ch. 12).",
+        "I named what Junior learns from Gordy.",
+        "I named similarities and differences.",
+        "I compared Gordy with Rowdy.",
+        "I wrote a conclusion with my opinion.",
+        "I used the simple present."
+      ],
+      "woerter": "150–200",
+      "musterHinweis": "Sample solution – write your own text first!",
+      "muster": "Gordy is a white student at Reardan High School and is known as the genius of the class. He becomes Junior's first real friend in Reardan.\n\nThey get to know each other in Mr. Dodge's science class. When Junior says the teacher is wrong about petrified wood, Gordy supports him because he cares about the truth. After that, the two boys become friends.\n\nJunior and Gordy have a lot in common. Both are very smart and love to learn, and both are outsiders: Junior is the only Indian at school, and Gordy is the nerd. However, Gordy is a white boy from Reardan, while Junior is poor and from the reservation.\n\nGordy teaches Junior that books are exciting. He reads a good book several times – first for the story, then for the words. Junior learns that knowledge can bring joy.\n\nUnlike Rowdy, Gordy is not violent and doesn't protect Junior with his fists. Instead, he helps him with his mind. In my opinion, Gordy is a very important friend because he helps Junior to find his place in Reardan."
+    },
+    {
+      "id": "vergleich-penelope",
+      "titel": "Junior vs. Penelope 💗",
+      "auftrag": "Compare Junior and Penelope.\n\nHow does their relationship change from chapter 8 to chapter 15? What do they have in common, and what makes them different?",
+      "hilfen": [
+        "Chapter 8: How does Penelope treat Junior at first?",
+        "Chapter 11: Halloween – what is the same about them?",
+        "Chapter 15: What secret does Junior find out?",
+        "Dreams: Stanford, travelling, leaving home …",
+        "Differences: money, family, popularity, background"
+      ],
+      "sortieren": {
+        "titel": "Who is it?",
+        "anleitung": "Tap who the sentence fits: Junior, Penelope or both.",
+        "spalten": ["Junior", "Penelope", "both"],
+        "karten": [
+          { "text": "is popular and beautiful", "spalte": "Penelope", "warum": "She is one of the most popular girls at Reardan." },
+          { "text": "laughs at the other one on the first day", "spalte": "Penelope", "warum": "She laughs at his name 'Junior' (ch. 8)." },
+          { "text": "dresses up as a homeless person for Halloween", "spalte": "both", "warum": "Both choose the same costume (ch. 11)." },
+          { "text": "has an eating disorder", "spalte": "Penelope", "warum": "Junior finds out about her bulimia (ch. 15)." },
+          { "text": "feels lonely, although nobody sees it", "spalte": "both", "warum": "Penelope tells Junior she is lonely (ch. 15); Junior is lonely in two worlds (ch. 12)." },
+          { "text": "dreams of leaving the small town and seeing the world", "spalte": "both", "warum": "Penelope wants to go to Stanford; Junior left the rez for a better future." },
+          { "text": "has a father who is racist", "spalte": "Penelope", "warum": "Her father Earl has racist views (ch. 15)." },
+          { "text": "is very poor", "spalte": "Junior", "warum": "Junior's family often has no money for food or gas." }
+        ]
+      },
+      "wendungen": [
+        { "en": "At first, Penelope …", "de": "Zuerst …" },
+        { "en": "Later, their relationship changes when …", "de": "Später ändert sich ihre Beziehung, als …" },
+        { "en": "Behind her perfect image …", "de": "Hinter ihrem perfekten Image …" },
+        { "en": "Both of them dream of …", "de": "Beide träumen davon, …" },
+        { "en": "Although Penelope is popular, she …", "de": "Obwohl Penelope beliebt ist, …" }
+      ],
+      "checkliste": [
+        "I introduced Penelope.",
+        "I described how their relationship begins (ch. 8).",
+        "I explained how it changes (ch. 11, 15).",
+        "I named things they have in common.",
+        "I named differences.",
+        "I wrote a conclusion with my opinion.",
+        "I used the simple present."
+      ],
+      "woerter": "150–200",
+      "musterHinweis": "Sample solution – write your own text first!",
+      "muster": "Penelope is a popular, beautiful white girl at Reardan High School. Her relationship with Junior changes a lot in the first half of the book.\n\nAt first, Penelope laughs at Junior's name. When the teacher calls him 'Arnold', she asks why he told her his name was Junior. Later, on Halloween, they both dress up as homeless people. When Junior is attacked and loses the money he collected for her, she is kind to him for the first time.\n\nIn chapter 15, Junior finds out that Penelope has an eating disorder. Behind her perfect image she is lonely and afraid. Junior tells her not to give up, and they become close friends.\n\nJunior and Penelope have a lot in common. Both feel lonely and both dream of a bigger life: Penelope wants to study architecture at Stanford, and Junior wants a better future than the reservation can give him. However, they are also very different. Penelope is popular and her family has money, while Junior is poor and an outsider.\n\nIn my opinion, their friendship shows that people from different worlds can understand each other."
+    },
+    {
+      "id": "reservat-reardan",
+      "titel": "Wellpinit or Reardan? ⚖️",
+      "auftrag": "Discuss Junior's decision to go to Reardan.\n\nWhat are the advantages and disadvantages of the reservation school and of the new school? Was it the right decision? Give your opinion.",
+      "hilfen": [
+        "Reardan: teachers, books, chances, future …",
+        "Reardan: racism, loneliness, the long way to school …",
+        "Reservation: family, tribe, Rowdy, home …",
+        "Reservation: poverty, old books, little hope …",
+        "Remember Mr. P's advice in chapter 5.",
+        "How do people on the rez react? (traitor!)"
+      ],
+      "sortieren": {
+        "titel": "Pro or con?",
+        "anleitung": "Is this an advantage of Reardan or an advantage of staying on the reservation?",
+        "spalten": ["pro Reardan", "pro reservation"],
+        "karten": [
+          { "text": "better teachers and newer books", "spalte": "pro Reardan", "warum": "On the rez, Junior's geometry book was more than thirty years old (ch. 4)." },
+          { "text": "his family and tribe are close by", "spalte": "pro reservation", "warum": "On the rez he lives among his people." },
+          { "text": "more hope and chances for the future", "spalte": "pro Reardan", "warum": "Mr. P says Junior must go where people have hope (ch. 5)." },
+          { "text": "nobody sees him as a traitor", "spalte": "pro reservation", "warum": "Many people on the rez are angry about his transfer." },
+          { "text": "he finds new friends like Gordy and Penelope", "spalte": "pro Reardan", "warum": "Ch. 12 and 15." },
+          { "text": "he can keep his friendship with Rowdy", "spalte": "pro reservation", "warum": "Rowdy ends the friendship because of Reardan (ch. 7)." },
+          { "text": "the way to school is short", "spalte": "pro reservation", "warum": "Reardan is far away; he often has to walk or hitchhike." },
+          { "text": "he learns that he can be strong in a new world", "spalte": "pro Reardan", "warum": "He stands up to Roger and earns respect (ch. 8–9)." }
+        ]
+      },
+      "wendungen": [
+        { "en": "One advantage of … is that …", "de": "Ein Vorteil von … ist, dass …" },
+        { "en": "A big disadvantage is …", "de": "Ein großer Nachteil ist …" },
+        { "en": "On the one hand … on the other hand …", "de": "Einerseits … andererseits …" },
+        { "en": "Furthermore, … / What is more, …", "de": "Außerdem …" },
+        { "en": "However, …", "de": "Allerdings …" },
+        { "en": "All in all, I think that …", "de": "Alles in allem denke ich, dass …" },
+        { "en": "In my opinion, Junior made the right decision because …", "de": "Meiner Meinung nach …" }
+      ],
+      "checkliste": [
+        "I wrote an introduction (what is the decision?).",
+        "I named at least two advantages of Reardan.",
+        "I named at least two disadvantages of Reardan / advantages of the rez.",
+        "I used linking words (however, furthermore …).",
+        "I used examples from the book.",
+        "I gave my own opinion with reasons in the conclusion."
+      ],
+      "woerter": "150–200",
+      "musterHinweis": "Sample solution – your opinion can be different! What matters is that you give good reasons.",
+      "muster": "Junior decides to leave the school on the Spokane Indian Reservation and go to Reardan, a rich white farm town. This decision has advantages and disadvantages.\n\nOne big advantage of Reardan is the better education. On the reservation, Junior got a geometry book that was over 30 years old. In Reardan, he has better teachers and more chances for the future. Furthermore, he finds new friends like Gordy and Penelope, and he learns that he can be strong in a new world.\n\nHowever, the change is also very hard. In Reardan, Junior is the only Indian and has to deal with racism. The way to school is long, and he often has to walk or hitchhike. On the reservation, he loses his best friend Rowdy, and many people call him a traitor. He feels like he doesn't belong anywhere.\n\nAll in all, I think Junior made the right decision. As Mr. P says, he has to go where people have hope. Although he is lonely, he gets a chance to change his life."
+    }
+  ]
+}

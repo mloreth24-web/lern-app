@@ -128,8 +128,11 @@ function themaStatus(thema) {
   return { ...STATUS[art], art, prozent, anzahl: liste.length };
 }
 
+// Der Lernplan (Countdown, Tagesmission) gehört zum Fach Mathe
+const LERNPLAN_FACH = 'mathe';
 function alleThemen() {
-  return faecher.flatMap(fach => fach.themen || []).filter(t => t.fragen && t.fragen.length);
+  return faecher.filter(fach => fach.id === LERNPLAN_FACH)
+    .flatMap(fach => fach.themen || []).filter(t => t.fragen && t.fragen.length);
 }
 
 // ---------- Smarte Auswahl der Tagesaufgaben ----------
@@ -247,7 +250,17 @@ async function start() {
       thema.fachName = fach.name;
       ladeAuftraege.push(
         ladeJson(thema.datei)
-          .then(daten => { thema.fragen = pruefeFragen(daten.fragen || [], thema); })
+          .then(daten => {
+            // "art" in der Datei: "quiz" (Standard), "karten" (Karteikarten) oder "schreiben" (Schreibtrainer)
+            thema.art = daten.art || 'quiz';
+            if (thema.art === 'quiz') {
+              thema.fragen = pruefeFragen(daten.fragen || [], thema);
+            } else {
+              thema.daten = daten;
+              thema.fragen = [];
+              thema.warnungen = [];
+            }
+          })
           .catch(e => { thema.fehler = e.message; thema.fragen = []; thema.warnungen = []; })
       );
     }
@@ -396,12 +409,13 @@ function zeigeStart() {
         <button class="zahnrad" id="einstellungen" aria-label="Einstellungen">⚙️</button>
       </div>
     </header>
-    ${countdownHtml()}
+    ${countdownsHtml()}
     ${tageszielHtml()}`;
 
   for (const fach of faecher) {
     html += `<section class="fach"><h2>${esc(fach.icon || '📚')} ${esc(fach.name)} <small class="leise">· Themen-Stand</small></h2><div class="themen">`;
     for (const thema of fach.themen || []) {
+      if (thema.art === 'karten' || thema.art === 'schreiben') { html += sonderKarteHtml(thema, fach); continue; }
       const st = spielstand.themen[thema.schluessel] || { highscore: 0 };
       const gesamt = thema.fragen.length;
       const geschafft = gemeistertAnzahl(thema);
@@ -434,42 +448,93 @@ function zeigeStart() {
     (aus den letzten ${VERLAUF_LAENGE} Antworten pro Thema)</p>`;
   zeige(html);
 
-  beiKlick('.thema-karte', el => zeigeStufenwahl(findeThema(el.dataset.thema)));
+  beiKlick('.thema-karte', el => {
+    const thema = findeThema(el.dataset.thema);
+    if (thema.art === 'karten') zeigeKarten(thema);
+    else if (thema.art === 'schreiben') zeigeSchreibListe(thema);
+    else zeigeStufenwahl(thema);
+  });
   beiKlick('#einstellungen', zeigeEinstellungen);
-  beiKlick('.datum-eintragen', () => zeigeArbeitFrage(false));
+  beiKlick('.datum-eintragen', el => zeigeArbeitFrage(false, el.dataset.fach));
   beiKlick('#mission', starteTagesmission);
 }
 
-// ---------- Countdown bis zur Mathe-Arbeit ----------
-function countdownHtml() {
-  const datum = spielstand.arbeit;
+// Themenkarte für Karteikarten und Schreibtrainer
+function sonderKarteHtml(thema, fach) {
+  let meta, prozent;
+  if (thema.fehler) {
+    meta = '⚠️ Datei hat einen Fehler'; prozent = 0;
+  } else if (thema.art === 'karten') {
+    const alle = thema.daten.karten || [];
+    const gewusst = kartenGewusst(thema).filter(id => alle.some(k => k.id === id)).length;
+    meta = `🃏 Karteikarten · ${gewusst} / ${alle.length} gewusst`;
+    prozent = alle.length ? Math.round(gewusst / alle.length * 100) : 0;
+  } else {
+    const aufgaben = thema.daten.aufgaben || [];
+    const fertig = aufgaben.filter(a => aufgabeFertig(thema, a)).length;
+    meta = `✍️ Schreibtrainer · ${fertig} / ${aufgaben.length} Aufgaben erledigt`;
+    prozent = aufgaben.length ? Math.round(fertig / aufgaben.length * 100) : 0;
+  }
+  return `
+    <button class="thema-karte" data-thema="${esc(thema.schluessel)}" style="--farbe:${esc(thema.farbe || fach.farbe || '#6c5ce7')}">
+      <div class="thema-oben">
+        <div class="thema-icon">${esc(thema.icon || '📘')}</div>
+        <div class="thema-text">
+          <div class="thema-name">${esc(thema.name)}</div>
+          <div class="thema-meta">${meta}</div>
+        </div>
+      </div>
+      <div class="balken"><div style="width:${prozent}%"></div></div>
+    </button>`;
+}
+
+// ---------- Countdowns bis zu den Klassenarbeiten ----------
+// Jedes Fach hat sein eigenes Datum. Mathe steht aus alten Versionen unter "arbeit".
+const ARBEITEN = [
+  { fach: 'mathe',    feld: 'arbeit',         name: 'Mathe-Arbeit',
+    aufwaermen: 'Kurz aufwärmen? Eine Tagesmission geht immer.' },
+  { fach: 'englisch', feld: 'arbeitEnglisch', name: 'Englisch-Arbeit',
+    aufwaermen: 'Kurz aufwärmen? Vokabelkarten oder ein Kapitel-Quiz gehen immer.' }
+];
+const arbeitInfo = fach => ARBEITEN.find(a => a.fach === fach) || ARBEITEN[0];
+
+function countdownsHtml() {
+  // Nur Fächer, die es in faecher.json auch gibt
+  const liste = ARBEITEN.filter(a => faecher.some(f => f.id === a.fach));
+  return `<div class="countdown-reihe">${liste.map(countdownHtml).join('')}</div>`;
+}
+
+function countdownHtml(arbeit) {
+  const datum = spielstand[arbeit.feld];
+  const klasse = `countdown fach-${arbeit.fach}`;
   if (!gueltigesDatum(datum)) {
-    return `<div class="countdown leer">
-        <div class="countdown-klein">📅 Wann ist die nächste Mathe-Arbeit?</div>
-        <button class="zweit datum-eintragen">Datum eintragen</button>
+    return `<div class="${klasse} leer">
+        <div class="countdown-klein">📅 Wann ist die nächste ${arbeit.name}?</div>
+        <button class="zweit datum-eintragen" data-fach="${arbeit.fach}">Datum eintragen</button>
       </div>`;
   }
   const tage = tageBis(datum);
   if (tage < 0) {
-    return `<div class="countdown vorbei">
-        <div class="countdown-gross">Arbeit geschafft! 🙌</div>
+    return `<div class="${klasse} vorbei">
+        <div class="countdown-gross">${arbeit.name} geschafft! 🙌</div>
         <div class="countdown-klein">Wann ist die nächste? Dann planen wir wieder.</div>
-        <button class="zweit datum-eintragen">Neues Datum eintragen</button>
+        <button class="zweit datum-eintragen" data-fach="${arbeit.fach}">Neues Datum eintragen</button>
       </div>`;
   }
   if (tage === 0) {
-    return `<div class="countdown heute">
+    return `<div class="${klasse} heute">
+        <div class="countdown-klein"><strong>${arbeit.name}</strong></div>
         <div class="countdown-gross">Heute ist es so weit – du schaffst das! 💪</div>
-        <div class="countdown-klein">Kurz aufwärmen? Eine Tagesmission geht immer.</div>
+        <div class="countdown-klein">${arbeit.aufwaermen}</div>
       </div>`;
   }
   const spruch = tage === 1 ? 'Morgen ist es so weit. Du bist vorbereitet! 🍀'
     : tage <= 3 ? 'Endspurt! Jetzt die Wackelkandidaten festigen. 🎯'
     : tage <= 7 ? 'Noch eine Woche – jeden Tag ein bisschen. 🔥'
     : 'Genug Zeit, entspannt Stück für Stück. 😎';
-  return `<div class="countdown">
+  return `<div class="${klasse}">
       <div class="countdown-zeile">Noch <span class="countdown-zahl">${tage}</span> ${tage === 1 ? 'Tag' : 'Tage'}</div>
-      <div class="countdown-gross">bis zur Mathe-Arbeit</div>
+      <div class="countdown-gross">bis zur ${arbeit.name}</div>
       <div class="countdown-klein">${esc(schoenesDatum(datum))} · ${spruch}</div>
     </div>`;
 }
@@ -498,17 +563,22 @@ function tageszielHtml() {
     </div>`;
 }
 
-// ---------- Datum der Mathe-Arbeit eintragen ----------
-function zeigeArbeitFrage(ersterStart) {
-  const wert = gueltigesDatum(spielstand.arbeit) && tageBis(spielstand.arbeit) >= 0 ? spielstand.arbeit : '';
+// ---------- Datum einer Klassenarbeit eintragen ----------
+function zeigeArbeitFrage(ersterStart, fach = 'mathe', zurueck = zeigeStart) {
+  const arbeit = arbeitInfo(fach);
+  const alt = spielstand[arbeit.feld];
+  const wert = gueltigesDatum(alt) && tageBis(alt) >= 0 ? alt : '';
+  const text = arbeit.fach === 'mathe'
+    ? 'Dann zählt die App die Tage runter und plant jeden Tag 10 Aufgaben für dich.'
+    : 'Dann zählt die App die Tage runter – und du siehst immer, wie viel Zeit noch bleibt.';
   zeige(`
     ${ersterStart ? '' : '<header class="leiste"><button class="zurueck">‹ Zurück</button></header>'}
     <div class="karte willkommen">
-      <div class="gross-icon">📅</div>
-      <h1>Wann ist die nächste Mathe-Arbeit?</h1>
-      <p>Dann zählt die App die Tage runter und plant jeden Tag 10 Aufgaben für dich.</p>
+      <div class="gross-icon">${arbeit.fach === 'englisch' ? '🇬🇧' : '📅'}</div>
+      <h1>Wann ist die nächste ${arbeit.name}?</h1>
+      <p>${text}</p>
       <form id="datumsform" autocomplete="off">
-        <input class="eingabe datum" id="datumsfeld" type="date" min="${heute()}" value="${wert}" aria-label="Datum der Mathe-Arbeit" required>
+        <input class="eingabe datum" id="datumsfeld" type="date" min="${heute()}" value="${wert}" aria-label="Datum der ${arbeit.name}" required>
         <p class="fehlermeldung" id="datumsfehler" hidden>Bitte ein Datum ab heute auswählen.</p>
         <div style="height:14px"></div>
         <button class="haupt" type="submit">Speichern ✅</button>
@@ -516,7 +586,7 @@ function zeigeArbeitFrage(ersterStart) {
       ${ersterStart ? '<button class="link-knopf" id="spaeter">Weiß ich noch nicht</button>' : ''}
       <p class="klein">🔒 Das Datum bleibt nur auf diesem Gerät.</p>
     </div>`);
-  const fertig = () => { spielstand.arbeitGefragt = true; speichere(); zeigeStart(); };
+  const fertig = () => { spielstand.arbeitGefragt = true; speichere(); zurueck(); };
   app.querySelector('#datumsform').addEventListener('submit', e => {
     e.preventDefault();
     const datum = app.querySelector('#datumsfeld').value;
@@ -524,44 +594,51 @@ function zeigeArbeitFrage(ersterStart) {
       app.querySelector('#datumsfehler').hidden = false;
       return;
     }
-    spielstand.arbeit = datum;
+    spielstand[arbeit.feld] = datum;
     fertig();
   });
   beiKlick('#spaeter', fertig);
-  beiKlick('.zurueck', zeigeStart);
+  beiKlick('.zurueck', zurueck);
 }
 
 // ---------- Einstellungen (Zahnrad) ----------
 function zeigeEinstellungen() {
-  const datum = gueltigesDatum(spielstand.arbeit) ? spielstand.arbeit : '';
+  const arbeiten = ARBEITEN.filter(a => faecher.some(f => f.id === a.fach)).map(a => {
+    const datum = gueltigesDatum(spielstand[a.feld]) ? spielstand[a.feld] : '';
+    return `
+      <div class="einstellung">
+        <div><strong>📅 ${a.name}</strong><span>${datum ? esc(schoenesDatum(datum)) : 'noch kein Datum'}</span></div>
+        <button class="zweit klein-knopf datum-eintragen" data-fach="${a.fach}">${datum ? 'Ändern' : 'Eintragen'}</button>
+      </div>
+      ${datum ? `<button class="link-knopf datum-loeschen" data-fach="${a.fach}">Datum entfernen</button>` : ''}`;
+  }).join('');
   zeige(`
     <header class="leiste"><button class="zurueck">‹ Übersicht</button></header>
     <div class="karte">
       <h1>⚙️ Einstellungen</h1>
-      <div class="einstellung">
-        <div><strong>📅 Mathe-Arbeit</strong><span>${datum ? esc(schoenesDatum(datum)) : 'noch kein Datum'}</span></div>
-        <button class="zweit klein-knopf datum-eintragen">${datum ? 'Ändern' : 'Eintragen'}</button>
-      </div>
-      ${datum ? '<button class="link-knopf" id="datum-loeschen">Datum entfernen</button>' : ''}
+      ${arbeiten}
       <div class="einstellung">
         <div><strong>👋 Name</strong><span>${name() ? esc(name()) : 'ohne Namen'}</span></div>
         <button class="zweit klein-knopf" id="name-aendern">Ändern</button>
       </div>
       <div class="einstellung">
-        <div><strong>🧹 Fortschritt</strong><span>Punkte, Highscores, Tagesziele und Themen-Stand löschen</span></div>
+        <div><strong>🧹 Fortschritt</strong><span>Punkte, Highscores, Tagesziele, Themen-Stand, Karteikarten und eigene Texte löschen</span></div>
         <button class="zweit klein-knopf gefahr" id="zuruecksetzen">Löschen</button>
       </div>
       <p class="klein datenschutz">🔒 Alles – Name, Datum, Punkte, Fortschritt – wird nur auf diesem Gerät gespeichert. Nichts wird ins Internet geschickt.</p>
     </div>`);
   beiKlick('.zurueck', zeigeStart);
-  beiKlick('.datum-eintragen', () => zeigeArbeitFrage(false));
-  beiKlick('#datum-loeschen', () => { delete spielstand.arbeit; speichere(); zeigeEinstellungen(); });
+  beiKlick('.datum-eintragen', el => zeigeArbeitFrage(false, el.dataset.fach, zeigeEinstellungen));
+  beiKlick('.datum-loeschen', el => {
+    delete spielstand[arbeitInfo(el.dataset.fach).feld];
+    speichere(); zeigeEinstellungen();
+  });
   beiKlick('#name-aendern', zeigeNamensfrage);
   beiKlick('#zuruecksetzen', () => {
-    if (confirm('Wirklich alle Punkte, Highscores, Tagesziele und den Themen-Stand löschen?')) {
-      // Name und Datum der Arbeit bleiben erhalten
-      const { name: n, nameGefragt, arbeit, arbeitGefragt } = spielstand;
-      spielstand = { gesamtPunkte: 0, themen: {}, name: n, nameGefragt, arbeit, arbeitGefragt };
+    if (confirm('Wirklich alle Punkte, Highscores, Tagesziele, den Themen-Stand, Karteikarten und deine eigenen Texte löschen?')) {
+      // Name und die Daten der Klassenarbeiten bleiben erhalten
+      const { name: n, nameGefragt, arbeit, arbeitEnglisch, arbeitGefragt } = spielstand;
+      spielstand = { gesamtPunkte: 0, themen: {}, name: n, nameGefragt, arbeit, arbeitEnglisch, arbeitGefragt };
       speichere();
       zeigeStart();
     }
@@ -653,7 +730,7 @@ function zeigeFrage() {
     </header>
     ${runde.serie >= 2 ? `<div class="serie">🔥 ${runde.serie}er-Serie!</div>` : ''}
     <div class="karte">
-      <div class="frage-meta">${runde.mission ? `🚀 Tagesmission · ${esc(thema.icon || '📘')} ${mathe(thema.name)}<br>` : ''}Frage ${nr} von ${gesamt} · ${STUFEN[f.stufe - 1].sterne} ${STUFEN[f.stufe - 1].name}</div>
+      <div class="frage-meta">${runde.mission ? `🚀 Tagesmission · ${esc(thema.icon || '📘')} ${mathe(thema.name)}<br>` : ''}${f.kapitel ? `📖 Chapter ${esc(f.kapitel)} · ` : ''}Frage ${nr} von ${gesamt} · ${STUFEN[f.stufe - 1].sterne} ${STUFEN[f.stufe - 1].name}</div>
       <h2 class="frage-text">${mathe(f.frage)}</h2>`;
 
   if (f.tipp) {
@@ -673,8 +750,8 @@ function zeigeFrage() {
     html += `
       <form class="eingabe-form" autocomplete="off">
         <input class="eingabe" type="text" inputmode="${modus}" autocapitalize="off"
-               autocorrect="off" spellcheck="false" placeholder="Deine Antwort" aria-label="Deine Antwort">
-        <div class="tasten">
+               autocorrect="off" spellcheck="false" placeholder="${modus === 'text' ? 'Your answer' : 'Deine Antwort'}" aria-label="Deine Antwort">
+        <div class="tasten"${modus === 'text' ? ' hidden' : ''}>
           <button type="button" data-zeichen="-">−</button>
           <button type="button" data-zeichen=",">,</button>
           <button type="button" data-zeichen="/">/</button>
@@ -970,7 +1047,286 @@ function konfetti() {
 }
 
 // =========================================================
-// 8. Los geht's!
+// 8. Karteikarten (z. B. Vokabeln)
+//    Datei: { "art": "karten", "karten": [ { "id", "vorne", "hinten", "beispiel", "kapitel" } ] }
+// =========================================================
+let kartenRunde = null;
+
+function kartenGewusst(thema) {
+  spielstand.karten = spielstand.karten || {};
+  return spielstand.karten[thema.schluessel] || [];
+}
+
+function setzeGewusst(thema, id, gewusst) {
+  const liste = new Set(kartenGewusst(thema));
+  if (gewusst) liste.add(id); else liste.delete(id);
+  spielstand.karten[thema.schluessel] = [...liste];
+  speichere();
+}
+
+// Filter: alle, nur noch nicht gewusste, oder nach Kapitel-Bereich (1–5, 6–10 …)
+function kartenFilter(thema) {
+  const karten = thema.daten.karten || [];
+  const kapitel = karten.map(k => Number(k.kapitel)).filter(Boolean);
+  const filter = [{ id: 'alle', name: 'Alle' }, { id: 'neu', name: 'Noch nicht gewusst' }];
+  if (kapitel.length) {
+    const max = Math.max(...kapitel);
+    for (let von = 1; von <= max; von += 5) {
+      filter.push({ id: `${von}-${von + 4}`, name: `Ch. ${von}–${Math.min(von + 4, max)}` });
+    }
+  }
+  return filter;
+}
+
+function kartenAuswahl(thema, filterId) {
+  const karten = thema.daten.karten || [];
+  if (filterId === 'neu') return karten.filter(k => !kartenGewusst(thema).includes(k.id));
+  const bereich = filterId.match(/^(\d+)-(\d+)$/);
+  if (bereich) return karten.filter(k => Number(k.kapitel) >= Number(bereich[1]) && Number(k.kapitel) <= Number(bereich[2]));
+  return karten;
+}
+
+function zeigeKarten(thema, filterId = 'alle', richtung = 'vorne') {
+  const auswahl = kartenAuswahl(thema, filterId);
+  kartenRunde = { thema, filterId, richtung, stapel: mische(auswahl), gesamt: auswahl.length, gewusst: 0, nochmal: 0, gedreht: false };
+  zeichneKarte();
+}
+
+function zeichneKarte() {
+  const r = kartenRunde;
+  const { thema } = r;
+  const alle = thema.daten.karten || [];
+  const gewusstGesamt = kartenGewusst(thema).filter(id => alle.some(k => k.id === id)).length;
+  const filterKnoepfe = kartenFilter(thema).map(f =>
+    `<button class="filter-chip ${f.id === r.filterId ? 'aktiv' : ''}" data-filter="${esc(f.id)}">${esc(f.name)}</button>`).join('');
+  const sprachen = thema.daten.sprachen || ['English', 'Deutsch'];
+  const kopf = `
+    <header class="leiste"><button class="zurueck">‹ Übersicht</button></header>
+    <div class="karte">
+      <div class="thema-titel"><div class="gross-icon">${esc(thema.icon || '🃏')}</div><h1>${esc(thema.name)}</h1></div>
+      <p class="mittig leise">${gewusstGesamt} von ${alle.length} Karten gewusst</p>
+      <div class="filter-reihe">${filterKnoepfe}</div>
+      <button class="link-knopf richtung" id="richtung">Richtung: ${r.richtung === 'vorne'
+        ? `${esc(sprachen[0])} → ${esc(sprachen[1])}` : `${esc(sprachen[1])} → ${esc(sprachen[0])}`} ⇄</button>
+    </div>`;
+
+  if (!r.stapel.length) {
+    const leer = r.gesamt === 0;
+    zeige(kopf + `
+      <div class="karte ergebnis">
+        <div class="gross-icon">${leer ? '🎉' : '🏁'}</div>
+        <h2>${leer ? 'Hier ist gerade nichts zu üben.' : 'Stapel geschafft!'}</h2>
+        <p>${leer ? 'Alle Karten in diesem Filter sitzen schon. Stark!' : `${r.gewusst} gewusst · ${r.nochmal}-mal „nochmal“ gedrückt`}</p>
+        <div style="height:14px"></div>
+        <button class="haupt" id="neu-mischen">Nochmal mischen 🔁</button>
+      </div>`);
+    if (!leer && r.gewusst === r.gesamt) konfetti();
+  } else {
+    const k = r.stapel[0];
+    const vorne = r.richtung === 'vorne' ? k.vorne : k.hinten;
+    const hinten = r.richtung === 'vorne' ? k.hinten : k.vorne;
+    zeige(kopf + `
+      <p class="mittig leise">Noch ${r.stapel.length} im Stapel${k.kapitel ? ` · 📖 Chapter ${esc(k.kapitel)}` : ''}</p>
+      <button class="lernkarte ${r.gedreht ? 'gedreht' : ''}" id="lernkarte" aria-label="Karte umdrehen">
+        <span class="lernkarte-wort">${esc(r.gedreht ? hinten : vorne)}</span>
+        ${r.gedreht && k.beispiel ? `<span class="lernkarte-beispiel">„${esc(k.beispiel)}“</span>` : ''}
+        <span class="lernkarte-hinweis">${r.gedreht ? '' : 'Tippen zum Umdrehen 👆'}</span>
+      </button>
+      <div class="karten-knoepfe">
+        <button class="zweit nochmal-knopf" id="nochmal" ${r.gedreht ? '' : 'disabled'}>Nochmal 🔁</button>
+        <button class="haupt" id="gewusst" ${r.gedreht ? '' : 'disabled'}>Gewusst ✅</button>
+      </div>`);
+  }
+
+  beiKlick('.zurueck', zeigeStart);
+  beiKlick('.filter-chip', el => zeigeKarten(r.thema, el.dataset.filter, r.richtung));
+  beiKlick('#richtung', () => zeigeKarten(r.thema, r.filterId, r.richtung === 'vorne' ? 'hinten' : 'vorne'));
+  beiKlick('#neu-mischen', () => zeigeKarten(r.thema, r.filterId, r.richtung));
+  beiKlick('#lernkarte', () => { r.gedreht = !r.gedreht; zeichneKarte(); });
+  beiKlick('#gewusst', () => {
+    const k = r.stapel.shift();
+    setzeGewusst(r.thema, k.id, true);
+    r.gewusst++; r.gedreht = false; zeichneKarte();
+  });
+  beiKlick('#nochmal', () => {
+    const k = r.stapel.shift();
+    setzeGewusst(r.thema, k.id, false);
+    r.stapel.splice(Math.min(3, r.stapel.length), 0, k);   // kommt in 3 Karten wieder
+    r.nochmal++; r.gedreht = false; zeichneKarte();
+  });
+}
+
+// =========================================================
+// 9. Schreibtrainer (Tagebucheintrag, Figurenvergleich …)
+//    Datei: { "art": "schreiben", "einleitung", "aufgaben": [ { "id", "titel", "auftrag",
+//             "hilfen": [], "sortieren": { "spalten": [], "karten": [{ "text", "spalte", "warum" }] },
+//             "wendungen": [{ "en", "de" }], "checkliste": [], "muster", "musterHinweis" } ] }
+//    Der eigene Text und die Häkchen werden nur auf dem Gerät gespeichert.
+// =========================================================
+function textStand(thema, aufgabe) {
+  spielstand.texte = spielstand.texte || {};
+  const schluessel = thema.schluessel + '/' + aufgabe.id;
+  if (!spielstand.texte[schluessel]) spielstand.texte[schluessel] = { text: '', haken: [] };
+  return spielstand.texte[schluessel];
+}
+
+const woerter = text => (text.trim().match(/\S+/g) || []).length;
+
+function aufgabeFertig(thema, aufgabe) {
+  const st = spielstand.texte && spielstand.texte[thema.schluessel + '/' + aufgabe.id];
+  if (!st) return false;
+  const liste = aufgabe.checkliste || [];
+  return woerter(st.text) >= 20 && (liste.length === 0 || st.haken.length >= liste.length);
+}
+
+function zeigeSchreibListe(thema) {
+  const aufgaben = thema.daten.aufgaben || [];
+  zeige(`
+    <header class="leiste"><button class="zurueck">‹ Übersicht</button></header>
+    <div class="karte">
+      <div class="thema-titel"><div class="gross-icon">${esc(thema.icon || '✍️')}</div><h1>${esc(thema.name)}</h1></div>
+      ${thema.daten.einleitung ? `<p class="mittig leise absatz">${esc(thema.daten.einleitung)}</p>` : ''}
+      <div class="stufen">
+        ${aufgaben.map(a => {
+          const st = spielstand.texte && spielstand.texte[thema.schluessel + '/' + a.id];
+          const zahl = st ? woerter(st.text) : 0;
+          return `<button class="stufe-knopf aufgabe-knopf" data-id="${esc(a.id)}">
+            <span>${aufgabeFertig(thema, a) ? '✅' : zahl ? '✏️' : '📝'} ${esc(a.titel)}</span>
+            <small>${zahl ? `${zahl} Wörter` : 'neu'}</small></button>`;
+        }).join('')}
+      </div>
+    </div>`);
+  beiKlick('.zurueck', zeigeStart);
+  beiKlick('.aufgabe-knopf', el => zeigeSchreibAufgabe(thema, aufgaben.find(a => a.id === el.dataset.id)));
+}
+
+function absaetze(text) {
+  return String(text).split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+}
+
+function zeigeSchreibAufgabe(thema, aufgabe) {
+  const st = textStand(thema, aufgabe);
+  const sortieren = aufgabe.sortieren;
+  let html = `
+    <header class="leiste"><button class="zurueck">‹ Alle Aufgaben</button></header>
+    <div class="karte">
+      <div class="frage-meta">${esc(thema.icon || '✍️')} ${esc(thema.name)}</div>
+      <h1 class="aufgabe-titel">${esc(aufgabe.titel)}</h1>
+      <div class="auftrag"><strong>📝 Task</strong>${absaetze(aufgabe.auftrag)}</div>`;
+
+  if (aufgabe.hilfen && aufgabe.hilfen.length) {
+    html += `<details class="aufklapp"><summary>💡 Hilfen &amp; Leitfragen</summary>
+      <ul>${aufgabe.hilfen.map(h => `<li>${esc(h)}</li>`).join('')}</ul></details>`;
+  }
+  if (aufgabe.wendungen && aufgabe.wendungen.length) {
+    html += `<details class="aufklapp"><summary>🗣️ Useful phrases</summary>
+      <ul class="wendungen">${aufgabe.wendungen.map(w =>
+        `<li><strong>${esc(w.en)}</strong>${w.de ? `<span>${esc(w.de)}</span>` : ''}</li>`).join('')}</ul></details>`;
+  }
+  html += `</div>`;
+
+  if (sortieren && sortieren.karten && sortieren.karten.length) {
+    html += `<div class="karte">
+      <h2>🧩 ${esc(sortieren.titel || 'Sortiere zu')}</h2>
+      ${sortieren.anleitung ? `<p class="leise absatz">${esc(sortieren.anleitung)}</p>` : ''}
+      <div class="sortier-liste">
+        ${sortieren.karten.map((k, i) => `
+          <div class="sortier-karte" data-i="${i}">
+            <p>${esc(k.text)}</p>
+            <div class="sortier-knoepfe">${sortieren.spalten.map(s =>
+              `<button class="sortier-knopf" data-spalte="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+            <p class="sortier-warum" hidden></p>
+          </div>`).join('')}
+      </div>
+      <p class="sortier-stand" id="sortier-stand"></p>
+    </div>`;
+  }
+
+  const liste = aufgabe.checkliste || [];
+  html += `
+    <div class="karte">
+      <h2>✍️ Dein Text</h2>
+      <textarea class="schreibfeld" id="schreibfeld" rows="10" lang="en" spellcheck="true"
+        placeholder="Write here … (wird nur auf diesem Gerät gespeichert)">${esc(st.text)}</textarea>
+      <p class="leise wortzahl" id="wortzahl">${woerter(st.text)} Wörter${aufgabe.woerter ? ` · Ziel: ${esc(aufgabe.woerter)}` : ''}</p>
+    </div>`;
+
+  if (liste.length) {
+    html += `<div class="karte">
+      <h2>✅ Checkliste</h2>
+      <p class="leise absatz">Lies deinen Text noch einmal und hake ab, was schon drin ist.</p>
+      <div class="checkliste">${liste.map((c, i) => `
+        <label class="check-zeile"><input type="checkbox" data-i="${i}" ${st.haken.includes(i) ? 'checked' : ''}>
+          <span>${esc(c)}</span></label>`).join('')}</div>
+    </div>`;
+  }
+
+  if (aufgabe.muster) {
+    html += `<div class="karte">
+      <button class="haupt" id="muster-knopf">👀 Musterlösung zeigen</button>
+      <div class="muster" id="muster" hidden>
+        <h2>📄 Musterlösung</h2>
+        ${aufgabe.musterHinweis ? `<p class="leise absatz">${esc(aufgabe.musterHinweis)}</p>` : ''}
+        <div class="muster-text">${absaetze(aufgabe.muster)}</div>
+        <p class="leise absatz">Vergleiche: Was hast du ähnlich? Was fehlt dir noch? Was hast du vielleicht sogar besser? 💪</p>
+      </div>
+    </div>`;
+  }
+  zeige(html);
+
+  beiKlick('.zurueck', () => zeigeSchreibListe(thema));
+
+  // Text automatisch speichern (nur lokal)
+  const feld = app.querySelector('#schreibfeld');
+  const zahl = app.querySelector('#wortzahl');
+  feld.addEventListener('input', () => {
+    st.text = feld.value.slice(0, 20000);
+    zahl.textContent = `${woerter(st.text)} Wörter${aufgabe.woerter ? ` · Ziel: ${aufgabe.woerter}` : ''}`;
+    speichere();
+  });
+
+  app.querySelectorAll('.checkliste input').forEach(box => box.addEventListener('change', () => {
+    const i = Number(box.dataset.i);
+    st.haken = box.checked ? [...new Set([...st.haken, i])] : st.haken.filter(x => x !== i);
+    speichere();
+    if (st.haken.length === liste.length) konfetti();
+  }));
+
+  // Sortier-Übung
+  if (sortieren) {
+    let richtig = 0, beantwortet = 0;
+    const standText = app.querySelector('#sortier-stand');
+    app.querySelectorAll('.sortier-karte').forEach(karte => {
+      const k = sortieren.karten[Number(karte.dataset.i)];
+      karte.querySelectorAll('.sortier-knopf').forEach(knopf => knopf.addEventListener('click', () => {
+        if (karte.classList.contains('fertig')) return;
+        const passt = knopf.dataset.spalte === k.spalte;
+        karte.classList.add('fertig', passt ? 'richtig' : 'falsch');
+        karte.querySelectorAll('.sortier-knopf').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.spalte === k.spalte) b.classList.add('richtig');
+        });
+        if (!passt) knopf.classList.add('falsch');
+        const warum = karte.querySelector('.sortier-warum');
+        warum.textContent = (passt ? '✅ ' : `❌ Richtig: ${k.spalte}. `) + (k.warum || '');
+        warum.hidden = false;
+        beantwortet++; if (passt) richtig++;
+        standText.textContent = `${richtig} von ${beantwortet} richtig sortiert` +
+          (beantwortet === sortieren.karten.length ? (richtig === beantwortet ? ' – perfekt! 🎉' : ' – fertig!') : '');
+      }));
+    });
+  }
+
+  beiKlick('#muster-knopf', knopf => {
+    if (woerter(st.text) < 30 && !confirm('Erst selbst schreiben bringt am meisten. Trotzdem die Musterlösung zeigen?')) return;
+    app.querySelector('#muster').hidden = false;
+    knopf.remove();
+    app.querySelector('#muster').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+// =========================================================
+// 10. Los geht's!
 // =========================================================
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

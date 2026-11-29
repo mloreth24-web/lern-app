@@ -1,0 +1,126 @@
+{
+  "art": "schreiben",
+  "einleitung": "Write like Junior! A diary entry is personal: you tell what happened and how you feel about it. Your text is saved only on this device.",
+  "aufgaben": [
+    {
+      "id": "tagebuch-erster-tag",
+      "titel": "My first day at Reardan 🏫",
+      "auftrag": "Write a diary entry from Junior's perspective after his first day at Reardan High School (chapter 8).\n\nWrite about what happened, how people treated you and how you feel now.",
+      "hilfen": [
+        "How did you get to school? Who drove you?",
+        "How did it feel to be the only Indian (apart from the mascot)?",
+        "What happened when the teacher read your name?",
+        "What happened with Penelope and with Roger?",
+        "What did Dad tell you before school?",
+        "How do you feel now – scared, proud, lonely, hopeful?",
+        "What do you hope for tomorrow?"
+      ],
+      "sortieren": {
+        "titel": "Which tense?",
+        "anleitung": "In a diary you use the past for what happened and the present for how you feel right now. Which tense fits?",
+        "spalten": ["simple past", "simple present", "future (will / going to)"],
+        "karten": [
+          { "text": "Dad ___ (drive) me to school this morning.", "spalte": "simple past", "warum": "It happened earlier today → 'drove'." },
+          { "text": "Right now I ___ (feel) really tired.", "spalte": "simple present", "warum": "'Right now' → your feeling now → 'feel'." },
+          { "text": "Tomorrow I ___ (try) to talk to someone.", "spalte": "future (will / going to)", "warum": "'Tomorrow' → 'will try' / 'am going to try'." },
+          { "text": "Everybody ___ (stare) at me in class.", "spalte": "simple past", "warum": "An event of the day → 'stared'." },
+          { "text": "I ___ (not know) if I belong here.", "spalte": "simple present", "warum": "Your thoughts now → 'don't know'." },
+          { "text": "Roger ___ (tell) a stupid joke.", "spalte": "simple past", "warum": "It happened at school → 'told'." }
+        ]
+      },
+      "wendungen": [
+        { "en": "Dear Diary, …", "de": "Liebes Tagebuch, …" },
+        { "en": "Today was the weirdest day of my life.", "de": "Heute war der seltsamste Tag meines Lebens." },
+        { "en": "I was so nervous that …", "de": "Ich war so nervös, dass …" },
+        { "en": "Everybody stared at me like …", "de": "Alle haben mich angestarrt wie …" },
+        { "en": "I felt like an alien.", "de": "Ich habe mich wie ein Außerirdischer gefühlt." },
+        { "en": "To be honest, …", "de": "Ehrlich gesagt …" },
+        { "en": "I can't stop thinking about …", "de": "Ich muss ständig an … denken." },
+        { "en": "Maybe tomorrow will be better.", "de": "Vielleicht wird morgen besser." },
+        { "en": "Wish me luck! / See you tomorrow,", "de": "Wünsch mir Glück! / Bis morgen," }
+      ],
+      "checkliste": [
+        "Date and greeting ('Dear Diary,')",
+        "I wrote in the first person (I, me, my).",
+        "Simple past for what happened today.",
+        "Simple present for my feelings now.",
+        "I named feelings AND said why I feel that way.",
+        "I included concrete details from chapter 8 (name, Penelope, Roger, mascot …).",
+        "Informal, personal style (contractions like I'm, don't).",
+        "A hopeful or thoughtful ending.",
+        "I signed it (Junior / Arnold).",
+        "About 150–200 words."
+      ],
+      "woerter": "150–200",
+      "musterHinweis": "Sample text – write your own entry first! Then compare: Which ideas did you have? Which phrases could you use next time?",
+      "muster": "Monday, late at night\n\nDear Diary,\n\ntoday was the weirdest day of my life. This morning Dad drove me to Reardan. Before I got out of the car, he told me that I was a warrior and that the white kids were not better than me. I tried to believe him.\n\nWhen I walked into the school, everybody stared at me. I'm the only Indian there – well, except for the mascot. I felt like an alien from another planet.\n\nIn homeroom, Penelope asked my name. When I said 'Junior', she and her friends laughed. Then the teacher called me 'Arnold', and Penelope asked why I hadn't told her my real name. She is so beautiful that it hurts. Later, a big guy called Roger told a really racist joke, so I punched him. On the rez that is the rule. But Roger just called me crazy and walked away. I don't understand the rules here!\n\nRight now I feel lonely and scared. Nobody wants to talk to me, and back home people think I'm a traitor. But I'm also a little proud, because I didn't run away.\n\nMaybe tomorrow will be better.\n\nJunior (or Arnold?)"
+    },
+    {
+      "id": "tagebuch-rowdy",
+      "titel": "The day Rowdy hit me 💔",
+      "auftrag": "Write a diary entry from Junior's perspective on the evening after he told Rowdy about Reardan (chapter 7).",
+      "hilfen": [
+        "Where did you meet Rowdy?",
+        "How did he react at first – and then?",
+        "How do you feel about losing your best friend?",
+        "Do you regret your decision?",
+        "Remember good times with Rowdy (powwow, comics …).",
+        "What do you hope for your friendship?"
+      ],
+      "wendungen": [
+        { "en": "I still can't believe that …", "de": "Ich kann immer noch nicht glauben, dass …" },
+        { "en": "My face still hurts, but my heart hurts more.", "de": "Mein Gesicht tut noch weh, aber mein Herz noch mehr." },
+        { "en": "He has always been there for me.", "de": "Er war immer für mich da." },
+        { "en": "I feel guilty because …", "de": "Ich fühle mich schuldig, weil …" },
+        { "en": "I miss him already.", "de": "Ich vermisse ihn jetzt schon." },
+        { "en": "I hope one day he will understand.", "de": "Ich hoffe, eines Tages versteht er es." }
+      ],
+      "checkliste": [
+        "Date and greeting ('Dear Diary,')",
+        "First person (I, me, my).",
+        "Simple past for what happened.",
+        "Simple present for my feelings now.",
+        "Feelings with reasons.",
+        "Details from chapter 7 (playground, the punch …).",
+        "Informal, personal style.",
+        "A hopeful or thoughtful ending and signature."
+      ],
+      "woerter": "150–200",
+      "musterHinweis": "Sample text – write your own entry first!",
+      "muster": "Tuesday night\n\nDear Diary,\n\nI still can't believe what happened today. I met Rowdy at the school playground and told him that I'm going to Reardan. At first he didn't believe me – he thought it was a bad joke. When he realized I was serious, he got really angry.\n\nI touched his shoulder, but he pushed me away. We both started crying. Then he screamed, and when I touched his shoulder again, he punched me in the face and walked away. My nose still hurts, but my heart hurts much more.\n\nRowdy has always been there for me. He protected me from bullies, and we read comics together for hours. He's the only real friend I've ever had. Now my best friend is my worst enemy.\n\nI feel guilty, because I know how hard his life is. His dad is terrible, and now I'm leaving him too. But Mr. P said I have to go where people have hope. I think he's right.\n\nI miss Rowdy already. I hope that one day he will understand why I had to go.\n\nJunior"
+    },
+    {
+      "id": "tagebuch-halloween",
+      "titel": "Halloween night 🎃",
+      "auftrag": "Write a diary entry from Junior's perspective after Halloween (chapter 11).\n\nWrite about the costume, Penelope, collecting money on the rez and the attack on your way home.",
+      "hilfen": [
+        "What costume did you wear – and what did Penelope wear?",
+        "Why did you decide to collect money?",
+        "What happened on the way home?",
+        "Who do you think the attackers were? How does that feel?",
+        "How did Penelope react the next day?"
+      ],
+      "wendungen": [
+        { "en": "I couldn't believe my eyes when …", "de": "Ich traute meinen Augen nicht, als …" },
+        { "en": "I wanted to impress her.", "de": "Ich wollte sie beeindrucken." },
+        { "en": "Out of nowhere, …", "de": "Aus dem Nichts …" },
+        { "en": "I'm afraid that …", "de": "Ich befürchte, dass …" },
+        { "en": "The worst part is …", "de": "Das Schlimmste ist …" },
+        { "en": "But there was one good thing: …", "de": "Aber es gab eine gute Sache: …" }
+      ],
+      "checkliste": [
+        "Date and greeting ('Dear Diary,')",
+        "First person (I, me, my).",
+        "Simple past for what happened.",
+        "Simple present for my feelings now.",
+        "Feelings with reasons.",
+        "Details from chapter 11 (costumes, money, masks, Penelope …).",
+        "Informal, personal style.",
+        "A hopeful or thoughtful ending and signature."
+      ],
+      "woerter": "150–200",
+      "musterHinweis": "Sample text – write your own entry first!",
+      "muster": "November 1st\n\nDear Diary,\n\nwhat a crazy Halloween! I dressed up as a homeless person, and guess what? Penelope wore the same costume! I couldn't believe my eyes. She said her costume was a political statement, and she collected spare change for charity. I wanted to impress her, so I decided to collect money too.\n\nIn the evening I went trick-or-treating on the rez and asked everybody for money. I was really proud of myself. But on my way home, out of nowhere, some guys in masks jumped on me. They beat me up and took the money and all my candy.\n\nThe worst part is that I wonder if Rowdy was one of them. But I don't want to believe it – Rowdy would never hurt me like that. It feels like my old life hates me now.\n\nBut there was one good thing: today I told Penelope what happened, and she was really nice. She gently touched my bruises. Maybe she doesn't think I'm just a joke anymore.\n\nGood night,\nJunior"
+    }
+  ]
+}

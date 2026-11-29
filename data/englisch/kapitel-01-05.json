@@ -1,0 +1,347 @@
+{
+  "thema": "Part-Time Indian – Chapters 1–5",
+  "fragen": [
+    {
+      "id": "en1-01", "kapitel": 1, "stufe": 1, "typ": "auswahl",
+      "frage": "What is the narrator's full name?",
+      "optionen": ["Arnold Spirit Jr.", "Rowdy Spirit", "Junior Adams", "Arnold Andruss"],
+      "antwort": "Arnold Spirit Jr.",
+      "tipp": "On the reservation everybody calls him by his nickname, but his real first name is different.",
+      "schritte": ["The narrator is Arnold Spirit Jr.", "On the reservation people call him 'Junior'. At Reardan he is called 'Arnold'."],
+      "fehler": "Mixing up his nickname and his real name: Junior is the nickname, Arnold is the first name.",
+      "fehlerJeAntwort": { "Rowdy Spirit": "Rowdy is his best friend, not the narrator.", "Arnold Andruss": "The Andruss brothers are the bullies in chapter 3." }
+    },
+    {
+      "id": "en1-02", "kapitel": 1, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "Junior lives on an Indian reservation in the state of Washington. Which tribe does he belong to? (one word)",
+      "antwort": ["Spokane", "the Spokane", "Spokane tribe", "the Spokane tribe"],
+      "tipp": "It is also the name of a city in Washington.",
+      "schritte": ["Junior is a Spokane Indian.", "He lives on the Spokane Indian Reservation in the town of Wellpinit."],
+      "fehler": "Writing 'Wellpinit' – that is the name of the town, not the tribe."
+    },
+    {
+      "id": "en1-03", "kapitel": 1, "stufe": 1, "typ": "auswahl",
+      "frage": "What medical problem was Junior born with?",
+      "optionen": ["too much fluid in his brain (hydrocephalus)", "a weak heart", "blindness in one eye", "a broken leg"],
+      "antwort": "too much fluid in his brain (hydrocephalus)",
+      "tipp": "He calls it 'water on the brain'.",
+      "schritte": ["Junior was born with hydrocephalus – too much fluid around his brain.", "Because of it he had seizures, he stutters and lisps, and his head looks too big for his skinny body."],
+      "fehler": "Forgetting that his problems (stutter, lisp, seizures) all come from this condition."
+    },
+    {
+      "id": "en1-04", "kapitel": 1, "stufe": 1, "typ": "auswahl",
+      "frage": "Why does Junior say he is a member of the 'Black-Eye-of-the-Month Club'?",
+      "optionen": ["He gets beaten up regularly.", "He is in a boxing club.", "He wears black make-up.", "He has an eye disease."],
+      "antwort": "He gets beaten up regularly.",
+      "tipp": "Think of what a black eye is and how often he gets one.",
+      "schritte": ["Other kids bully Junior because he looks and talks differently.", "He gets beaten up so often that he jokes he is in a 'club'."],
+      "fehler": "Taking the title literally. It is a sad joke about being bullied."
+    },
+    {
+      "id": "en1-05", "kapitel": 1, "stufe": 2, "typ": "auswahl",
+      "frage": "Why does Junior draw cartoons?",
+      "optionen": [
+        "Drawing helps him understand the world and feel safe.",
+        "He wants to sell them to get rich.",
+        "His teacher forces him to draw.",
+        "He cannot read or write."
+      ],
+      "antwort": "Drawing helps him understand the world and feel safe.",
+      "tipp": "He compares his cartoons to something that saves you when the water rises.",
+      "schritte": ["Junior thinks words are limited, but pictures everyone can understand.", "He calls his cartoons 'lifeboats': they help him survive a hard world."],
+      "fehler": "Thinking money is his main reason. It is about coping with life and expressing himself.",
+      "fehlerJeAntwort": { "He cannot read or write.": "Junior reads a lot – he is a smart kid. He draws because pictures say more than words." }
+    },
+    {
+      "id": "en1-06", "kapitel": 1, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "Who is Junior's best friend on the reservation? (name)",
+      "antwort": ["Rowdy"],
+      "tipp": "He is the toughest kid on the rez and protects Junior.",
+      "schritte": ["Rowdy is Junior's best friend.", "He is tough and violent, but he protects Junior from bullies."],
+      "fehler": "Mixing him up with Gordy – Gordy is Junior's friend at Reardan later."
+    },
+    {
+      "id": "en1-07", "kapitel": 1, "stufe": 2, "typ": "auswahl",
+      "frage": "What happened at the dentist when Junior was a child?",
+      "optionen": [
+        "Ten extra teeth were pulled out on one day.",
+        "He got braces for free.",
+        "The dentist refused to treat him.",
+        "He lost all his teeth in a fight."
+      ],
+      "antwort": "Ten extra teeth were pulled out on one day.",
+      "tipp": "Junior was born with more teeth than normal.",
+      "schritte": ["Junior had ten teeth too many.", "The health service only paid for big dental work once a year, so all extra teeth were pulled on one day.", "This shows how poorly Indians on the reservation are treated."],
+      "fehler": "Missing the point: the scene shows unfair treatment, not just a funny story."
+    },
+    {
+      "id": "en2-01", "kapitel": 2, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "What is the name of Junior's dog?",
+      "antwort": ["Oscar"],
+      "tipp": "It starts with O.",
+      "schritte": ["Junior's dog is called Oscar.", "Junior says Oscar is the one living thing he can always count on."],
+      "fehler": "Forgetting the dog's name – he is important for the theme of poverty."
+    },
+    {
+      "id": "en2-02", "kapitel": 2, "stufe": 1, "typ": "auswahl",
+      "frage": "Oscar gets very sick. Why doesn't the family take him to a vet?",
+      "optionen": ["They cannot afford it.", "There is no vet in America.", "Junior's father doesn't like dogs.", "Oscar runs away."],
+      "antwort": "They cannot afford it.",
+      "tipp": "The chapter is about poverty.",
+      "schritte": ["A vet would cost hundreds of dollars.", "Junior's family is too poor to pay for it."],
+      "fehler": "Thinking the parents don't care. They care, but they have no money."
+    },
+    {
+      "id": "en2-03", "kapitel": 2, "stufe": 1, "typ": "auswahl",
+      "frage": "What happens to Oscar in the end?",
+      "optionen": [
+        "Junior's father shoots him to end his suffering.",
+        "Oscar gets well again.",
+        "Rowdy takes him home.",
+        "Oscar is sold to a farmer."
+      ],
+      "antwort": "Junior's father shoots him to end his suffering.",
+      "tipp": "It is one of the saddest scenes in the book.",
+      "schritte": ["The family cannot pay a vet.", "Junior's father shoots Oscar so the dog doesn't suffer any longer.", "Junior is angry and heartbroken."],
+      "fehler": "Forgetting why it happens: because of poverty, not cruelty."
+    },
+    {
+      "id": "en2-04", "kapitel": 2, "stufe": 2, "typ": "auswahl",
+      "frage": "Why does chicken mean so much to Junior (chapter title)?",
+      "optionen": [
+        "When there is chicken for dinner, the family has enough food for once.",
+        "Chicken is a holy animal for the Spokane.",
+        "His family owns a chicken farm.",
+        "He hates chicken."
+      ],
+      "antwort": "When there is chicken for dinner, the family has enough food for once.",
+      "tipp": "Think about a poor family and a bucket of fried chicken.",
+      "schritte": ["Junior's family is often hungry.", "When his parents bring home fried chicken, it feels like a special treat.", "Simple food becomes something precious when you are poor."],
+      "fehler": "Missing the link between the title and poverty."
+    },
+    {
+      "id": "en2-05", "kapitel": 2, "stufe": 2, "typ": "auswahl",
+      "frage": "Junior draws what his parents could have become if they had had a chance. What could his father have been?",
+      "optionen": ["a jazz saxophone player", "a famous basketball coach", "a doctor", "a cartoonist"],
+      "antwort": "a jazz saxophone player",
+      "tipp": "It has to do with music.",
+      "schritte": ["Junior draws his mother as a college teacher and his father as a great jazz musician.", "Nobody gave them a chance to follow their dreams because they were poor Indians."],
+      "fehler": "Forgetting the message: his parents had talents, but poverty stopped their dreams."
+    },
+    {
+      "id": "en2-06", "kapitel": 2, "stufe": 3, "typ": "auswahl",
+      "frage": "What does Junior believe poverty teaches you?",
+      "optionen": [
+        "Only how to be poor and how to feel defeated.",
+        "How to become strong and successful.",
+        "How to save money.",
+        "That money is not important."
+      ],
+      "antwort": "Only how to be poor and how to feel defeated.",
+      "tipp": "Junior does NOT think poverty makes people stronger.",
+      "schritte": ["Some people say hard times make you strong.", "Junior disagrees: poverty only teaches you to be poor and to give up hope."],
+      "fehler": "Choosing the 'positive' answer. Junior's view of poverty is very bitter."
+    },
+    {
+      "id": "en3-01", "kapitel": 3, "stufe": 1, "typ": "auswahl",
+      "frage": "Why does Rowdy often come to Junior's house?",
+      "optionen": [
+        "He wants to escape from his violent, drunk father.",
+        "He wants to eat Junior's food.",
+        "He needs help with homework.",
+        "He wants to see Junior's sister."
+      ],
+      "antwort": "He wants to escape from his violent, drunk father.",
+      "tipp": "Rowdy's home life is even harder than Junior's.",
+      "schritte": ["Rowdy's father drinks and beats him.", "Junior's house is a safer place for him."],
+      "fehler": "Forgetting Rowdy's background – it helps to explain his anger."
+    },
+    {
+      "id": "en3-02", "kapitel": 3, "stufe": 1, "typ": "auswahl",
+      "frage": "Where does Rowdy take Junior in this chapter?",
+      "optionen": ["to the Spokane powwow", "to a basketball game in Reardan", "to a rock concert", "to the hospital"],
+      "antwort": "to the Spokane powwow",
+      "tipp": "It is a big traditional celebration with dancing and singing.",
+      "schritte": ["Rowdy invites Junior to the yearly powwow.", "Junior is afraid of the drunk people there, but Rowdy promises to protect him."],
+      "fehler": "Thinking Junior is excited. He is scared to go."
+    },
+    {
+      "id": "en3-03", "kapitel": 3, "stufe": 1, "typ": "auswahl",
+      "frage": "Who beats Junior up at the powwow?",
+      "optionen": ["the Andruss brothers", "Rowdy", "Roger", "his cousins"],
+      "antwort": "the Andruss brothers",
+      "tipp": "They are triplets, about thirty years old.",
+      "schritte": ["Junior runs into the Andruss triplets.", "The grown men are drunk, mock him and beat him."],
+      "fehler": "Mixing them up with Roger, who is a student at Reardan."
+    },
+    {
+      "id": "en3-04", "kapitel": 3, "stufe": 2, "typ": "auswahl",
+      "frage": "How does Rowdy take revenge on the Andruss brothers?",
+      "optionen": [
+        "He shaves off their eyebrows and cuts off their braids while they sleep.",
+        "He calls the police.",
+        "He steals their car.",
+        "He beats them up in front of everyone."
+      ],
+      "antwort": "He shaves off their eyebrows and cuts off their braids while they sleep.",
+      "tipp": "He does it secretly while they are passed out.",
+      "schritte": ["The brothers are drunk and asleep.", "Rowdy shaves their eyebrows and cuts their braids.", "For Indian men, losing their braids is a big humiliation."],
+      "fehler": "Thinking Rowdy fights them openly – he is clever about his revenge."
+    },
+    {
+      "id": "en3-05", "kapitel": 3, "stufe": 2, "typ": "auswahl",
+      "frage": "What does Rowdy secretly love, even though he is so tough?",
+      "optionen": ["old comic books", "ballet", "poetry", "cooking"],
+      "antwort": "old comic books",
+      "tipp": "Junior also draws for him.",
+      "schritte": ["Rowdy secretly reads old comics.", "Junior draws cartoons for Rowdy – they share this hobby.", "This shows Rowdy has a softer side."],
+      "fehler": "Seeing Rowdy only as violent. He also has a gentle, childlike side."
+    },
+    {
+      "id": "en3-06", "kapitel": 3, "stufe": 3, "typ": "auswahl",
+      "frage": "What does chapter 3 show about Rowdy and Junior's friendship?",
+      "optionen": [
+        "Rowdy can be violent, but he is very loyal and protects Junior.",
+        "Rowdy doesn't really care about Junior.",
+        "Junior protects Rowdy from bullies.",
+        "They only meet at school."
+      ],
+      "antwort": "Rowdy can be violent, but he is very loyal and protects Junior.",
+      "tipp": "Think about what Rowdy does after Junior gets hurt.",
+      "schritte": ["Rowdy gets angry fast and is sometimes scary.", "But when someone hurts Junior, he takes revenge for him.", "Their friendship is deep and loyal."],
+      "fehler": "Ignoring one side of Rowdy. He is both tough and loyal."
+    },
+    {
+      "id": "en4-01", "kapitel": 4, "stufe": 1, "typ": "auswahl",
+      "frage": "Which class is Junior most excited about on his first day of high school?",
+      "optionen": ["geometry", "history", "art", "PE"],
+      "antwort": "geometry",
+      "tipp": "Look at the chapter title.",
+      "schritte": ["Junior loves geometry and can't wait to get his textbook.", "The chapter title makes a joke: geometry is not a country near France."],
+      "fehler": "Guessing art because Junior draws. The chapter title gives the answer."
+    },
+    {
+      "id": "en4-02", "kapitel": 4, "stufe": 1, "typ": "auswahl",
+      "frage": "What does Junior find written inside his geometry book?",
+      "optionen": ["his mother's name from before she married", "a secret love letter", "Rowdy's name", "a map of the reservation"],
+      "antwort": "his mother's name from before she married",
+      "tipp": "Someone in his family used the same book many years ago.",
+      "schritte": ["Inside the book is his mother's maiden name.", "That means the book is at least 30 years old."],
+      "fehler": "Missing the meaning: the school on the rez is so poor that it uses ancient books."
+    },
+    {
+      "id": "en4-03", "kapitel": 4, "stufe": 2, "typ": "auswahl",
+      "frage": "Why does the old book make Junior so angry?",
+      "optionen": [
+        "It shows that nothing changes on the reservation and Indian kids get the worst of everything.",
+        "He doesn't like his mother's handwriting.",
+        "The book has too many pages.",
+        "He wanted a book about France."
+      ],
+      "antwort": "It shows that nothing changes on the reservation and Indian kids get the worst of everything.",
+      "tipp": "Think about what it means to get the same schoolbook your mother used more than thirty years ago.",
+      "schritte": ["The book is older than Junior.", "He feels that the reservation school has no money and no hope.", "His anger is about poverty and injustice, not about the book itself."],
+      "fehler": "Thinking he is angry at his mother. He is angry at the hopeless situation."
+    },
+    {
+      "id": "en4-04", "kapitel": 4, "stufe": 1, "typ": "auswahl",
+      "frage": "What does Junior do with the book?",
+      "optionen": [
+        "He throws it, and it hits his teacher in the face.",
+        "He burns it.",
+        "He gives it back to his mother.",
+        "He hides it in his locker."
+      ],
+      "antwort": "He throws it, and it hits his teacher in the face.",
+      "tipp": "It is an act of anger, and someone gets hurt.",
+      "schritte": ["Junior throws the book across the room.", "It hits Mr. P, his geometry teacher, in the face. In chapter 5 we learn that it broke his nose."],
+      "fehler": "Forgetting that this is the moment that changes everything for Junior."
+    },
+    {
+      "id": "en4-05", "kapitel": 4, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "What is the name of Junior's geometry teacher?",
+      "antwort": ["Mr. P", "Mr P", "Mr. P.", "P"],
+      "tipp": "Only the first letter of his last name is used.",
+      "schritte": ["His teacher is Mr. P.", "He is old, forgetful and sometimes comes to school in his pajamas."],
+      "fehler": "Mixing him up with Mr. Dodge, the science teacher at Reardan."
+    },
+    {
+      "id": "en4-06", "kapitel": 4, "stufe": 2, "typ": "auswahl",
+      "frage": "What do we learn about Junior's sister Mary in chapter 4?",
+      "optionen": [
+        "She has been living in the family's basement for years.",
+        "She is a famous writer in New York.",
+        "She is Junior's younger sister.",
+        "She goes to Reardan High School."
+      ],
+      "antwort": "She has been living in the family's basement for years.",
+      "tipp": "Her nickname is 'Mary Runs Away' – but at this point she does not go anywhere.",
+      "schritte": ["Mary is Junior's older sister.", "After high school she stopped doing anything and has lived in the basement for years.", "Her nickname 'Mary Runs Away' is ironic here."],
+      "fehler": "Thinking she already lives far away – she only leaves later in the book."
+    },
+    {
+      "id": "en5-01", "kapitel": 5, "stufe": 1, "typ": "auswahl",
+      "frage": "What is Junior's punishment for hitting Mr. P?",
+      "optionen": ["He is suspended from school.", "He goes to prison.", "He has to pay for a new book.", "Nothing happens."],
+      "antwort": "He is suspended from school.",
+      "tipp": "He is not allowed to go to school for a while.",
+      "schritte": ["Junior is suspended for the first time in his life.", "His family is disappointed."],
+      "fehler": "Thinking the incident had no consequences."
+    },
+    {
+      "id": "en5-02", "kapitel": 5, "stufe": 1, "typ": "auswahl",
+      "frage": "Who visits Junior at home after about a week?",
+      "optionen": ["Mr. P", "the police", "Rowdy's father", "the principal of Reardan"],
+      "antwort": "Mr. P",
+      "tipp": "It is the person Junior hurt.",
+      "schritte": ["Mr. P comes to Junior's house.", "Instead of shouting at him, he forgives him and talks to him honestly."],
+      "fehler": "Expecting a punishment visit. The visit is surprisingly kind."
+    },
+    {
+      "id": "en5-03", "kapitel": 5, "stufe": 3, "typ": "auswahl",
+      "frage": "What does Mr. P admit about his past as a young teacher on the reservation?",
+      "optionen": [
+        "He was part of a system that tried to destroy Indian culture.",
+        "He was once a famous basketball player.",
+        "He grew up on the reservation himself.",
+        "He never wanted to be a teacher."
+      ],
+      "antwort": "He was part of a system that tried to destroy Indian culture.",
+      "tipp": "Teachers were told to make Indian kids give up their own culture.",
+      "schritte": ["Mr. P says teachers were trained to 'kill the Indian' in their students.", "He even hit students who did not obey.", "He feels guilty about it."],
+      "fehler": "Overlooking the historical background: schools were used to take away Indian culture."
+    },
+    {
+      "id": "en5-04", "kapitel": 5, "stufe": 2, "typ": "auswahl",
+      "frage": "According to Mr. P, what did Mary once dream of becoming?",
+      "optionen": ["a writer of romance novels", "a doctor", "a basketball star", "a teacher"],
+      "antwort": "a writer of romance novels",
+      "tipp": "It has to do with books and love stories.",
+      "schritte": ["Mr. P says Mary was very smart and wanted to write romance novels.", "She gave up her dream – an example of lost hope on the rez."],
+      "fehler": "Forgetting that Mary is an example of a talented person who gave up."
+    },
+    {
+      "id": "en5-05", "kapitel": 5, "stufe": 2, "typ": "auswahl",
+      "frage": "What does Mr. P tell Junior to do?",
+      "optionen": [
+        "Leave the reservation and go where people have hope.",
+        "Stay on the reservation and become a teacher.",
+        "Stop drawing cartoons.",
+        "Apologize to Rowdy."
+      ],
+      "antwort": "Leave the reservation and go where people have hope.",
+      "tipp": "The chapter title has the word 'hope' twice.",
+      "schritte": ["Mr. P says Junior is smart and still has hope.", "On the reservation, he says, people have given up.", "He tells Junior to take his hope somewhere with more hope."],
+      "fehler": "Missing that this advice leads directly to Junior's decision to change schools."
+    },
+    {
+      "id": "en5-06", "kapitel": 5, "stufe": 3, "typ": "auswahl",
+      "frage": "Which theme is most important in chapter 5?",
+      "optionen": ["hope", "sports", "first love", "Halloween"],
+      "antwort": "hope",
+      "tipp": "Look at the title: 'Hope Against Hope'.",
+      "schritte": ["Mr. P believes Junior still has hope.", "Junior must leave to keep that hope alive.", "Hope is one of the main themes of the whole novel."],
+      "fehler": "Choosing a theme from a different chapter."
+    }
+  ]
+}

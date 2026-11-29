@@ -1,0 +1,300 @@
+{
+  "thema": "Part-Time Indian – Chapters 6–10",
+  "fragen": [
+    {
+      "id": "en6-01", "kapitel": 6, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "To which school does Junior decide to transfer? (name of the town)",
+      "antwort": ["Reardan", "Reardan High", "Reardan High School"],
+      "tipp": "It is a small farm town off the reservation.",
+      "schritte": ["Junior decides to go to Reardan High School.", "Reardan is a rich, white farm town about 22 miles from Wellpinit."],
+      "fehler": "Writing 'Wellpinit' – that is the school on the reservation he leaves."
+    },
+    {
+      "id": "en6-02", "kapitel": 6, "stufe": 1, "typ": "auswahl",
+      "frage": "Who lives in Reardan?",
+      "optionen": ["mostly rich white farmers and their families", "only Spokane Indians", "mainly city people from Seattle", "nobody – it is a ghost town"],
+      "antwort": "mostly rich white farmers and their families",
+      "tipp": "It is the opposite of the reservation.",
+      "schritte": ["Reardan is a small town with mostly white, well-off families.", "The only other Indian there is the school mascot."],
+      "fehler": "Forgetting the big contrast between Reardan and the reservation."
+    },
+    {
+      "id": "en6-03", "kapitel": 6, "stufe": 2, "typ": "auswahl",
+      "frage": "How do Junior's parents react when he tells them he wants to change schools?",
+      "optionen": ["They agree quickly.", "They forbid it.", "They laugh at him.", "They send him to his grandmother."],
+      "antwort": "They agree quickly.",
+      "tipp": "They want a better life for their son.",
+      "schritte": ["Junior expects his parents to say no.", "Instead they agree very fast – they also want him to have more chances than they had."],
+      "fehler": "Thinking his parents are against the move. They support him."
+    },
+    {
+      "id": "en6-04", "kapitel": 6, "stufe": 3, "typ": "auswahl",
+      "frage": "What is Junior's biggest worry about going to Reardan?",
+      "optionen": [
+        "People on the reservation might see him as a traitor.",
+        "The school is too small.",
+        "He has to learn French.",
+        "He doesn't like farm animals."
+      ],
+      "antwort": "People on the reservation might see him as a traitor.",
+      "tipp": "Leaving the tribe is seen as a kind of betrayal.",
+      "schritte": ["Junior knows the tribe may think he is turning his back on them.", "His family warns him that people will be angry.", "This is the start of the 'two worlds' conflict."],
+      "fehler": "Thinking his worry is only about schoolwork. It is about belonging."
+    },
+    {
+      "id": "en6-05", "kapitel": 6, "stufe": 2, "typ": "auswahl",
+      "frage": "Why do Junior's parents think Reardan is a good idea?",
+      "optionen": [
+        "Reardan can give him better chances and more hope for the future.",
+        "It is closer than Wellpinit.",
+        "They want him to play football.",
+        "They want to move to Reardan themselves."
+      ],
+      "antwort": "Reardan can give him better chances and more hope for the future.",
+      "tipp": "Remember Mr. P's advice about hope.",
+      "schritte": ["Reardan has a better school with better teachers and books.", "His parents want him to escape poverty and hopelessness."],
+      "fehler": "Forgetting the link to Mr. P's advice in chapter 5."
+    },
+    {
+      "id": "en7-01", "kapitel": 7, "stufe": 1, "typ": "auswahl",
+      "frage": "Where does Junior tell Rowdy about his plan to go to Reardan?",
+      "optionen": ["at the school playground", "at the powwow", "in the school bus", "at Rowdy's house"],
+      "antwort": "at the school playground",
+      "tipp": "It is a place for kids at school.",
+      "schritte": ["Junior meets Rowdy at the playground.", "He tells him about the transfer."],
+      "fehler": "A small detail – but in the test it can be asked."
+    },
+    {
+      "id": "en7-02", "kapitel": 7, "stufe": 1, "typ": "auswahl",
+      "frage": "How does Rowdy react to the news?",
+      "optionen": [
+        "He gets angry and hits Junior in the face.",
+        "He is happy and wants to come along.",
+        "He doesn't care.",
+        "He tells Junior's parents."
+      ],
+      "antwort": "He gets angry and hits Junior in the face.",
+      "tipp": "Rowdy shows his feelings with his fists.",
+      "schritte": ["First Rowdy doesn't believe it.", "Then he gets furious, screams and punches Junior.", "After that, they are no longer friends."],
+      "fehler": "Forgetting that Junior's best friend turns into his enemy here."
+    },
+    {
+      "id": "en7-03", "kapitel": 7, "stufe": 3, "typ": "auswahl",
+      "frage": "Why does Rowdy react so strongly?",
+      "optionen": [
+        "He feels left behind and betrayed by his best friend.",
+        "He hates school.",
+        "He wanted to go to Reardan first.",
+        "Junior insulted Rowdy's father."
+      ],
+      "antwort": "He feels left behind and betrayed by his best friend.",
+      "tipp": "Rowdy has no other real friend and a terrible home.",
+      "schritte": ["Junior is the most important person in Rowdy's life.", "When Junior leaves, Rowdy feels abandoned.", "He shows his hurt as anger."],
+      "fehler": "Thinking Rowdy is just mean. Behind his anger is pain."
+    },
+    {
+      "id": "en7-04", "kapitel": 7, "stufe": 2, "typ": "auswahl",
+      "frage": "What happens to Junior and Rowdy's friendship at the end of chapter 7?",
+      "optionen": [
+        "His best friend becomes his worst enemy.",
+        "They become even closer.",
+        "They agree to stay friends on weekends.",
+        "Rowdy moves to another town."
+      ],
+      "antwort": "His best friend becomes his worst enemy.",
+      "tipp": "Think about the punch.",
+      "schritte": ["After the punch, Rowdy turns away.", "Junior has lost his best friend – and many people on the rez now hate him."],
+      "fehler": "Thinking they make up quickly. Up to chapter 15 they don't."
+    },
+    {
+      "id": "en7-05", "kapitel": 7, "stufe": 2, "typ": "auswahl",
+      "frage": "What do both boys do just before Rowdy hits Junior?",
+      "optionen": ["They both cry.", "They both laugh.", "They play basketball.", "They draw a cartoon together."],
+      "antwort": "They both cry.",
+      "tipp": "The scene is very emotional.",
+      "schritte": ["The news makes both boys very emotional.", "Both cry – then Rowdy hits Junior and leaves."],
+      "fehler": "Overlooking that Rowdy is also deeply hurt."
+    },
+    {
+      "id": "en8-01", "kapitel": 8, "stufe": 1, "typ": "auswahl",
+      "frage": "Who is 'the only other Indian' at Reardan High School?",
+      "optionen": ["the school mascot", "the principal", "the bus driver", "Gordy"],
+      "antwort": "the school mascot",
+      "tipp": "It is not a real person – it is a symbol of the school.",
+      "schritte": ["Reardan's sports teams are called the Indians.", "So the only other 'Indian' is the mascot – a bitter joke."],
+      "fehler": "Thinking there is another Indian student. Junior is completely alone."
+    },
+    {
+      "id": "en8-02", "kapitel": 8, "stufe": 1, "typ": "auswahl",
+      "frage": "Why do Penelope and her friends laugh at Junior on the first day?",
+      "optionen": [
+        "They think 'Junior' is a funny name.",
+        "He stutters very badly.",
+        "He says his name in the Spokane language.",
+        "He forgets his name."
+      ],
+      "antwort": "They think 'Junior' is a funny name.",
+      "tipp": "On the rez everybody calls him by his nickname.",
+      "schritte": ["Penelope asks his name and he says 'Junior'.", "She and her friends laugh at the name.", "Then the teacher calls him 'Arnold Spirit', and Penelope asks why he didn't tell her his real name. Junior says he is both – a sign of his two identities."],
+      "fehler": "Missing the theme: his two names show that he lives in two worlds."
+    },
+    {
+      "id": "en8-03", "kapitel": 8, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "Which pretty girl laughs at Junior about his name on the first day? (first name)",
+      "antwort": ["Penelope"],
+      "tipp": "She becomes very important for him later.",
+      "schritte": ["Penelope is a popular, beautiful girl at Reardan.", "At first she laughs at him – later they become close friends."],
+      "fehler": "Mixing her up with Dawn, the girl Junior loved at 12."
+    },
+    {
+      "id": "en8-04", "kapitel": 8, "stufe": 2, "typ": "auswahl",
+      "frage": "What does Roger do that makes Junior punch him?",
+      "optionen": [
+        "He tells a racist joke about Indians.",
+        "He steals Junior's backpack.",
+        "He hits Penelope.",
+        "He tears up Junior's cartoons."
+      ],
+      "antwort": "He tells a racist joke about Indians.",
+      "tipp": "It is an insult against Junior's people.",
+      "schritte": ["Roger, a big football player, tells a racist joke.", "Junior punches him in the face – that is how fights work on the rez."],
+      "fehler": "Forgetting the reason – Junior defends his dignity."
+    },
+    {
+      "id": "en8-05", "kapitel": 8, "stufe": 2, "typ": "auswahl",
+      "frage": "How does Roger react after Junior punches him?",
+      "optionen": [
+        "He is shocked, calls Junior crazy and walks away.",
+        "He hits Junior back very hard.",
+        "He runs to the principal.",
+        "He starts crying and apologizes."
+      ],
+      "antwort": "He is shocked, calls Junior crazy and walks away.",
+      "tipp": "In Reardan, fights don't work the same way as on the rez.",
+      "schritte": ["Junior expects a big fight.", "But Roger only says he is crazy and leaves.", "Junior learns that the rules in Reardan are different."],
+      "fehler": "Thinking there is a big fight. The surprise is that there is none."
+    },
+    {
+      "id": "en8-06", "kapitel": 8, "stufe": 3, "typ": "auswahl",
+      "frage": "What advice does Junior's father give him before the first day at Reardan?",
+      "optionen": [
+        "Remember that the white kids are not better than you – you are a warrior.",
+        "Try to look like the white kids.",
+        "Don't talk to anybody.",
+        "Come home if it gets difficult."
+      ],
+      "antwort": "Remember that the white kids are not better than you – you are a warrior.",
+      "tipp": "He wants Junior to feel strong and proud.",
+      "schritte": ["His father wants to give him courage.", "He tells Junior that he is just as good as the white kids."],
+      "fehler": "Forgetting the theme of pride and courage."
+    },
+    {
+      "id": "en9-01", "kapitel": 9, "stufe": 1, "typ": "auswahl",
+      "frage": "Who gives Junior advice in chapter 9?",
+      "optionen": ["his grandmother", "Mr. P", "his sister Mary", "Rowdy"],
+      "antwort": "his grandmother",
+      "tipp": "Look at the chapter title.",
+      "schritte": ["Grandmother Spirit is wise and kind.", "She explains the situation with Roger to Junior."],
+      "fehler": "A chapter title is often the answer to a quiz question – read them carefully!"
+    },
+    {
+      "id": "en9-02", "kapitel": 9, "stufe": 2, "typ": "auswahl",
+      "frage": "What does Grandmother Spirit think about the fight with Roger?",
+      "optionen": [
+        "Roger now respects Junior.",
+        "Junior should apologize to Roger.",
+        "Junior must leave Reardan.",
+        "Roger will kill Junior."
+      ],
+      "antwort": "Roger now respects Junior.",
+      "tipp": "She sees the punch differently than Junior.",
+      "schritte": ["Junior is afraid of Roger's revenge.", "His grandmother says that Roger and the other boys will respect him now."],
+      "fehler": "Thinking the punch only made things worse."
+    },
+    {
+      "id": "en9-03", "kapitel": 9, "stufe": 1, "typ": "auswahl",
+      "frage": "Why can't Junior's father always drive him to Reardan?",
+      "optionen": ["There is often no money for gas.", "He doesn't have a driver's license.", "He works in Seattle.", "The car is too small."],
+      "antwort": "There is often no money for gas.",
+      "tipp": "Poverty again.",
+      "schritte": ["Reardan is far from Wellpinit.", "Often the family has no money for gas.", "This time Eugene, his dad's best friend, gives him a ride on his motorcycle."],
+      "fehler": "Forgetting that poverty affects every part of his life, even the way to school."
+    },
+    {
+      "id": "en9-04", "kapitel": 9, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "Who is the friend of Junior's father that drives Junior to school on a motorcycle? (first name)",
+      "antwort": ["Eugene"],
+      "tipp": "It starts with E.",
+      "schritte": ["Eugene is Junior's father's best friend.", "He gives Junior a ride on his motorcycle."],
+      "fehler": "Forgetting this name – Eugene is Junior's father's best friend."
+    },
+    {
+      "id": "en9-05", "kapitel": 9, "stufe": 3, "typ": "auswahl",
+      "frage": "What does Penelope mean when she calls Junior 'the boy who can't figure out his own name'?",
+      "optionen": [
+        "She makes fun of him for being called both Junior and Arnold.",
+        "She thinks he has a bad memory.",
+        "She is angry because he forgot her name.",
+        "She wants to give him a new name."
+      ],
+      "antwort": "She makes fun of him for being called both Junior and Arnold.",
+      "tipp": "Remember chapter 8.",
+      "schritte": ["On the first day he said 'Junior', but the teacher called him 'Arnold'.", "Penelope teases him about it.", "It shows again his split identity."],
+      "fehler": "Missing the link between the name and his identity."
+    },
+    {
+      "id": "en10-01", "kapitel": 10, "stufe": 1, "typ": "auswahl",
+      "frage": "Chapter 10 is a flashback. How old was Junior then?",
+      "optionen": ["12", "6", "16", "18"],
+      "antwort": "12",
+      "tipp": "It was a few years before high school.",
+      "schritte": ["Junior remembers a time when he was 12 years old.", "Then he was in love with a girl called Dawn."],
+      "fehler": "Forgetting that this chapter happens in the past (flashback)."
+    },
+    {
+      "id": "en10-02", "kapitel": 10, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "What was the name of the girl Junior was in love with when he was 12?",
+      "antwort": ["Dawn"],
+      "tipp": "It is also a word for the early morning.",
+      "schritte": ["Junior was in love with Dawn.", "She was a girl from the reservation."],
+      "fehler": "Writing 'Penelope' – Penelope is the girl at Reardan."
+    },
+    {
+      "id": "en10-03", "kapitel": 10, "stufe": 2, "typ": "auswahl",
+      "frage": "What does Junior do when he tells Rowdy about his love for Dawn?",
+      "optionen": ["He starts crying.", "He laughs at himself.", "He draws Dawn.", "He gets into a fight."],
+      "antwort": "He starts crying.",
+      "tipp": "Look at the chapter title: 'Tears of a Clown'.",
+      "schritte": ["Junior tells Rowdy about his feelings for Dawn.", "When Rowdy tells him that Dawn doesn't care about him, Junior cries hard."],
+      "fehler": "Missing the link to the chapter title."
+    },
+    {
+      "id": "en10-04", "kapitel": 10, "stufe": 2, "typ": "auswahl",
+      "frage": "How does Rowdy react when Junior cries?",
+      "optionen": [
+        "He thinks crying is weak, but he promises not to tell anybody.",
+        "He tells the whole school.",
+        "He cries with him.",
+        "He goes to Dawn and tells her."
+      ],
+      "antwort": "He thinks crying is weak, but he promises not to tell anybody.",
+      "tipp": "Rowdy is tough – but also loyal.",
+      "schritte": ["Rowdy doesn't like tears – for him boys must be tough.", "But he keeps Junior's secret.", "That shows his loyalty."],
+      "fehler": "Seeing only the tough side of Rowdy."
+    },
+    {
+      "id": "en10-05", "kapitel": 10, "stufe": 3, "typ": "auswahl",
+      "frage": "Why does Junior remember this scene now, after Rowdy has become his enemy?",
+      "optionen": [
+        "He misses the close friendship he had with Rowdy.",
+        "He wants to take revenge on Rowdy.",
+        "He wants to get back together with Dawn.",
+        "He wants to show that Rowdy was always mean."
+      ],
+      "antwort": "He misses the close friendship he had with Rowdy.",
+      "tipp": "Think about how lonely he is right now.",
+      "schritte": ["After the transfer, Junior has lost Rowdy.", "The memory shows how close they used to be.", "Junior is sad and misses his best friend."],
+      "fehler": "Not understanding why a flashback is used: it shows what Junior has lost. (This is an interpretation – the book doesn't say it directly.)"
+    }
+  ]
+}

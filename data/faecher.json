@@ -70,6 +70,56 @@
           "datei": "data/mathe/funktionstypen.json"
         }
       ]
+    },
+    {
+      "id": "englisch",
+      "name": "Englisch: Part-Time Indian",
+      "icon": "🇬🇧",
+      "farbe": "#0fb9b1",
+      "themen": [
+        {
+          "id": "kapitel-01-05",
+          "name": "Quiz: Chapters 1–5",
+          "icon": "📗",
+          "farbe": "#20bf6b",
+          "datei": "data/englisch/kapitel-01-05.json"
+        },
+        {
+          "id": "kapitel-06-10",
+          "name": "Quiz: Chapters 6–10",
+          "icon": "📘",
+          "farbe": "#0984e3",
+          "datei": "data/englisch/kapitel-06-10.json"
+        },
+        {
+          "id": "kapitel-11-15",
+          "name": "Quiz: Chapters 11–15",
+          "icon": "📙",
+          "farbe": "#fa8231",
+          "datei": "data/englisch/kapitel-11-15.json"
+        },
+        {
+          "id": "figurenvergleich",
+          "name": "Character comparison",
+          "icon": "👥",
+          "farbe": "#a55eea",
+          "datei": "data/englisch/figurenvergleich.json"
+        },
+        {
+          "id": "tagebuch",
+          "name": "Diary entry trainer",
+          "icon": "✍️",
+          "farbe": "#e84393",
+          "datei": "data/englisch/tagebuch.json"
+        },
+        {
+          "id": "vokabeln",
+          "name": "Vocabulary cards",
+          "icon": "🃏",
+          "farbe": "#eb3b5a",
+          "datei": "data/englisch/vokabeln.json"
+        }
+      ]
     }
   ]
 }

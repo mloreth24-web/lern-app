@@ -1,0 +1,349 @@
+{
+  "thema": "Part-Time Indian – Chapters 11–15",
+  "fragen": [
+    {
+      "id": "en11-01", "kapitel": 11, "stufe": 1, "typ": "auswahl",
+      "frage": "What costume do Junior and Penelope both wear on Halloween?",
+      "optionen": ["a homeless person", "a vampire", "a superhero", "an Indian warrior"],
+      "antwort": "a homeless person",
+      "tipp": "They both choose the same costume by chance.",
+      "schritte": ["Junior and Penelope both dress up as homeless people.", "Junior hopes it is a sign that they belong together."],
+      "fehler": "Guessing a typical Halloween costume. Theirs is unusual."
+    },
+    {
+      "id": "en11-02", "kapitel": 11, "stufe": 2, "typ": "auswahl",
+      "frage": "Why does Penelope wear her costume?",
+      "optionen": [
+        "She wants to make a political statement and collect money for a good cause.",
+        "She has no money for a real costume.",
+        "She wants to make fun of Junior.",
+        "Her father forces her."
+      ],
+      "antwort": "She wants to make a political statement and collect money for a good cause.",
+      "tipp": "She collects spare change instead of candy.",
+      "schritte": ["Penelope says her costume is a political statement.", "She collects spare change for charity.", "Junior also decides to collect money for her cause."],
+      "fehler": "Thinking Penelope is poor – her family is well-off."
+    },
+    {
+      "id": "en11-03", "kapitel": 11, "stufe": 1, "typ": "auswahl",
+      "frage": "Where does Junior go trick-or-treating?",
+      "optionen": ["on the reservation", "in Reardan", "in Spokane city", "in Montana"],
+      "antwort": "on the reservation",
+      "tipp": "He goes back home after school.",
+      "schritte": ["Junior goes trick-or-treating on the rez.", "He collects money for Penelope's cause."],
+      "fehler": "Mixing up the two places – this matters for what happens next."
+    },
+    {
+      "id": "en11-04", "kapitel": 11, "stufe": 1, "typ": "auswahl",
+      "frage": "What happens to Junior on his way home on Halloween?",
+      "optionen": [
+        "Masked boys attack him and steal his money and candy.",
+        "He finds a lot of money in the street.",
+        "Penelope kisses him.",
+        "His father picks him up with the car."
+      ],
+      "antwort": "Masked boys attack him and steal his money and candy.",
+      "tipp": "It is a violent scene.",
+      "schritte": ["Some boys in masks attack Junior.", "They beat him up and take the money and his candy."],
+      "fehler": "Forgetting who he collected the money for."
+    },
+    {
+      "id": "en11-05", "kapitel": 11, "stufe": 3, "typ": "auswahl",
+      "frage": "Who does Junior wonder might have been one of the attackers, although he refuses to believe it?",
+      "optionen": ["Rowdy", "Roger", "Gordy", "Eugene"],
+      "antwort": "Rowdy",
+      "tipp": "It is someone who is very angry at him.",
+      "schritte": ["Junior wonders if Rowdy was one of the masked boys.", "But he refuses to believe it – he still thinks Rowdy would not hurt him.", "It shows how deep the conflict has become."],
+      "fehler": "Choosing Roger – the attack happens on the rez, not in Reardan."
+    },
+    {
+      "id": "en11-06", "kapitel": 11, "stufe": 2, "typ": "auswahl",
+      "frage": "How does Penelope react when Junior tells her about the attack?",
+      "optionen": [
+        "She is kind, feels sorry for him and touches his bruises.",
+        "She laughs at him.",
+        "She is angry because the money is gone.",
+        "She doesn't listen."
+      ],
+      "antwort": "She is kind, feels sorry for him and touches his bruises.",
+      "tipp": "This is an early sign that she cares about him.",
+      "schritte": ["Junior tells Penelope what happened.", "She is sympathetic and gently touches his bruises.", "Their relationship starts to change."],
+      "fehler": "Thinking she still doesn't care about him."
+    },
+    {
+      "id": "en12-01", "kapitel": 12, "stufe": 2, "typ": "auswahl",
+      "frage": "How does Junior feel in the time before Thanksgiving?",
+      "optionen": [
+        "Very lonely – he doesn't belong in Reardan or on the reservation.",
+        "Very happy with lots of new friends.",
+        "Bored because school is too easy.",
+        "Angry at his parents."
+      ],
+      "antwort": "Very lonely – he doesn't belong in Reardan or on the reservation.",
+      "tipp": "He feels like he is 'half' everything.",
+      "schritte": ["In Reardan he is the only Indian.", "On the rez people call him a traitor.", "He feels like he doesn't fully belong anywhere."],
+      "fehler": "Forgetting the theme of identity and belonging."
+    },
+    {
+      "id": "en12-02", "kapitel": 12, "stufe": 1, "typ": "auswahl",
+      "frage": "What does Junior correct in Mr. Dodge's science class?",
+      "optionen": [
+        "how petrified wood is formed",
+        "the date of a war",
+        "a math formula",
+        "the name of a planet"
+      ],
+      "antwort": "how petrified wood is formed",
+      "tipp": "It is about wood that has turned to stone.",
+      "schritte": ["Mr. Dodge says something wrong about petrified wood.", "Junior knows the right answer and says so.", "The teacher is annoyed and makes fun of him."],
+      "fehler": "Mixing up the teachers: Mr. Dodge is at Reardan, Mr. P was on the rez."
+    },
+    {
+      "id": "en12-03", "kapitel": 12, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "Which smart student supports Junior in science class and later becomes his friend? (first name)",
+      "antwort": ["Gordy"],
+      "tipp": "He is called the class genius.",
+      "schritte": ["Gordy says Junior is right about petrified wood.", "Afterwards they become friends."],
+      "fehler": "Mixing him up with Roger, the football player."
+    },
+    {
+      "id": "en12-04", "kapitel": 12, "stufe": 2, "typ": "auswahl",
+      "frage": "What does Gordy teach Junior about books?",
+      "optionen": [
+        "Read a good book several times – it gives you joy and new ideas each time.",
+        "Only read books that are short.",
+        "Books are boring, the internet is better.",
+        "Always read the end first."
+      ],
+      "antwort": "Read a good book several times – it gives you joy and new ideas each time.",
+      "tipp": "He reads the same book more than once.",
+      "schritte": ["Gordy reads books again and again.", "First he reads for the story, then he pays attention to the words.", "Junior learns that reading and learning can be exciting."],
+      "fehler": "Missing the point: knowledge and books can bring joy."
+    },
+    {
+      "id": "en12-05", "kapitel": 12, "stufe": 2, "typ": "auswahl",
+      "frage": "What news about his sister Mary does Junior get in chapter 12?",
+      "optionen": [
+        "She has married a man from another tribe and moved to Montana.",
+        "She is going to Reardan, too.",
+        "She has become a famous writer.",
+        "She is very ill."
+      ],
+      "antwort": "She has married a man from another tribe and moved to Montana.",
+      "tipp": "She finally leaves the basement.",
+      "schritte": ["Mary marries a Flathead Indian.", "She moves away to Montana.", "She is following her dreams – like Junior."],
+      "fehler": "Forgetting that Mary also leaves the reservation – Junior believes he inspired her."
+    },
+    {
+      "id": "en12-06", "kapitel": 12, "stufe": 1, "typ": "auswahl",
+      "frage": "How does Junior often get home from Reardan?",
+      "optionen": [
+        "He walks or hitchhikes.",
+        "He takes a taxi.",
+        "Rowdy drives him.",
+        "He rides his horse."
+      ],
+      "antwort": "He walks or hitchhikes.",
+      "tipp": "His family often has no gas money.",
+      "schritte": ["The bus only goes to the edge of the reservation.", "After that he has to walk or hitchhike."],
+      "fehler": "Forgetting the theme of poverty."
+    },
+    {
+      "id": "en13-01", "kapitel": 13, "stufe": 1, "typ": "auswahl",
+      "frage": "How does Mary contact Junior in chapter 13?",
+      "optionen": ["by e-mail", "by phone", "by letter", "by visiting him"],
+      "antwort": "by e-mail",
+      "tipp": "Look at the chapter title.",
+      "schritte": ["Mary writes Junior an e-mail from Montana."],
+      "fehler": "Read chapter titles – they help a lot!"
+    },
+    {
+      "id": "en13-02", "kapitel": 13, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "In which US state does Mary live now?",
+      "antwort": ["Montana"],
+      "tipp": "It is east of Washington.",
+      "schritte": ["Mary now lives on the Flathead Reservation in Montana."],
+      "fehler": "Writing 'Washington' – that is where Junior lives."
+    },
+    {
+      "id": "en13-03", "kapitel": 13, "stufe": 2, "typ": "auswahl",
+      "frage": "How does Mary describe her new life?",
+      "optionen": [
+        "She is very happy – it feels like a dream come true.",
+        "She is homesick and wants to come back.",
+        "She is bored and lonely.",
+        "She is angry at her husband."
+      ],
+      "antwort": "She is very happy – it feels like a dream come true.",
+      "tipp": "Her e-mail is very positive.",
+      "schritte": ["Mary writes that she loves her new life.", "She describes Montana with great enthusiasm."],
+      "fehler": "Expecting a sad e-mail. At this point Mary is full of hope."
+    },
+    {
+      "id": "en13-04", "kapitel": 13, "stufe": 3, "typ": "auswahl",
+      "frage": "Why is Mary's e-mail important for Junior?",
+      "optionen": [
+        "It shows him that leaving can lead to a happier life.",
+        "It tells him to come back to Wellpinit.",
+        "It asks him for money.",
+        "It tells him to stop drawing."
+      ],
+      "antwort": "It shows him that leaving can lead to a happier life.",
+      "tipp": "Both siblings left the rez to follow their dreams.",
+      "schritte": ["Mary and Junior both leave in their own way.", "Her happiness gives Junior hope that his decision was right."],
+      "fehler": "Not seeing the parallel between Mary and Junior."
+    },
+    {
+      "id": "en13-06", "kapitel": 13, "stufe": 1, "typ": "auswahl",
+      "frage": "Which food does Mary mention in her e-mail that is as good as Grandmother's?",
+      "optionen": ["fry bread", "pumpkin pie", "fried chicken", "pizza"],
+      "antwort": "fry bread",
+      "tipp": "It is a traditional Indian bread that is fried.",
+      "schritte": ["Mary writes that she ate fry bread in Montana.", "She says it tastes as good as Grandmother Spirit's."],
+      "fehler": "Mixing it up with the pumpkin pie from Thanksgiving (chapter 14).",
+      "fehlerJeAntwort": { "pumpkin pie": "Pumpkin pie belongs to the Thanksgiving chapter with Rowdy (ch. 14)." }
+    },
+    {
+      "id": "en13-05", "kapitel": 12, "stufe": 2, "typ": "auswahl",
+      "frage": "Whom has Mary married?",
+      "optionen": ["a Flathead Indian from Montana", "a white farmer from Reardan", "Rowdy's cousin", "a teacher from Seattle"],
+      "antwort": "a Flathead Indian from Montana",
+      "tipp": "He belongs to another tribe in another state.",
+      "schritte": ["Mary marries a Flathead Indian.", "She moves with him to the Flathead Reservation in Montana.", "Junior learns this in chapter 12; in her e-mail (chapter 13) she writes about her honeymoon."],
+      "fehler": "Forgetting that Mary stays among Indians – but in a different place."
+    },
+    {
+      "id": "en14-05", "kapitel": 14, "stufe": 1, "typ": "auswahl",
+      "frage": "Who opens the door when Junior goes to Rowdy's house on Thanksgiving?",
+      "optionen": ["Rowdy's father", "Rowdy", "Rowdy's mother", "nobody"],
+      "antwort": "Rowdy's father",
+      "tipp": "He tells Junior that Rowdy isn't home.",
+      "schritte": ["Rowdy's father opens the door.", "He says Rowdy is not there – but Junior then sees Rowdy at the window."],
+      "fehler": "Thinking Rowdy talks to Junior. He only shows himself at the window."
+    },
+    {
+      "id": "en14-01", "kapitel": 14, "stufe": 1, "typ": "auswahl",
+      "frage": "What did Junior and Rowdy always do together on Thanksgiving?",
+      "optionen": [
+        "They had a pumpkin-pie eating contest.",
+        "They went hunting.",
+        "They played football in the snow.",
+        "They watched movies all night."
+      ],
+      "antwort": "They had a pumpkin-pie eating contest.",
+      "tipp": "It has to do with a typical Thanksgiving dessert.",
+      "schritte": ["Rowdy used to come over on Thanksgiving for a pumpkin-pie eating contest.", "This year Rowdy isn't there."],
+      "fehler": "A detail question – it shows what Junior has lost."
+    },
+    {
+      "id": "en14-02", "kapitel": 14, "stufe": 2, "typ": "auswahl",
+      "frage": "What does Junior draw for Rowdy?",
+      "optionen": [
+        "the two of them as superheroes, touching their fists",
+        "Rowdy as a monster",
+        "Penelope",
+        "the Reardan school"
+      ],
+      "antwort": "the two of them as superheroes, touching their fists",
+      "tipp": "It is a picture of friendship.",
+      "schritte": ["Junior draws himself and Rowdy as superheroes.", "In the picture, they are friends again.", "He brings the drawing to Rowdy's house."],
+      "fehler": "Forgetting that Junior tries to make peace."
+    },
+    {
+      "id": "en14-03", "kapitel": 14, "stufe": 2, "typ": "auswahl",
+      "frage": "What does Rowdy do when Junior comes to his house?",
+      "optionen": [
+        "He doesn't come out and shows Junior a rude gesture from the window.",
+        "He hugs him.",
+        "He tears up the drawing in front of him.",
+        "He invites him in for dinner."
+      ],
+      "antwort": "He doesn't come out and shows Junior a rude gesture from the window.",
+      "tipp": "Rowdy is still angry.",
+      "schritte": ["Rowdy's father says that Rowdy isn't home.", "But Junior sees Rowdy at the window – he gives him the middle finger."],
+      "fehler": "Thinking they make up here. Rowdy is still angry."
+    },
+    {
+      "id": "en14-04", "kapitel": 14, "stufe": 3, "typ": "auswahl",
+      "frage": "Why does Junior still feel a little hopeful at the end of chapter 14?",
+      "optionen": [
+        "Rowdy did not destroy the drawing.",
+        "Rowdy says sorry.",
+        "Rowdy's father invites him back.",
+        "Rowdy sends him an e-mail."
+      ],
+      "antwort": "Rowdy did not destroy the drawing.",
+      "tipp": "Junior looks for a small positive sign.",
+      "schritte": ["Rowdy is still angry.", "But Junior sees him at the window holding the drawing – he hasn't torn it up.", "Junior hopes there is still some respect and friendship left."],
+      "fehler": "Missing the small sign of hope."
+    },
+    {
+      "id": "en15-01", "kapitel": 15, "stufe": 1, "typ": "auswahl",
+      "frage": "What does Junior find out about Penelope in chapter 15?",
+      "optionen": [
+        "She has an eating disorder.",
+        "She is moving to another town.",
+        "She is in love with Roger.",
+        "She cannot read."
+      ],
+      "antwort": "She has an eating disorder.",
+      "tipp": "He hears something in the girls' bathroom.",
+      "schritte": ["Junior hears someone being sick in the girls' bathroom.", "It is Penelope – she has bulimia, an eating disorder."],
+      "fehler": "Forgetting that even the 'perfect' popular girl has serious problems."
+    },
+    {
+      "id": "en15-02", "kapitel": 15, "stufe": 2, "typ": "auswahl",
+      "frage": "Why does Penelope have problems, although she seems perfect?",
+      "optionen": [
+        "She is lonely and afraid.",
+        "She is very poor.",
+        "She is bullied by Junior.",
+        "She is failing all her classes."
+      ],
+      "antwort": "She is lonely and afraid.",
+      "tipp": "Being popular doesn't mean being happy.",
+      "schritte": ["Penelope tells Junior that she is lonely and scared.", "Junior learns that everyone has hidden problems."],
+      "fehler": "Thinking rich and popular people have no problems."
+    },
+    {
+      "id": "en15-03", "kapitel": 15, "stufe": 1, "typ": "eingabe", "tastatur": "text",
+      "frage": "Which famous university does Penelope dream of going to? (name)",
+      "antwort": ["Stanford", "Stanford University"],
+      "tipp": "It is in California.",
+      "schritte": ["Penelope wants to study architecture at Stanford.", "She wants to travel the world."],
+      "fehler": "Guessing Harvard. Her dream is Stanford."
+    },
+    {
+      "id": "en15-04", "kapitel": 15, "stufe": 1, "typ": "auswahl",
+      "frage": "What does Penelope want to study?",
+      "optionen": ["architecture", "medicine", "law", "art"],
+      "antwort": "architecture",
+      "tipp": "It is about designing buildings.",
+      "schritte": ["Penelope dreams of studying architecture.", "Junior admires her big dreams."],
+      "fehler": "A detail question – learn it together with 'Stanford'."
+    },
+    {
+      "id": "en15-05", "kapitel": 15, "stufe": 2, "typ": "auswahl",
+      "frage": "How does Penelope's father Earl feel about Indians?",
+      "optionen": ["He is racist.", "He loves Indian culture.", "He is an Indian himself.", "He doesn't know any Indians."],
+      "antwort": "He is racist.",
+      "tipp": "That makes it difficult for Junior to be with Penelope.",
+      "schritte": ["Earl is protective of his daughter.", "He also has racist views about Indians."],
+      "fehler": "Forgetting that racism is still a problem in Reardan."
+    },
+    {
+      "id": "en15-06", "kapitel": 15, "stufe": 3, "typ": "auswahl",
+      "frage": "What do Junior and Penelope have in common?",
+      "optionen": [
+        "Both want to leave their small town and follow big dreams.",
+        "Both grew up on the reservation.",
+        "Both are bad at school.",
+        "Both have the same disease."
+      ],
+      "antwort": "Both want to leave their small town and follow big dreams.",
+      "tipp": "Think about Stanford and Reardan.",
+      "schritte": ["Penelope feels trapped in Reardan.", "Junior wanted to leave Wellpinit.", "Both are dreamers who want more from life."],
+      "fehler": "Seeing only the differences. Their dreams connect them."
+    }
+  ]
+}
