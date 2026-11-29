@@ -95,7 +95,13 @@ sup { font-size: 0.7em; line-height: 0; }
   transition: width .4s ease;
 }
 
-.fuss { text-align: center; margin-top: 10px; }
+.fuss { text-align: center; margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; }
+
+/* Begrüßung beim ersten Start */
+.willkommen { text-align: center; margin-top: 8vh; }
+.willkommen p { color: var(--text-leise); margin: 8px 0 20px; line-height: 1.45; }
+.willkommen .klein { font-size: 0.85rem; margin: 10px 0 0; }
+.willkommen .link-knopf { display: block; margin: 8px auto 0; }
 .link-knopf { color: var(--text-leise); text-decoration: underline; padding: 12px; font-size: 0.9rem; }
 
 /* ---------- Knöpfe ---------- */

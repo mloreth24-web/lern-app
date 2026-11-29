@@ -9,6 +9,7 @@ Eine Quiz-App zum Lernen – läuft im Browser auf iPhone, iPad und PC und läss
 ## 🔒 Datenschutz
 
 - **Kein Login, keine Datenbank, keine Analytics, keine Werbung, keine externen Schriften oder Dienste.**
+- Der **Vorname** wird beim ersten Start abgefragt (freiwillig) und steht nirgends im Code – nur auf dem Gerät.
 - Punkte, Highscores und Fortschritt liegen nur im **localStorage des Browsers** auf dem jeweiligen Gerät (Schlüssel `lernapp-spielstand-v1`). Sie werden nie gesendet.
 - Die App lädt ausschließlich ihre eigenen Dateien (HTML, CSS, JS, Icons, Fragen-JSON). Das wird doppelt abgesichert:
   1. Eine **Content-Security-Policy** in `index.html` verbietet dem Browser jede Verbindung zu fremden Servern.

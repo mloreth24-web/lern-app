@@ -210,13 +210,71 @@ function eingabeRichtig(eingabe, antwort) {
 }
 
 // =========================================================
-// 4. Startbildschirm
+// 4. Begrüßung
+//    Der Name wird nur auf dem Gerät gespeichert (localStorage),
+//    er steht nirgends im Code und landet nie auf GitHub.
+// =========================================================
+const SPRUECHE = [
+  'Bock auf ’ne Runde? 🔥',
+  'Mathe-Mode: an. 😎',
+  'Kurze Runde, großer Effekt. 💪',
+  'Heute schon Punkte gesammelt? 👀',
+  'Du packst das. Easy. ✨',
+  'Der Highscore wartet auf dich. 🏆',
+  'Zehn Fragen. Du schaffst das. 🚀',
+];
+
+const name = () => (spielstand.name || '').trim();
+// "Stark{, Marla}!" → mit Name: "Stark, Marla!", ohne Name: "Stark!"
+const mitName = (text, trenner = ', ') => text.replace('{name}', name() ? trenner + esc(name()) : '');
+
+function begruessung() {
+  const stunde = new Date().getHours();
+  if (stunde >= 5 && stunde < 10) return { titel: mitName('Morgen{name} ☀️'), text: 'Kurz was lernen, bevor’s losgeht?' };
+  if (stunde >= 22 || stunde < 5) return { titel: mitName('Noch wach{name}? 🌙'), text: 'Eine Runde geht noch – dann ab ins Bett.' };
+  return { titel: mitName('Hey{name} 👋'), text: zufall(SPRUECHE) };
+}
+
+function zeigeNamensfrage() {
+  zeige(`
+    <div class="karte willkommen">
+      <div class="gross-icon">👋</div>
+      <h1>Hey, willkommen!</h1>
+      <p>Wie heißt du? Dann weiß die App, wen sie anfeuern soll.</p>
+      <form id="namensform" autocomplete="off">
+        <input class="eingabe" id="namensfeld" type="text" maxlength="20" placeholder="Dein Vorname"
+               autocapitalize="words" autocorrect="off" spellcheck="false" aria-label="Dein Vorname" value="${esc(name())}">
+        <div style="height:14px"></div>
+        <button class="haupt" type="submit">Los geht’s 🚀</button>
+      </form>
+      <button class="link-knopf" id="ohne-name">Lieber ohne Namen</button>
+      <p class="klein">🔒 Dein Name bleibt nur auf diesem Gerät.</p>
+    </div>`);
+  app.querySelector('#namensform').addEventListener('submit', e => {
+    e.preventDefault();
+    spielstand.name = app.querySelector('#namensfeld').value.trim().slice(0, 20);
+    spielstand.nameGefragt = true;
+    speichere();
+    zeigeStart();
+  });
+  beiKlick('#ohne-name', () => {
+    spielstand.name = '';
+    spielstand.nameGefragt = true;
+    speichere();
+    zeigeStart();
+  });
+}
+
+// =========================================================
+// 5. Startbildschirm
 // =========================================================
 function zeigeStart() {
   runde = null;
+  if (!spielstand.nameGefragt) { zeigeNamensfrage(); return; }
+  const hallo = begruessung();
   let html = `
     <header class="kopf">
-      <div><h1>Hallo! 👋</h1><p>Was möchtest du heute üben?</p></div>
+      <div><h1>${hallo.titel}</h1><p>${hallo.text}</p></div>
       <div class="punkte-badge" title="Gesamtpunkte">🏆 ${spielstand.gesamtPunkte}</div>
     </header>`;
 
@@ -241,13 +299,18 @@ function zeigeStart() {
     }
     html += `</div></section>`;
   }
-  html += `<div class="fuss"><button class="link-knopf" id="zuruecksetzen">Fortschritt zurücksetzen</button></div>`;
+  html += `<div class="fuss">
+      <button class="link-knopf" id="name-aendern">${name() ? 'Name ändern' : 'Namen eingeben'}</button>
+      <button class="link-knopf" id="zuruecksetzen">Fortschritt zurücksetzen</button>
+    </div>`;
   zeige(html);
 
   beiKlick('.thema-karte', el => zeigeStufenwahl(findeThema(el.dataset.thema)));
+  beiKlick('#name-aendern', zeigeNamensfrage);
   beiKlick('#zuruecksetzen', () => {
     if (confirm('Wirklich alle Punkte, Highscores und den Fortschritt löschen?')) {
-      spielstand = { gesamtPunkte: 0, themen: {} };
+      // Der Name bleibt erhalten, nur Punkte und Fortschritt werden gelöscht
+      spielstand = { gesamtPunkte: 0, themen: {}, name: spielstand.name, nameGefragt: spielstand.nameGefragt };
       speichere();
       zeigeStart();
     }
@@ -546,10 +609,10 @@ function zeigeErgebnis() {
 
   const quote = richtig / gesamt;
   const [icon, text] =
-    quote >= 0.9 ? ['🏆', 'Wahnsinn – fast alles richtig!'] :
-    quote >= 0.7 ? ['🎉', 'Richtig gut gemacht!'] :
-    quote >= 0.5 ? ['👍', 'Ordentlich! Mit etwas Übung wird es noch besser.'] :
-                   ['💪', 'Dranbleiben! Lies dir die Erklärungen noch mal durch und versuch es gleich wieder.'];
+    quote >= 0.9 ? ['🏆', mitName('Krass{name}! Fast alles richtig. Absolut stark.')] :
+    quote >= 0.7 ? ['🎉', mitName('Richtig gut{name}! Da geht noch was Richtung Highscore.')] :
+    quote >= 0.5 ? ['👍', mitName('Solide{name}! Mit ein bisschen Übung sitzt das bald.')] :
+                   ['💪', mitName('Nicht aufgeben{name}! Schau dir die Lösungswege nochmal an und starte direkt neu.')];
 
   zeige(`
     <div class="karte ergebnis">
