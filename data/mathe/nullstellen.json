@@ -1,0 +1,445 @@
+{
+  "thema": "Nullstellen von Funktionen",
+  "fragen": [
+    {
+      "id": "ns-01",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Was ist eine Nullstelle einer Funktion f?",
+      "optionen": ["Ein x-Wert, für den f(x) = 0 ist", "Der Schnittpunkt mit der y-Achse", "Der höchste Punkt des Graphen", "Ein x-Wert, für den f(x) = 1 ist"],
+      "antwort": "Ein x-Wert, für den f(x) = 0 ist",
+      "tipp": "Das Wort verrät es schon: An der Null-Stelle ist der Funktionswert …",
+      "schritte": [
+        "Nullstelle = x-Wert, an dem der Funktionswert 0 ist: f(x) = 0",
+        "Der Punkt hat dort die Koordinaten (x | 0)",
+        "Alle Punkte mit y = 0 liegen auf der x-Achse → dort schneidet oder berührt der Graph die x-Achse",
+        "So findest du Nullstellen: f(x) = 0 setzen und nach x auflösen"
+      ],
+      "fehler": "Nullstelle und y-Achsenabschnitt verwechseln. Der y-Achsenabschnitt ist f(0) – dort ist x = 0, nicht y = 0.",
+      "fehlerJeAntwort": {
+        "Der Schnittpunkt mit der y-Achse": "Der y-Achsenabschnitt ist f(0). Bei einer Nullstelle ist dagegen f(x) = 0.",
+        "Der höchste Punkt des Graphen": "Der höchste Punkt heißt Hochpunkt (bei einer nach unten geöffneten Parabel: Scheitel). Er kann zufällig auf der x-Achse liegen – die Definition einer Nullstelle ist aber f(x) = 0."
+      }
+    },
+    {
+      "id": "ns-02",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "Bestimme die Nullstelle von f(x) = 2x − 6.",
+      "antwort": "3",
+      "tipp": "Setze 2x − 6 = 0 und bring erst die 6 auf die andere Seite.",
+      "schritte": [
+        "Ansatz: 2x − 6 = 0",
+        "| + 6 → 2x = 6",
+        "| : 2 → x = 3",
+        "Probe: 2 · 3 − 6 = 0 ✔"
+      ],
+      "fehler": "Beim Rüberbringen das Vorzeichen nicht umdrehen (→ x = −3). Eine Probe zeigt den Fehler sofort.",
+      "fehlerJeAntwort": {
+        "-3": "Aus −6 wird beim Rüberbringen +6. Probe: 2 · (−3) − 6 = −12 ≠ 0.",
+        "-6": "−6 ist der y-Achsenabschnitt f(0), nicht die Nullstelle.",
+        "12": "Das wäre 6 · 2. Du musst durch 2 teilen."
+      }
+    },
+    {
+      "id": "ns-03",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "Bestimme die Nullstelle von f(x) = x + 5.",
+      "antwort": "-5",
+      "tipp": "Welche Zahl plus 5 ergibt 0?",
+      "schritte": [
+        "Ansatz: x + 5 = 0",
+        "| − 5 → x = −5",
+        "Probe: −5 + 5 = 0 ✔"
+      ],
+      "fehler": "Das Vorzeichen nicht umdrehen (→ x = 5). Die Probe hilft: 5 + 5 = 10, nicht 0.",
+      "fehlerJeAntwort": {
+        "5": "Probe: 5 + 5 = 10 ≠ 0. Die Nullstelle ist −5."
+      }
+    },
+    {
+      "id": "ns-04",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Welche Nullstellen hat f(x) = x^2 − 9?",
+      "optionen": ["x = 3 und x = −3", "nur x = 3", "x = 9", "keine"],
+      "antwort": "x = 3 und x = −3",
+      "tipp": "Bring die 9 rüber. Welche Zahlen ergeben quadriert 9? Es sind zwei!",
+      "schritte": [
+        "Ansatz: x^2 − 9 = 0",
+        "| + 9 → x^2 = 9",
+        "Wurzel ziehen: x = 3 oder x = −3",
+        "Probe: 3^2 − 9 = 0 und (−3)^2 − 9 = 0 ✔"
+      ],
+      "fehler": "Die negative Lösung vergessen. Bei x^2 = (positive Zahl) gibt es immer zwei Lösungen: + und −.",
+      "fehlerJeAntwort": {
+        "nur x = 3": "Auch (−3)^2 = 9. Die negative Lösung fehlt.",
+        "x = 9": "Aus x^2 = 9 musst du noch die Wurzel ziehen: x = ±3.",
+        "keine": "x^2 = 9 hat sogar zwei Lösungen: 3 und −3."
+      }
+    },
+    {
+      "id": "ns-05",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Welche Nullstelle hat f(x) = x^3?",
+      "optionen": ["x = 0", "x = 1", "x = 3", "keine"],
+      "antwort": "x = 0",
+      "tipp": "Welche Zahl mal sich selbst mal sich selbst ergibt 0?",
+      "schritte": [
+        "Ansatz: x^3 = 0",
+        "Das Produkt x · x · x ist nur 0, wenn x = 0 ist",
+        "Also Nullstelle x = 0 – der Graph geht durch den Ursprung"
+      ],
+      "fehler": "x = 1 wählen, weil 1 bei Potenzen oft besonders ist. Aber 1^3 = 1, nicht 0.",
+      "fehlerJeAntwort": {
+        "x = 1": "1^3 = 1 ≠ 0.",
+        "x = 3": "3^3 = 27 ≠ 0. Die 3 ist nur die Hochzahl.",
+        "keine": "0^3 = 0 – es gibt also eine Nullstelle."
+      }
+    },
+    {
+      "id": "ns-06",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "Bestimme die Nullstelle von f(x) = −4x + 8.",
+      "antwort": "2",
+      "tipp": "Bring die 8 rüber und teile dann durch −4. Vorsicht mit den Vorzeichen!",
+      "schritte": [
+        "Ansatz: −4x + 8 = 0",
+        "| − 8 → −4x = −8",
+        "| : (−4) → x = 2  (Minus geteilt durch Minus = Plus)",
+        "Probe: −4 · 2 + 8 = 0 ✔"
+      ],
+      "fehler": "Beim Teilen durch −4 das Vorzeichen falsch machen (→ x = −2).",
+      "fehlerJeAntwort": {
+        "-2": "−8 : (−4) = +2. Probe mit −2: −4 · (−2) + 8 = 16 ≠ 0.",
+        "8": "8 ist der y-Achsenabschnitt f(0), nicht die Nullstelle."
+      }
+    },
+    {
+      "id": "ns-07",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Wo liegen die Punkte des Graphen, die zu den Nullstellen gehören?",
+      "optionen": ["auf der x-Achse", "auf der y-Achse", "immer im Ursprung", "auf der Geraden y = x"],
+      "antwort": "auf der x-Achse",
+      "tipp": "An der Nullstelle ist der y-Wert 0. Wo liegen alle Punkte mit y = 0?",
+      "schritte": [
+        "An einer Nullstelle gilt y = f(x) = 0",
+        "Solche Punkte sehen so aus: (x | 0)",
+        "Alle diese Punkte liegen auf der x-Achse"
+      ],
+      "fehler": "x- und y-Achse verwechseln. Auf der y-Achse ist x = 0, auf der x-Achse ist y = 0.",
+      "fehlerJeAntwort": {
+        "auf der y-Achse": "Auf der y-Achse gilt x = 0. Bei Nullstellen ist aber y = 0.",
+        "immer im Ursprung": "Der Graph geht nur dann durch den Ursprung, wenn f(0) = 0 ist, also wenn x = 0 eine Nullstelle ist."
+      }
+    },
+    {
+      "id": "ns-08",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Welche Nullstellen hat f(x) = (x − 2) · (x + 5)?",
+      "optionen": ["x = 2 und x = −5", "x = −2 und x = 5", "x = 2 und x = 5", "x = −10"],
+      "antwort": "x = 2 und x = −5",
+      "tipp": "Ein Produkt ist 0, wenn einer der Faktoren 0 ist. Setz jede Klammer einzeln gleich 0.",
+      "schritte": [
+        "Satz vom Nullprodukt: (x − 2) · (x + 5) = 0, wenn eine der Klammern 0 ist",
+        "1. Klammer: x − 2 = 0 → x = 2",
+        "2. Klammer: x + 5 = 0 → x = −5",
+        "Nullstellen: x = 2 und x = −5"
+      ],
+      "fehler": "Die Zahlen einfach aus den Klammern abschreiben (→ −2 und 5). Das Vorzeichen dreht sich immer um!",
+      "fehlerJeAntwort": {
+        "x = −2 und x = 5": "Zahlen abgeschrieben statt jede Klammer = 0 gesetzt. Probe mit −2: (−2 − 2) · (−2 + 5) = −4 · 3 = −12 ≠ 0.",
+        "x = 2 und x = 5": "Bei der zweiten Klammer: x + 5 = 0 → x = −5.",
+        "x = −10": "Das ist (−2) · 5 – die Zahlen malzunehmen gibt keine Nullstelle."
+      }
+    },
+    {
+      "id": "ns-09",
+      "stufe": 2,
+      "typ": "eingabe",
+      "frage": "f(x) = x^2 − 4x. Eine Nullstelle ist x = 0. Wie heißt die andere?",
+      "antwort": "4",
+      "tipp": "Klammere x aus.",
+      "schritte": [
+        "Ansatz: x^2 − 4x = 0",
+        "x ausklammern: x · (x − 4) = 0",
+        "Nullprodukt: x = 0 oder x − 4 = 0",
+        "x − 4 = 0 → x = 4"
+      ],
+      "fehler": "Beim Ausklammern das Vorzeichen falsch machen (→ −4) oder Wurzel ziehen wollen (→ 2).",
+      "fehlerJeAntwort": {
+        "-4": "x − 4 = 0 → x = +4. Probe mit −4: 16 + 16 = 32 ≠ 0.",
+        "2": "√4 = 2 – hier musst du ausklammern, nicht Wurzel ziehen. Probe: 4 − 8 = −4 ≠ 0."
+      }
+    },
+    {
+      "id": "ns-10",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Wie viele Nullstellen hat f(x) = x^2 + 4?",
+      "optionen": ["0", "1", "2", "unendlich viele"],
+      "antwort": "0",
+      "tipp": "Kann x^2 negativ werden? Was ist dann der kleinste Wert von x^2 + 4?",
+      "schritte": [
+        "Ansatz: x^2 + 4 = 0 → x^2 = −4",
+        "Eine Zahl zum Quadrat ist nie negativ",
+        "→ keine Lösung, also 0 Nullstellen",
+        "Bild: Normalparabel um 4 nach oben verschoben – sie berührt die x-Achse nie"
+      ],
+      "fehler": "Aus x^2 = −4 die Lösungen ±2 ablesen. Aber 2^2 = +4, nicht −4!",
+      "fehlerJeAntwort": {
+        "2": "Probe mit 2: 2^2 + 4 = 8 ≠ 0. Aus einer negativen Zahl kann man keine Wurzel ziehen.",
+        "1": "Genau eine Nullstelle (Berührpunkt) gäbe es bei x^2 = 0. Hier ist x^2 = −4 – unmöglich."
+      }
+    },
+    {
+      "id": "ns-11",
+      "stufe": 2,
+      "typ": "eingabe",
+      "frage": "f(x) = x^2 − 6x + 8. Gib die größere Nullstelle an.",
+      "antwort": "4",
+      "tipp": "pq-Formel mit p = −6 und q = 8.",
+      "schritte": [
+        "Normalform passt (vor x^2 steht 1): p = −6, q = 8",
+        "−p/2 = −(−6)/2 = 3",
+        "Unter der Wurzel: (p/2)^2 − q = 9 − 8 = 1",
+        "x = 3 ± √1 = 3 ± 1",
+        "x₁ = 2, x₂ = 4 → die größere ist 4"
+      ],
+      "fehler": "Bei −p/2 das Vorzeichen falsch machen: Mit p = −6 ist −p/2 = +3, nicht −3. Sonst kommen −2 und −4 heraus.",
+      "fehlerJeAntwort": {
+        "2": "2 ist die kleinere Nullstelle. Gefragt war die größere.",
+        "-2": "Vorzeichenfehler bei −p/2: Mit p = −6 ist −p/2 = +3.",
+        "-4": "Vorzeichenfehler bei −p/2: Mit p = −6 ist −p/2 = +3."
+      }
+    },
+    {
+      "id": "ns-12",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Mit welcher Formel löst man x^2 + px + q = 0?",
+      "optionen": ["x = −p/2 ± √((p/2)^2 − q)", "x = p/2 ± √(p^2 − q)", "x = −p ± √q", "x = −q/2 ± √p"],
+      "antwort": "x = −p/2 ± √((p/2)^2 − q)",
+      "tipp": "Die Formel fängt mit „minus p halbe“ an.",
+      "schritte": [
+        "Gleichung in Normalform bringen: x^2 + px + q = 0 (vor x^2 nur eine 1!)",
+        "pq-Formel: x = −p/2 ± √((p/2)^2 − q)",
+        "Merksatz: „Minus p halbe, plus minus Wurzel aus p halbe zum Quadrat minus q.“"
+      ],
+      "fehler": "Das Minus vor p/2 vergessen oder unter der Wurzel p^2 statt (p/2)^2 schreiben.",
+      "fehlerJeAntwort": {
+        "x = p/2 ± √(p^2 − q)": "Zwei Fehler: Vorne muss −p/2 stehen und unter der Wurzel (p/2)^2.",
+        "x = −p ± √q": "p wird halbiert, und unter der Wurzel steht (p/2)^2 − q.",
+        "x = −q/2 ± √p": "p und q sind vertauscht, und unter der Wurzel fehlt (p/2)^2 − q. Richtig: x = −p/2 ± √((p/2)^2 − q)."
+      }
+    },
+    {
+      "id": "ns-13",
+      "stufe": 2,
+      "typ": "eingabe",
+      "frage": "f(x) = 3x^2 − 12. Gib die positive Nullstelle an.",
+      "antwort": "2",
+      "tipp": "Isoliere x^2: erst + 12, dann durch 3.",
+      "schritte": [
+        "Ansatz: 3x^2 − 12 = 0",
+        "| + 12 → 3x^2 = 12",
+        "| : 3 → x^2 = 4",
+        "Wurzel: x = 2 oder x = −2 → positive Nullstelle: 2"
+      ],
+      "fehler": "Vor dem Wurzelziehen nicht durch 3 teilen (→ √12) oder die Wurzel ganz vergessen (→ 4).",
+      "fehlerJeAntwort": {
+        "4": "x^2 = 4 – du musst noch die Wurzel ziehen.",
+        "-2": "−2 ist auch eine Nullstelle, aber gefragt war die positive."
+      }
+    },
+    {
+      "id": "ns-14",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Welche Nullstellen hat f(x) = (x − 1)^2?",
+      "optionen": ["nur x = 1 (doppelte Nullstelle)", "x = 1 und x = −1", "keine", "x = 0"],
+      "antwort": "nur x = 1 (doppelte Nullstelle)",
+      "tipp": "Wann ist (x − 1)^2 = 0? Welche Zahl macht die Klammer zu 0?",
+      "schritte": [
+        "Ansatz: (x − 1)^2 = 0",
+        "Ein Quadrat ist nur 0, wenn die Klammer selbst 0 ist: x − 1 = 0",
+        "→ x = 1",
+        "Die Klammer kommt doppelt vor → doppelte Nullstelle: Der Graph berührt die x-Achse bei x = 1, schneidet sie dort aber nicht"
+      ],
+      "fehler": "Wie bei x^2 = 1 an ±1 denken. Hier ist aber die ganze Klammer quadriert – nur x = 1 macht sie zu 0.",
+      "fehlerJeAntwort": {
+        "x = 1 und x = −1": "Probe mit −1: (−1 − 1)^2 = 4 ≠ 0. Nur x = 1 passt.",
+        "keine": "Probe mit 1: (1 − 1)^2 = 0 ✔ – es gibt also eine Nullstelle.",
+        "x = 0": "(0 − 1)^2 = 1 ≠ 0. f(0) ist der y-Achsenabschnitt."
+      }
+    },
+    {
+      "id": "ns-15",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "f(x) = x^2 + 2x − 15. Gib die kleinere Nullstelle an.",
+      "antwort": "-5",
+      "tipp": "pq-Formel mit p = 2 und q = −15. Achtung: „minus q“ mit negativem q ergibt Plus!",
+      "schritte": [
+        "p = 2, q = −15",
+        "−p/2 = −1",
+        "Unter der Wurzel: (p/2)^2 − q = 1 − (−15) = 16",
+        "x = −1 ± √16 = −1 ± 4",
+        "x₁ = 3, x₂ = −5 → die kleinere ist −5"
+      ],
+      "fehler": "Unter der Wurzel 1 − 15 rechnen. Weil q = −15 ist, wird daraus 1 − (−15) = 1 + 15 = 16.",
+      "fehlerJeAntwort": {
+        "3": "3 ist die größere Nullstelle. Gefragt war die kleinere.",
+        "-3": "Vorzeichenfehler bei −p/2: Mit p = 2 ist −p/2 = −1, nicht +1. Probe mit −3: 9 − 6 − 15 = −12 ≠ 0.",
+        "5": "Vorzeichenfehler bei −p/2: Mit p = 2 ist −p/2 = −1, nicht +1. Probe mit 5: 25 + 10 − 15 = 20 ≠ 0."
+      }
+    },
+    {
+      "id": "ns-16",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Welche Nullstellen hat f(x) = x^3 − 4x?",
+      "optionen": ["x = 0, x = 2 und x = −2", "nur x = 2 und x = −2", "x = 0 und x = 4", "x = 4 und x = −4"],
+      "antwort": "x = 0, x = 2 und x = −2",
+      "tipp": "Klammere x aus. Was bleibt in der Klammer übrig?",
+      "schritte": [
+        "Ansatz: x^3 − 4x = 0",
+        "x ausklammern: x · (x^2 − 4) = 0",
+        "Nullprodukt: x = 0 oder x^2 − 4 = 0",
+        "x^2 = 4 → x = 2 oder x = −2",
+        "Insgesamt: x = 0, x = 2 und x = −2"
+      ],
+      "fehler": "Durch x teilen und dabei die Nullstelle x = 0 verlieren. Niemals durch x teilen – immer ausklammern!",
+      "fehlerJeAntwort": {
+        "nur x = 2 und x = −2": "x = 0 fehlt: 0^3 − 4 · 0 = 0. Wer durch x teilt, verliert diese Lösung.",
+        "x = 0 und x = 4": "Aus x^2 = 4 musst du noch die Wurzel ziehen: ±2.",
+        "x = 4 und x = −4": "Aus x^2 = 4 folgt x = ±2, nicht ±4. Und x = 0 fehlt."
+      }
+    },
+    {
+      "id": "ns-17",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "f(x) = x^4 − 16. Gib die positive Nullstelle an.",
+      "antwort": "2",
+      "tipp": "x^4 = 16: Welche Zahl ergibt mit sich selbst malgenommen, also x · x · x · x, genau 16?",
+      "schritte": [
+        "Ansatz: x^4 − 16 = 0 → x^4 = 16",
+        "Probieren: 2 · 2 · 2 · 2 = 16",
+        "Also x = 2 (und wegen der geraden Hochzahl auch x = −2)",
+        "Positive Nullstelle: 2"
+      ],
+      "fehler": "16 : 4 = 4 rechnen oder nur die Quadratwurzel ziehen (√16 = 4). Bei Hochzahl 4 brauchst du die vierte Wurzel.",
+      "fehlerJeAntwort": {
+        "4": "4^4 = 256, nicht 16. Du brauchst die vierte Wurzel, nicht die Quadratwurzel.",
+        "-2": "−2 ist auch eine Nullstelle, gefragt war aber die positive."
+      }
+    },
+    {
+      "id": "ns-18",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Mit welcher Methode findest du am besten die Nullstellen von f(x) = x^4 − 5x^2 + 4?",
+      "optionen": ["Substitution: z = x^2 setzen", "x ausklammern", "nur Satz vom Nullprodukt", "wie eine lineare Gleichung lösen"],
+      "antwort": "Substitution: z = x^2 setzen",
+      "tipp": "Es kommen nur x^4 und x^2 vor – und x^4 ist (x^2)^2 …",
+      "schritte": [
+        "Beobachtung: Es kommen nur x^4 und x^2 vor (biquadratische Gleichung)",
+        "Ersetze x^2 durch z, dann ist x^4 = z^2",
+        "Neue Gleichung: z^2 − 5z + 4 = 0 → mit der pq-Formel lösbar",
+        "Am Ende zurückrechnen: x^2 = z"
+      ],
+      "fehler": "x ausklammern wollen – das klappt nicht, weil die +4 kein x enthält.",
+      "fehlerJeAntwort": {
+        "x ausklammern": "Die +4 hat kein x – man kann x nicht aus allen Teilen ausklammern.",
+        "nur Satz vom Nullprodukt": "Dafür bräuchte man ein Produkt. Hier steht aber eine Summe.",
+        "wie eine lineare Gleichung lösen": "Mit x^4 und x^2 ist die Gleichung nicht linear."
+      }
+    },
+    {
+      "id": "ns-19",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "Wie viele Nullstellen hat f(x) = x^4 − 5x^2 + 4?",
+      "antwort": "4",
+      "tipp": "Substituiere z = x^2. Vergiss das Zurückrechnen nicht – jedes positive z liefert zwei x.",
+      "schritte": [
+        "Substitution z = x^2: z^2 − 5z + 4 = 0",
+        "pq-Formel mit p = −5, q = 4: z = 2,5 ± √(2,5^2 − 4) = 2,5 ± √2,25 = 2,5 ± 1,5 → z = 1 oder z = 4",
+        "Zurück: x^2 = 1 → x = ±1",
+        "Zurück: x^2 = 4 → x = ±2",
+        "Insgesamt 4 Nullstellen: −2, −1, 1, 2"
+      ],
+      "fehler": "Nach der Substitution aufhören und nur die 2 Lösungen für z zählen. Das Zurückrechnen gibt pro z zwei x-Werte (±)!",
+      "fehlerJeAntwort": {
+        "2": "Das sind nur die z-Werte. Jedes positive z liefert zwei x-Werte (±).",
+        "3": "Aus z = 1 und z = 4 entstehen je zwei x-Werte: insgesamt 4."
+      }
+    },
+    {
+      "id": "ns-20",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "f(x) = 2x^2 − 8x + 6. Gib die größere Nullstelle an.",
+      "antwort": "3",
+      "tipp": "Für die pq-Formel muss vor x^2 eine 1 stehen. Teile erst alles durch 2.",
+      "schritte": [
+        "Ansatz: 2x^2 − 8x + 6 = 0 | : 2 → x^2 − 4x + 3 = 0 (Normalform)",
+        "p = −4, q = 3 → −p/2 = 2",
+        "Unter der Wurzel: (p/2)^2 − q = (−2)^2 − 3 = 4 − 3 = 1",
+        "x = 2 ± 1 → x₁ = 1, x₂ = 3",
+        "Die größere ist 3"
+      ],
+      "fehler": "Die pq-Formel direkt mit p = −8 und q = 6 anwenden, ohne vorher durch 2 zu teilen.",
+      "fehlerJeAntwort": {
+        "1": "1 ist die kleinere Nullstelle, gefragt war die größere."
+      }
+    },
+    {
+      "id": "ns-21",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Welche Nullstelle hat f(x) = x^3 + 8?",
+      "optionen": ["x = −2", "x = 2", "x = −8", "keine"],
+      "antwort": "x = −2",
+      "tipp": "x^3 = −8: Welche Zahl ergibt x · x · x = −8? Sie darf negativ sein!",
+      "schritte": [
+        "Ansatz: x^3 + 8 = 0 → x^3 = −8",
+        "Probieren: (−2) · (−2) · (−2) = 4 · (−2) = −8",
+        "Also x = −2"
+      ],
+      "fehler": "Denken, bei einer negativen Zahl auf der rechten Seite gibt es keine Lösung. Das stimmt nur bei geraden Hochzahlen (x^2, x^4). Bei x^3 klappt es!",
+      "fehlerJeAntwort": {
+        "x = 2": "2^3 = 8 → 8 + 8 = 16 ≠ 0. Du brauchst −2.",
+        "x = −8": "(−8)^3 = −512. Du musst die dritte Wurzel ziehen.",
+        "keine": "Bei ungerader Hochzahl hat auch x^3 = −8 eine Lösung: −2."
+      }
+    },
+    {
+      "id": "ns-22",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Eine Funktion hat die Form f(x) = x^3 + … (höchste Hochzahl 3). Wie viele Nullstellen kann sie höchstens haben?",
+      "optionen": ["3", "2", "1", "unendlich viele"],
+      "antwort": "3",
+      "tipp": "Denk an f(x) = x^3 − 4x = x · (x^2 − 4). Wie viele Nullstellen hat diese Funktion?",
+      "schritte": [
+        "Regel: Eine ganzrationale Funktion vom Grad n (höchste Hochzahl n) hat höchstens n Nullstellen.",
+        "Hier ist n = 3 → höchstens 3",
+        "Beispiel: x^3 − 4x = x · (x − 2) · (x + 2) hat genau 3: −2, 0 und 2",
+        "Übrigens: Mindestens eine Nullstelle hat jede solche Funktion auch."
+      ],
+      "fehler": "An die Parabel denken (höchstens 2 Nullstellen). Bei Hochzahl 3 kann eine Nullstelle mehr dazukommen.",
+      "fehlerJeAntwort": {
+        "2": "2 ist das Maximum bei Parabeln (Hochzahl 2). Bei Hochzahl 3 sind es bis zu 3.",
+        "1": "Mindestens 1 – aber höchstens 3, z. B. bei x^3 − 4x.",
+        "unendlich viele": "Unter den ganzrationalen Funktionen hat nur f(x) = 0 unendlich viele Nullstellen. Ist x^3 die höchste Potenz, sind es höchstens 3."
+      }
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "thema": "Potenzfunktionen",
+  "fragen": [
+    {
+      "id": "pf-01",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Welche Funktion ist eine Potenzfunktion?",
+      "optionen": ["f(x) = x^4", "f(x) = 4^x", "f(x) = 4x + 1", "f(x) = x + 4"],
+      "antwort": "f(x) = x^4",
+      "tipp": "Wo steht das x – unten in der Basis oder oben in der Hochzahl?",
+      "schritte": [
+        "Potenzfunktion: f(x) = a · x^n – das x steht in der Basis, n ist eine feste Zahl.",
+        "x^4: x unten, Hochzahl 4 fest → Potenzfunktion ✔",
+        "4^x: x steht oben → das ist eine Exponentialfunktion",
+        "4x + 1 und x + 4 sind Geraden mit einem zusätzlichen Summanden → nicht von der Form a · x^n"
+      ],
+      "fehler": "x^4 und 4^x verwechseln. Sie sehen ähnlich aus, verhalten sich aber völlig unterschiedlich.",
+      "fehlerJeAntwort": {
+        "f(x) = 4^x": "Hier steht x in der Hochzahl – das ist eine Exponentialfunktion.",
+        "f(x) = 4x + 1": "Das ist eine Gerade. Wegen des Summanden + 1 hat sie nicht die Form a · x^n.",
+        "f(x) = x + 4": "Das ist eine Gerade. Wegen des Summanden + 4 hat sie nicht die Form a · x^n."
+      }
+    },
+    {
+      "id": "pf-02",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "f(x) = x^3. Berechne f(2).",
+      "antwort": "8",
+      "tipp": "Ersetze das x durch die Zahl 2.",
+      "schritte": [
+        "Einsetzen: f(2) = 2^3",
+        "2^3 = 2 · 2 · 2",
+        "= 8"
+      ],
+      "fehler": "2 · 3 = 6 rechnen statt 2 · 2 · 2.",
+      "fehlerJeAntwort": {
+        "6": "2 · 3 = 6 – die 2 muss aber 3-mal malgenommen werden.",
+        "9": "Das ist 3^2 – Basis und Hochzahl vertauscht."
+      }
+    },
+    {
+      "id": "pf-03",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Durch welchen Punkt geht jeder Graph von f(x) = x^n (n = 1, 2, 3, …)?",
+      "optionen": ["(1 | 1)", "(0 | 1)", "(1 | 0)", "(2 | 2)"],
+      "antwort": "(1 | 1)",
+      "tipp": "Setze x = 1 ein. Was ist 1 hoch irgendwas?",
+      "schritte": [
+        "Setze x = 1 ein: f(1) = 1^n",
+        "1 · 1 · 1 · … bleibt immer 1",
+        "Also f(1) = 1 für jede Hochzahl → Punkt (1 | 1)"
+      ],
+      "fehler": "(0 | 1) wählen – das gilt für Exponentialfunktionen wie 2^x. Bei x^n ist f(0) = 0.",
+      "fehlerJeAntwort": {
+        "(0 | 1)": "f(0) = 0^n = 0, nicht 1. (0 | 1) gehört zu Exponentialfunktionen.",
+        "(1 | 0)": "f(1) = 1^n = 1, nicht 0.",
+        "(2 | 2)": "f(2) = 2^n ist nur für n = 1 gleich 2."
+      }
+    },
+    {
+      "id": "pf-04",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Wie heißt der Graph von f(x) = x^2?",
+      "optionen": ["Normalparabel", "Gerade", "Hyperbel", "Kreis"],
+      "antwort": "Normalparabel",
+      "tipp": "Der Graph sieht aus wie ein U.",
+      "schritte": [
+        "Wertetabelle: f(−2) = 4, f(−1) = 1, f(0) = 0, f(1) = 1, f(2) = 4",
+        "Die Punkte bilden eine nach oben offene U-Form",
+        "Diese Kurve heißt Normalparabel, ihr Scheitel liegt bei (0 | 0)"
+      ],
+      "fehler": "Parabel und Hyperbel verwechseln. Hyperbeln gehören zu negativen Hochzahlen wie x^{-1} = 1/x.",
+      "fehlerJeAntwort": {
+        "Hyperbel": "Hyperbeln gehören zu negativen Hochzahlen (z. B. 1/x).",
+        "Gerade": "Eine Gerade gehört zu f(x) = mx + b, also zur Hochzahl 1."
+      }
+    },
+    {
+      "id": "pf-05",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "f(x) = x^4. Berechne f(−2).",
+      "antwort": "16",
+      "tipp": "Setze die −2 mit Klammer ein und zähle die Minuszeichen.",
+      "schritte": [
+        "Einsetzen mit Klammer: f(−2) = (−2)^4",
+        "(−2) · (−2) = 4",
+        "4 · (−2) = −8",
+        "−8 · (−2) = 16"
+      ],
+      "fehler": "Die Klammer weglassen und −2^4 = −16 rechnen. Negative Zahlen immer in Klammern einsetzen!",
+      "fehlerJeAntwort": {
+        "-16": "Ohne Klammer gerechnet. (−2)^4 hat vier Minuszeichen → das Ergebnis ist positiv.",
+        "-8": "−8 ist (−2)^3. Bei Hochzahl 4 kommt noch ein Faktor (−2) dazu.",
+        "8": "Das ist 2^3 – ein Faktor fehlt."
+      }
+    },
+    {
+      "id": "pf-06",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Zu welcher Linie ist der Graph von f(x) = x^2 symmetrisch?",
+      "optionen": ["zur y-Achse", "zur x-Achse", "zur Geraden y = x", "zu keiner Linie"],
+      "antwort": "zur y-Achse",
+      "tipp": "Vergleiche f(2) und f(−2). Was fällt dir auf?",
+      "schritte": [
+        "f(2) = 4 und f(−2) = 4",
+        "f(3) = 9 und f(−3) = 9",
+        "Gleiche y-Werte für x und −x → linke und rechte Hälfte sind Spiegelbilder",
+        "Die Spiegelachse ist senkrecht – das ist die y-Achse"
+      ],
+      "fehler": "x- und y-Achse verwechseln. Die Spiegelachse der Parabel ist senkrecht, also die y-Achse.",
+      "fehlerJeAntwort": {
+        "zur x-Achse": "An der x-Achse gespiegelt würde der Graph nach unten zeigen. Die Spiegelachse ist senkrecht: die y-Achse.",
+        "zur Geraden y = x": "Dann müsste zu (2 | 4) auch (4 | 2) gehören – aber f(4) = 16.",
+        "zu keiner Linie": "f(2) = f(−2) = 4: Links und rechts sind Spiegelbilder – an der y-Achse."
+      }
+    },
+    {
+      "id": "pf-07",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "f(x) = 2 · x^3. Berechne f(3).",
+      "antwort": "54",
+      "tipp": "Potenz vor Punkt: erst 3^3, dann mal 2.",
+      "schritte": [
+        "Einsetzen: f(3) = 2 · 3^3",
+        "Erst die Potenz: 3^3 = 27",
+        "Dann malnehmen: 2 · 27 = 54"
+      ],
+      "fehler": "Zuerst 2 · 3 = 6 rechnen und dann hoch 3 (6^3 = 216). Die Hochzahl gehört nur zum x!",
+      "fehlerJeAntwort": {
+        "216": "Das ist (2 · 3)^3. Die Hochzahl gehört aber nur zur 3.",
+        "18": "2 · 3 · 3 = 18 – die 3 muss 3-mal vorkommen.",
+        "27": "27 = 3^3 – jetzt noch mal 2."
+      }
+    },
+    {
+      "id": "pf-08",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "f(x) = x^n mit gerader Hochzahl (z. B. x^4). Welche Symmetrie hat der Graph?",
+      "optionen": ["achsensymmetrisch zur y-Achse", "punktsymmetrisch zum Ursprung", "keine Symmetrie", "symmetrisch zur x-Achse"],
+      "antwort": "achsensymmetrisch zur y-Achse",
+      "tipp": "Was passiert mit dem Minus, wenn du (−x) eine gerade Anzahl Mal malnimmst?",
+      "schritte": [
+        "Setze −x ein: (−x)^4 = (−x)(−x)(−x)(−x)",
+        "Gerade Anzahl Minuszeichen → positiv: (−x)^4 = x^4",
+        "Also f(−x) = f(x): links und rechts gleich hoch",
+        "Das heißt: achsensymmetrisch zur y-Achse"
+      ],
+      "fehler": "Gerade und ungerade Hochzahlen verwechseln. Merkhilfe: gerade Hochzahl ↔ y-Achse, wie bei der Parabel x^2.",
+      "fehlerJeAntwort": {
+        "punktsymmetrisch zum Ursprung": "Punktsymmetrie gehört zu ungeraden Hochzahlen (x^3, x^5, …)."
+      }
+    },
+    {
+      "id": "pf-09",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "f(x) = x^5. Welche Symmetrie hat der Graph?",
+      "optionen": ["punktsymmetrisch zum Ursprung", "achsensymmetrisch zur y-Achse", "keine Symmetrie", "symmetrisch zur x-Achse"],
+      "antwort": "punktsymmetrisch zum Ursprung",
+      "tipp": "Ungerade Hochzahl – denk an den Graphen von x^3.",
+      "schritte": [
+        "Setze −x ein: (−x)^5 – fünf Minuszeichen",
+        "Ungerade Anzahl → ein Minus bleibt: (−x)^5 = −x^5",
+        "Also f(−x) = −f(x): links genauso weit unten wie rechts oben",
+        "Das heißt: punktsymmetrisch zum Ursprung"
+      ],
+      "fehler": "Glauben, jede Potenzfunktion sei achsensymmetrisch wie x^2. Das gilt nur für gerade Hochzahlen.",
+      "fehlerJeAntwort": {
+        "achsensymmetrisch zur y-Achse": "Das gilt für gerade Hochzahlen. 5 ist ungerade."
+      }
+    },
+    {
+      "id": "pf-10",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Wie verläuft der Graph von f(x) = x^3?",
+      "optionen": ["von links unten nach rechts oben", "von links oben nach rechts oben", "von links oben nach rechts unten", "von links unten nach rechts unten"],
+      "antwort": "von links unten nach rechts oben",
+      "tipp": "Setze eine große negative und eine große positive Zahl ein, z. B. −10 und 10.",
+      "schritte": [
+        "x = −10: (−10)^3 = −1000 → ganz weit links unten",
+        "x = 10: 10^3 = 1000 → ganz weit rechts oben",
+        "Der Graph kommt also von links unten und geht nach rechts oben"
+      ],
+      "fehler": "x^3 wie x^2 behandeln (beide Enden oben). Bei ungerader Hochzahl liegen die Enden auf verschiedenen Seiten der x-Achse.",
+      "fehlerJeAntwort": {
+        "von links oben nach rechts oben": "So verläuft x^2 (gerade Hochzahl). Bei x^3 ist (−10)^3 negativ.",
+        "von links oben nach rechts unten": "So verläuft −x^3. Ohne Minus ist es genau umgekehrt."
+      }
+    },
+    {
+      "id": "pf-11",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Was bewirkt das Minus in f(x) = −x^2 im Vergleich zu x^2?",
+      "optionen": ["Spiegelung an der x-Achse", "Spiegelung an der y-Achse", "Verschiebung nach links", "Stauchung"],
+      "antwort": "Spiegelung an der x-Achse",
+      "tipp": "Was passiert mit jedem y-Wert, wenn ein Minus davorsteht?",
+      "schritte": [
+        "x^2 bei x = 3 ergibt 9",
+        "−x^2 bei x = 3 ergibt −9",
+        "Jeder y-Wert wechselt das Vorzeichen: oben wird unten",
+        "Das ist eine Spiegelung an der x-Achse – die Parabel ist nach unten offen"
+      ],
+      "fehler": "Spiegelung an der y-Achse wählen. Wenn sich die y-Werte ändern, klappt der Graph nach oben bzw. unten – also über die x-Achse.",
+      "fehlerJeAntwort": {
+        "Spiegelung an der y-Achse": "Eine Spiegelung an der y-Achse vertauscht links und rechts. Hier wechseln aber oben und unten."
+      }
+    },
+    {
+      "id": "pf-12",
+      "stufe": 2,
+      "typ": "eingabe",
+      "frage": "Der Punkt P(2 | y) liegt auf dem Graphen von f(x) = 0,5 · x^4. Berechne y.",
+      "antwort": "8",
+      "tipp": "Setze x = 2 ein und rechne zuerst die Potenz.",
+      "schritte": [
+        "Einsetzen: y = 0,5 · 2^4",
+        "2^4 = 16",
+        "0,5 · 16 = 8"
+      ],
+      "fehler": "Erst 0,5 · 2 = 1 rechnen und dann 1^4 = 1. Die Hochzahl gilt nur für das x!",
+      "fehlerJeAntwort": {
+        "1": "Du hast (0,5 · 2)^4 gerechnet. Die Hochzahl gehört nur zur 2.",
+        "4": "0,5 · 2 · 4 – die 4 ist eine Hochzahl, kein Faktor.",
+        "16": "16 = 2^4 – jetzt noch mal 0,5."
+      }
+    },
+    {
+      "id": "pf-13",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Wie heißt der Graph von f(x) = x^{-1} = 1/x?",
+      "optionen": ["Hyperbel", "Parabel", "Gerade", "Wurzelkurve"],
+      "antwort": "Hyperbel",
+      "tipp": "Negative Hochzahl → Bruch 1/x. Wie sieht so ein Graph aus?",
+      "schritte": [
+        "x^{-1} = 1/x",
+        "Wertetabelle: f(0,5) = 2, f(1) = 1, f(2) = 0,5, f(−1) = −1",
+        "Bei x = 0 nicht definiert → der Graph zerfällt in zwei Äste",
+        "Diese Form heißt Hyperbel"
+      ],
+      "fehler": "Hyperbel und Parabel verwechseln. Parabeln gehören zu positiven ganzen Hochzahlen ab 2 (x^2, x^3, x^4 …), Hyperbeln zu negativen ganzen Hochzahlen (x^{-1}, x^{-2} …).",
+      "fehlerJeAntwort": {
+        "Parabel": "Parabeln gehören zu positiven Hochzahlen wie x^2, x^3, x^4 … – hier ist die Hochzahl negativ.",
+        "Gerade": "x^1 wäre eine Gerade. Bei x^{-1} entsteht eine Hyperbel."
+      }
+    },
+    {
+      "id": "pf-14",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Für welchen x-Wert ist f(x) = x^{-2} nicht definiert?",
+      "optionen": ["x = 0", "x = 1", "x = −1", "x = 2"],
+      "antwort": "x = 0",
+      "tipp": "Schreib x^{-2} als Bruch. Was darf im Nenner nie stehen?",
+      "schritte": [
+        "x^{-2} = 1 / x^2",
+        "Durch 0 darf man nicht teilen",
+        "Der Nenner x^2 wird 0, wenn x = 0 ist",
+        "Also ist f bei x = 0 nicht definiert"
+      ],
+      "fehler": "Glauben, man könne für x = 1 oder x = −1 nicht rechnen. 1/1^2 = 1 und 1/(−1)^2 = 1 sind ganz normale Werte.",
+      "fehlerJeAntwort": {
+        "x = 1": "f(1) = 1/1^2 = 1/1 = 1 – das geht problemlos.",
+        "x = −1": "f(−1) = 1/(−1)^2 = 1/1 = 1 – das geht problemlos.",
+        "x = 2": "f(2) = 1/4 – das geht problemlos."
+      }
+    },
+    {
+      "id": "pf-15",
+      "stufe": 2,
+      "typ": "eingabe",
+      "frage": "f(x) = x^{1/2} = √x. Berechne f(49).",
+      "antwort": "7",
+      "tipp": "Hoch 1/2 ist eine Wurzel. Welche Zahl mal sich selbst ergibt 49?",
+      "schritte": [
+        "x^{1/2} = √x ist nur für x ≥ 0 definiert – 49 ist erlaubt.",
+        "f(49) = √49",
+        "7 · 7 = 49 → √49 = 7"
+      ],
+      "fehler": "49 · 1/2 = 24,5 rechnen. Hoch 1/2 bedeutet Wurzel ziehen, nicht halbieren.",
+      "fehlerJeAntwort": {
+        "24,5": "Halbiert statt Wurzel gezogen."
+      }
+    },
+    {
+      "id": "pf-16",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "Der Graph von f(x) = a · x^3 geht durch P(2 | 24). Bestimme a.",
+      "antwort": "3",
+      "tipp": "Setze die Koordinaten des Punktes für x und f(x) ein und löse nach a auf.",
+      "schritte": [
+        "P(2 | 24) heißt: x = 2 und f(x) = 24",
+        "Einsetzen: 24 = a · 2^3",
+        "2^3 = 8 → 24 = 8a",
+        "| : 8 → a = 3"
+      ],
+      "fehler": "x- und y-Wert vertauschen oder 2^3 als 6 rechnen (→ a = 4).",
+      "fehlerJeAntwort": {
+        "4": "Du hast wohl 2^3 = 6 gerechnet. Richtig ist 2^3 = 8.",
+        "12": "24 : 2 = 12 – die Hochzahl 3 wurde vergessen."
+      }
+    },
+    {
+      "id": "pf-17",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "Der Graph von f(x) = a · x^2 geht durch P(−3 | −18). Bestimme a.",
+      "antwort": "-2",
+      "tipp": "Einsetzen – und die −3 in Klammern setzen!",
+      "schritte": [
+        "P(−3 | −18): x = −3 und f(x) = −18",
+        "Einsetzen: −18 = a · (−3)^2",
+        "(−3)^2 = 9 → −18 = 9a",
+        "| : 9 → a = −2"
+      ],
+      "fehler": "(−3)^2 = −9 rechnen und dadurch a = 2 erhalten. Quadrate sind nie negativ!",
+      "fehlerJeAntwort": {
+        "2": "Du hast vermutlich (−3)^2 = −9 gerechnet. Es ist +9, also a = −2.",
+        "6": "−18 : (−3) = 6 – das Quadrat wurde vergessen.",
+        "-6": "−18 : 3 = −6 – das Quadrat wurde vergessen."
+      }
+    },
+    {
+      "id": "pf-18",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "f(x) = x^{-2}. Welche Symmetrie hat der Graph?",
+      "optionen": ["achsensymmetrisch zur y-Achse", "punktsymmetrisch zum Ursprung", "keine Symmetrie", "symmetrisch zur x-Achse"],
+      "antwort": "achsensymmetrisch zur y-Achse",
+      "tipp": "Setze −x ein und vereinfache: 1/(−x)^2 = ?",
+      "schritte": [
+        "x^{-2} = 1 / x^2",
+        "f(−x) = 1 / (−x)^2",
+        "(−x)^2 = x^2 (gerade Hochzahl, das Minus verschwindet)",
+        "Also f(−x) = f(x) → achsensymmetrisch zur y-Achse"
+      ],
+      "fehler": "Wegen des Minus in der Hochzahl auf Punktsymmetrie tippen. Entscheidend ist nur gerade oder ungerade – und −2 ist gerade.",
+      "fehlerJeAntwort": {
+        "punktsymmetrisch zum Ursprung": "Das Minus in der Hochzahl ändert nichts: −2 ist gerade → Symmetrie zur y-Achse."
+      }
+    },
+    {
+      "id": "pf-19",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "f(x) = x^{-1}. Was passiert mit f(x), wenn x immer größer wird (x → ∞)?",
+      "optionen": ["f(x) nähert sich 0", "f(x) wird unendlich groß", "f(x) nähert sich 1", "f(x) wird negativ"],
+      "antwort": "f(x) nähert sich 0",
+      "tipp": "Setze große Zahlen ein: 1/10, 1/100, 1/1000 …",
+      "schritte": [
+        "f(x) = 1/x",
+        "f(10) = 0,1; f(100) = 0,01; f(1000) = 0,001",
+        "Je größer x, desto kleiner f(x) – aber nie genau 0",
+        "Der Graph nähert sich der x-Achse an (waagrechte Asymptote)"
+      ],
+      "fehler": "Denken, dass großes x immer ein großes Ergebnis gibt. Bei negativer Hochzahl steht x im Nenner – dort macht großes x das Ergebnis klein.",
+      "fehlerJeAntwort": {
+        "f(x) wird unendlich groß": "Das gilt für positive Hochzahlen. Bei 1/x steht x im Nenner.",
+        "f(x) nähert sich 1": "f(1) = 1, aber für größere x wird der Wert immer kleiner."
+      }
+    },
+    {
+      "id": "pf-20",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Welche Funktion ist punktsymmetrisch zum Ursprung und verläuft von links oben nach rechts unten?",
+      "optionen": ["f(x) = −x^3", "f(x) = x^3", "f(x) = −x^4", "f(x) = x^4"],
+      "antwort": "f(x) = −x^3",
+      "tipp": "Erst: Welche Hochzahl macht Punktsymmetrie? Dann: Was bewirkt ein Minus davor?",
+      "schritte": [
+        "Punktsymmetrisch zum Ursprung → ungerade Hochzahl → x^3 oder −x^3",
+        "x^3 verläuft von links unten nach rechts oben",
+        "Ein Minus davor spiegelt an der x-Achse",
+        "→ −x^3 verläuft von links oben nach rechts unten"
+      ],
+      "fehler": "Nur auf eine Eigenschaft achten. Beide müssen passen: Symmetrie (ungerade Hochzahl) und Richtung (Vorzeichen).",
+      "fehlerJeAntwort": {
+        "f(x) = x^3": "Die Symmetrie stimmt, aber x^3 geht von links unten nach rechts oben.",
+        "f(x) = −x^4": "Gerade Hochzahl → achsensymmetrisch, nicht punktsymmetrisch.",
+        "f(x) = x^4": "Gerade Hochzahl → achsensymmetrisch, und beide Enden zeigen nach oben."
+      }
+    },
+    {
+      "id": "pf-21",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Für 0 < x < 1: Welcher Wert ist am größten?",
+      "optionen": ["x^2", "x^3", "x^4", "x^5"],
+      "antwort": "x^2",
+      "tipp": "Probier es mit x = 0,5 aus.",
+      "schritte": [
+        "Setze x = 0,5 ein:",
+        "0,5^2 = 0,25",
+        "0,5^3 = 0,125",
+        "0,5^4 = 0,0625 und 0,5^5 ≈ 0,031",
+        "Malnehmen mit einer Zahl zwischen 0 und 1 macht eine positive Zahl kleiner → x^2 ist am größten"
+      ],
+      "fehler": "Denken, eine größere Hochzahl gibt immer ein größeres Ergebnis. Das stimmt nur für x > 1!",
+      "fehlerJeAntwort": {
+        "x^5": "Für x > 1 wäre das richtig. Zwischen 0 und 1 wird die Zahl mit jedem Faktor kleiner.",
+        "x^4": "Zwischen 0 und 1 gilt: je größer die Hochzahl, desto kleiner der Wert.",
+        "x^3": "Zwischen 0 und 1 gilt: je größer die Hochzahl, desto kleiner der Wert."
+      }
+    },
+    {
+      "id": "pf-22",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Wie verläuft der Graph von f(x) = −2 · x^4 ganz links (x → −∞) und ganz rechts (x → +∞)?",
+      "optionen": ["links unten und rechts unten", "links oben und rechts oben", "links unten und rechts oben", "links oben und rechts unten"],
+      "antwort": "links unten und rechts unten",
+      "tipp": "Gerade Hochzahl: Beide Enden zeigen in dieselbe Richtung. Welche Richtung macht das Minus daraus?",
+      "schritte": [
+        "x^4 hat eine gerade Hochzahl → beide Enden zeigen gleich (wie bei x^2 nach oben)",
+        "Der Faktor −2 ist negativ → Spiegelung an der x-Achse",
+        "Beide Enden zeigen jetzt nach unten",
+        "Probe: f(10) = −2 · 10 000 = −20 000 und f(−10) = −20 000"
+      ],
+      "fehler": "Das Minus übersehen (→ beide Enden oben) oder x^4 wie x^3 behandeln (→ Enden auf verschiedenen Seiten).",
+      "fehlerJeAntwort": {
+        "links oben und rechts oben": "So wäre es ohne Minus. Der Faktor −2 klappt den Graphen nach unten.",
+        "links unten und rechts oben": "So verläuft x^3 (ungerade Hochzahl).",
+        "links oben und rechts unten": "So verläuft −x^3 (ungerade Hochzahl). Bei x^4 zeigen beide Enden gleich."
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "faecher": [
+    {
+      "id": "mathe",
+      "name": "Mathematik",
+      "icon": "📐",
+      "farbe": "#6c5ce7",
+      "themen": [
+        {
+          "id": "potenzen",
+          "name": "Potenzen & Potenzgesetze",
+          "icon": "⚡",
+          "farbe": "#6c5ce7",
+          "datei": "data/mathe/potenzen.json"
+        },
+        {
+          "id": "potenzfunktionen",
+          "name": "Potenzfunktionen",
+          "icon": "📈",
+          "farbe": "#0984e3",
+          "datei": "data/mathe/potenzfunktionen.json"
+        },
+        {
+          "id": "nullstellen",
+          "name": "Nullstellen von Funktionen",
+          "icon": "🎯",
+          "farbe": "#00a884",
+          "datei": "data/mathe/nullstellen.json"
+        }
+      ]
+    }
+  ]
+}

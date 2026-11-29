@@ -1,0 +1,449 @@
+{
+  "thema": "Potenzen & Potenzgesetze",
+  "fragen": [
+    {
+      "id": "pot-01",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Was ist 2^5?",
+      "optionen": ["10", "32", "25", "16"],
+      "antwort": "32",
+      "tipp": "Die Hochzahl sagt, wie oft du die 2 mit sich selbst malnimmst.",
+      "schritte": [
+        "Hochzahl 5 → die Basis 2 wird 5-mal malgenommen: 2 · 2 · 2 · 2 · 2",
+        "2 · 2 = 4",
+        "4 · 2 = 8",
+        "8 · 2 = 16",
+        "16 · 2 = 32"
+      ],
+      "fehler": "Basis mal Hochzahl rechnen (2 · 5 = 10). Eine Potenz ist wiederholtes Malnehmen der Basis – die Hochzahl zählt nur, wie oft.",
+      "fehlerJeAntwort": {
+        "10": "Du hast 2 · 5 gerechnet. Die 5 sagt aber, wie oft die 2 als Faktor vorkommt.",
+        "25": "Du hast 5 · 5 = 5^2 gerechnet – Basis und Hochzahl vertauscht.",
+        "16": "16 = 2^4 – da fehlt noch ein Faktor 2."
+      }
+    },
+    {
+      "id": "pot-02",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "Berechne 3^4.",
+      "antwort": "81",
+      "tipp": "Rechne in kleinen Schritten: erst 3 · 3, dann immer weiter mal 3.",
+      "schritte": [
+        "3^4 = 3 · 3 · 3 · 3",
+        "3 · 3 = 9",
+        "9 · 3 = 27",
+        "27 · 3 = 81"
+      ],
+      "fehler": "3 · 4 = 12 rechnen oder beim Zählen einen Faktor vergessen (27 ist erst 3^3).",
+      "fehlerJeAntwort": {
+        "12": "3 · 4 ist nicht 3^4 – die 3 muss 4-mal malgenommen werden.",
+        "27": "27 = 3^3 – da fehlt noch ein Faktor 3."
+      }
+    },
+    {
+      "id": "pot-03",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Was ergibt a^0 (für a ≠ 0)?",
+      "optionen": ["0", "1", "a", "nicht definiert"],
+      "antwort": "1",
+      "tipp": "Denk an a^3 : a^3. Was kommt heraus, wenn man eine Zahl durch sich selbst teilt?",
+      "schritte": [
+        "Eine Zahl durch sich selbst ergibt 1: a^3 : a^3 = 1",
+        "Mit dem Potenzgesetz (Hochzahlen subtrahieren): a^3 : a^3 = a^{3−3} = a^0",
+        "Beides ist dasselbe, also gilt: a^0 = 1"
+      ],
+      "fehler": "Viele denken: „Hoch 0 heißt null-mal malnehmen, also 0.“ Das Ergebnis ist aber immer 1.",
+      "fehlerJeAntwort": {
+        "0": "Hoch 0 ergibt nicht 0, sondern 1 – siehe Herleitung.",
+        "a": "a allein ist a^1. Bei a^0 bleibt nur die 1 übrig.",
+        "nicht definiert": "Für a ≠ 0 ist a^0 definiert und immer 1 – siehe Herleitung mit a^3 : a^3."
+      }
+    },
+    {
+      "id": "pot-04",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "Schreibe 10^{-2} als Dezimalzahl oder Bruch.",
+      "antwort": ["0,01", "1/100"],
+      "tipp": "Eine negative Hochzahl heißt: 1 geteilt durch die Potenz mit positiver Hochzahl.",
+      "schritte": [
+        "Minus in der Hochzahl → Kehrwert: 10^{-2} = 1 / 10^2",
+        "10^2 = 100",
+        "1 / 100 = 0,01"
+      ],
+      "fehler": "Das Minus als negatives Ergebnis lesen (−100). Eine negative Hochzahl macht die Zahl nicht negativ, sondern zu einem Bruch!",
+      "fehlerJeAntwort": {
+        "-100": "Negative Hochzahl ≠ negatives Ergebnis. 10^{-2} = 1/100.",
+        "-20": "Das wäre 10 · (−2). Bei Potenzen rechnet man nie Basis mal Hochzahl.",
+        "0,1": "0,1 = 10^{-1}. Bei 10^{-2} kommt noch eine Null nach dem Komma dazu."
+      }
+    },
+    {
+      "id": "pot-05",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Was ist bei der Potenz 7^3 die Basis?",
+      "optionen": ["7", "3", "21", "343"],
+      "antwort": "7",
+      "tipp": "Die Basis steht unten – es ist die Zahl, die malgenommen wird.",
+      "schritte": [
+        "Bei einer Potenz a^n heißt a die Basis und n die Hochzahl (Exponent).",
+        "Bei 7^3 steht unten die 7 → Basis = 7",
+        "Oben steht die 3 → Hochzahl = 3",
+        "Der Wert der Potenz ist 7 · 7 · 7 = 343"
+      ],
+      "fehler": "Basis und Hochzahl verwechseln oder den Wert der Potenz (343) für die Basis halten.",
+      "fehlerJeAntwort": {
+        "3": "Die 3 ist die Hochzahl (oben), nicht die Basis.",
+        "21": "21 = 7 · 3 hat mit der Basis nichts zu tun.",
+        "343": "343 ist der Wert der Potenz, nicht ihre Basis."
+      }
+    },
+    {
+      "id": "pot-06",
+      "stufe": 1,
+      "typ": "eingabe",
+      "frage": "Berechne (−2)^3.",
+      "antwort": "-8",
+      "tipp": "Achte auf das Vorzeichen: Minus mal Minus ergibt Plus, Plus mal Minus ergibt Minus.",
+      "schritte": [
+        "(−2)^3 = (−2) · (−2) · (−2)",
+        "(−2) · (−2) = +4  (Minus mal Minus = Plus)",
+        "4 · (−2) = −8  (Plus mal Minus = Minus)"
+      ],
+      "fehler": "Das Minus vergessen und 8 schreiben. Merke: negative Basis + ungerade Hochzahl → negatives Ergebnis.",
+      "fehlerJeAntwort": {
+        "8": "Das Vorzeichen fehlt: Bei drei Minus-Faktoren bleibt ein Minus übrig.",
+        "-6": "Das ist (−2) · 3. Die −2 muss 3-mal malgenommen werden."
+      }
+    },
+    {
+      "id": "pot-07",
+      "stufe": 1,
+      "typ": "auswahl",
+      "frage": "Wie schreibt man 5 · 5 · 5 · 5 als Potenz?",
+      "optionen": ["5^4", "4^5", "5 · 4", "5^5"],
+      "antwort": "5^4",
+      "tipp": "Welche Zahl wird malgenommen – und wie oft?",
+      "schritte": [
+        "Die Zahl, die malgenommen wird, ist die Basis: 5",
+        "Zähle die Faktoren: 5 · 5 · 5 · 5 → 4 Stück",
+        "Die Anzahl wird die Hochzahl: 5^4"
+      ],
+      "fehler": "Basis und Hochzahl vertauschen (4^5) oder Malnehmen mit Addieren verwechseln (5 · 4 = 5 + 5 + 5 + 5).",
+      "fehlerJeAntwort": {
+        "4^5": "Vertauscht: 4^5 wäre 4 · 4 · 4 · 4 · 4.",
+        "5 · 4": "5 · 4 = 5 + 5 + 5 + 5. Hier wird aber malgenommen, nicht addiert.",
+        "5^5": "Zähle nochmal: 5 · 5 · 5 · 5 hat nur 4 Faktoren, also 5^4."
+      }
+    },
+    {
+      "id": "pot-08",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Vereinfache a^3 · a^4.",
+      "optionen": ["a^7", "a^12", "2a^7", "a^1"],
+      "antwort": "a^7",
+      "tipp": "Gleiche Basis beim Malnehmen – was passiert mit den Hochzahlen? Schreib es zur Not aus.",
+      "schritte": [
+        "Beide Potenzen haben dieselbe Basis a.",
+        "Regel: a^m · a^n = a^{m+n} → Hochzahlen addieren",
+        "3 + 4 = 7, also a^3 · a^4 = a^7",
+        "Probe ausgeschrieben: (a·a·a) · (a·a·a·a) = 7 Faktoren a"
+      ],
+      "fehler": "Die Hochzahlen malnehmen (a^{12}). Malnehmen der Hochzahlen gehört zur Regel (a^m)^n – nicht zu a^m · a^n.",
+      "fehlerJeAntwort": {
+        "a^12": "3 · 4 = 12: Die Hochzahlen werden hier addiert, nicht malgenommen.",
+        "2a^7": "Die Hochzahl stimmt, aber eine 2 davor entsteht nicht – es ist nur ein Produkt aus 7 Faktoren a.",
+        "a^1": "4 − 3 = 1 wäre beim Teilen richtig. Hier wird aber malgenommen."
+      }
+    },
+    {
+      "id": "pot-09",
+      "stufe": 2,
+      "typ": "eingabe",
+      "frage": "x^9 : x^3 = x^?\nWelche Hochzahl gehört an die Stelle vom Fragezeichen?",
+      "antwort": "6",
+      "tipp": "Beim Teilen gleicher Basen wird mit den Hochzahlen gerechnet – aber mit welcher Rechenart?",
+      "schritte": [
+        "Gleiche Basis x, und es wird geteilt.",
+        "Regel: x^m : x^n = x^{m−n} → Hochzahlen subtrahieren",
+        "9 − 3 = 6, also x^9 : x^3 = x^6"
+      ],
+      "fehler": "Die Hochzahlen teilen (9 : 3 = 3). Beim Teilen von Potenzen werden die Hochzahlen subtrahiert!",
+      "fehlerJeAntwort": {
+        "3": "9 : 3 = 3 – die Hochzahlen werden aber subtrahiert, nicht geteilt.",
+        "12": "9 + 3 wäre die Regel fürs Malnehmen."
+      }
+    },
+    {
+      "id": "pot-10",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Vereinfache (b^2)^5.",
+      "optionen": ["b^10", "b^7", "b^25", "2b^5"],
+      "antwort": "b^10",
+      "tipp": "Die Klammer wird 5-mal malgenommen: b^2 · b^2 · b^2 · b^2 · b^2.",
+      "schritte": [
+        "(b^2)^5 heißt: b^2 · b^2 · b^2 · b^2 · b^2",
+        "Gleiche Basis → Hochzahlen addieren: 2 + 2 + 2 + 2 + 2 = 10",
+        "Kurz: (b^m)^n = b^{m·n} → 2 · 5 = 10",
+        "Ergebnis: b^10"
+      ],
+      "fehler": "Die Hochzahlen addieren (b^7). Das gilt nur für b^2 · b^5 – bei einer Potenz in Klammern wird malgenommen.",
+      "fehlerJeAntwort": {
+        "b^7": "2 + 5 = 7 gilt für b^2 · b^5. Bei (b^2)^5 werden die Hochzahlen malgenommen.",
+        "b^25": "Du hast 5^2 = 25 gerechnet. Richtig ist 2 · 5.",
+        "2b^5": "Die 2 ist eine Hochzahl, kein Faktor vor dem b."
+      }
+    },
+    {
+      "id": "pot-11",
+      "stufe": 2,
+      "typ": "eingabe",
+      "frage": "Berechne 2^{-3}. (Als Bruch oder Dezimalzahl)",
+      "antwort": ["1/8", "0,125"],
+      "tipp": "Minus in der Hochzahl → die Potenz wandert unter den Bruchstrich.",
+      "schritte": [
+        "Negative Hochzahl → Kehrwert: 2^{-3} = 1 / 2^3",
+        "2^3 = 2 · 2 · 2 = 8",
+        "Also 2^{-3} = 1/8 = 0,125"
+      ],
+      "fehler": "Ein negatives Ergebnis berechnen (−8). Die negative Hochzahl bedeutet „Kehrwert“, nicht „Minus“.",
+      "fehlerJeAntwort": {
+        "-8": "Negative Hochzahl ≠ negatives Ergebnis. Es ist 1 geteilt durch 8.",
+        "-6": "Das ist 2 · (−3). Potenzen sind kein Malnehmen von Basis und Hochzahl.",
+        "1/6": "Unten muss 2^3 = 8 stehen, nicht 2 · 3 = 6."
+      }
+    },
+    {
+      "id": "pot-12",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Welcher Ausdruck ist gleich 3^2 · 5^2?",
+      "optionen": ["15^2", "15^4", "8^2", "8^4"],
+      "antwort": "15^2",
+      "tipp": "Beide Potenzen haben dieselbe Hochzahl. Was darf man dann mit den Basen machen?",
+      "schritte": [
+        "Die Basen (3 und 5) sind verschieden, aber die Hochzahl (2) ist gleich.",
+        "Regel: a^n · b^n = (a · b)^n",
+        "3 · 5 = 15, also 3^2 · 5^2 = 15^2",
+        "Probe: 9 · 25 = 225 und 15^2 = 225 ✔"
+      ],
+      "fehler": "Die Basen addieren (8^2) oder die Hochzahlen addieren (15^4). Bei gleicher Hochzahl werden nur die Basen malgenommen – die Hochzahl bleibt.",
+      "fehlerJeAntwort": {
+        "15^4": "Die Hochzahl bleibt 2 – sie wird nicht verdoppelt.",
+        "8^2": "3 + 5 = 8: Die Basen werden malgenommen, nicht addiert.",
+        "8^4": "Hier wurde doppelt addiert – bei den Basen und bei den Hochzahlen."
+      }
+    },
+    {
+      "id": "pot-13",
+      "stufe": 2,
+      "typ": "eingabe",
+      "frage": "Berechne 4^3 · 4^{-1}.",
+      "antwort": "16",
+      "tipp": "Gleiche Basis 4 → Hochzahlen addieren. Achtung, eine davon ist negativ.",
+      "schritte": [
+        "Gleiche Basis → Hochzahlen addieren: 4^{3 + (−1)}",
+        "3 + (−1) = 2",
+        "4^2 = 16"
+      ],
+      "fehler": "Mit dem Minus falsch rechnen, z. B. 3 + 1 = 4 → 4^4 = 256. „Plus minus 1“ heißt: 1 abziehen.",
+      "fehlerJeAntwort": {
+        "256": "Das ist 4^4. Die Hochzahl ist aber 3 + (−1) = 2.",
+        "64": "64 = 4^3 – der Faktor 4^{-1} wurde vergessen.",
+        "-64": "Die negative Hochzahl macht das Ergebnis nicht negativ.",
+        "1/64": "Du hast die Hochzahlen malgenommen (3 · (−1) = −3). Bei gleicher Basis werden sie addiert: 3 + (−1) = 2."
+      }
+    },
+    {
+      "id": "pot-14",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Was ergibt −3^2 (ohne Klammer)?",
+      "optionen": ["−9", "9", "−6", "6"],
+      "antwort": "−9",
+      "tipp": "Gehört das Minus mit zur Basis? Nur, wenn eine Klammer drumherum ist!",
+      "schritte": [
+        "Ohne Klammer gilt: Potenz vor Punkt vor Strich – das Minus kommt zuletzt.",
+        "Also erst 3^2 = 9",
+        "Dann das Minus davor: −9",
+        "Nur mit Klammer wäre (−3)^2 = (−3) · (−3) = 9"
+      ],
+      "fehler": "−3^2 wie (−3)^2 behandeln. Das Minus gehört nur zur Basis, wenn es in einer Klammer steht. (Der Taschenrechner macht das übrigens genauso.)",
+      "fehlerJeAntwort": {
+        "9": "9 wäre (−3)^2. Ohne Klammer wird nur die 3 quadriert.",
+        "−6": "−3 · 2 ist kein Quadrieren.",
+        "6": "3 · 2 ist kein Quadrieren – und das Minus fehlt auch."
+      }
+    },
+    {
+      "id": "pot-15",
+      "stufe": 2,
+      "typ": "auswahl",
+      "frage": "Wie schreibt man 0,00045 in wissenschaftlicher Schreibweise?",
+      "optionen": ["4,5 · 10^{-4}", "4,5 · 10^{-5}", "4,5 · 10^4", "0,45 · 10^{-3}"],
+      "antwort": "4,5 · 10^{-4}",
+      "tipp": "Vor dem Komma muss genau eine Ziffer von 1 bis 9 stehen. Zähle, um wie viele Stellen das Komma wandert.",
+      "schritte": [
+        "Ziel: vor dem Komma genau eine Ziffer von 1 bis 9 → aus 0,00045 wird 4,5",
+        "Dafür wandert das Komma 4 Stellen nach rechts (bis hinter die 4)",
+        "Die Zahl wurde dadurch 10 000-mal größer → zum Ausgleich · 10^{-4}",
+        "Ergebnis: 4,5 · 10^{-4}"
+      ],
+      "fehler": "Das Komma bis hinter die letzte Ziffer schieben (→ 10^{-5}) statt nur bis hinter die erste Ziffer, die nicht 0 ist, oder das Minus in der Hochzahl vergessen. Zahlen zwischen 0 und 1 haben immer eine negative Hochzahl.",
+      "fehlerJeAntwort": {
+        "4,5 · 10^{-5}": "Du hast das Komma wohl bis hinter die 5 geschoben (5 Stellen). Es muss aber nur bis hinter die erste Ziffer, die nicht 0 ist (die 4) – das sind 4 Stellen. 4,5 · 10^{-5} wäre 0,000045.",
+        "4,5 · 10^4": "10^4 = 10 000 macht die Zahl riesig. Bei Zahlen zwischen 0 und 1 ist die Hochzahl negativ.",
+        "0,45 · 10^{-3}": "Der Wert stimmt, aber 0,45 liegt nicht zwischen 1 und 10."
+      }
+    },
+    {
+      "id": "pot-16",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Was bedeutet 8^{1/3}?",
+      "optionen": ["³√8 = 2", "8 : 3", "1 / 8^3", "8 · 3"],
+      "antwort": "³√8 = 2",
+      "tipp": "Ein Bruch in der Hochzahl hat etwas mit Wurzeln zu tun.",
+      "schritte": [
+        "Regel: a^{1/n} = ⁿ√a (die n-te Wurzel)",
+        "Hier: 8^{1/3} = ³√8",
+        "Gesucht: Welche Zahl 3-mal malgenommen ergibt 8?",
+        "2 · 2 · 2 = 8 → ³√8 = 2"
+      ],
+      "fehler": "Den Bruch in der Hochzahl wie Teilen (8 : 3) oder wie eine negative Hochzahl (Kehrwert) behandeln.",
+      "fehlerJeAntwort": {
+        "8 : 3": "Ein Bruch in der Hochzahl bedeutet Wurzel ziehen, nicht teilen.",
+        "1 / 8^3": "Einen Kehrwert gibt es bei negativer Hochzahl. Hier ist die Hochzahl positiv (1/3).",
+        "8 · 3": "Basis mal Hochzahl ist nie die Rechenregel für Potenzen."
+      }
+    },
+    {
+      "id": "pot-17",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "Berechne 16^{1/2}.",
+      "antwort": "4",
+      "tipp": "Hoch 1/2 ist eine Wurzel, die du gut kennst.",
+      "schritte": [
+        "Regel: a^{1/2} = √a",
+        "16^{1/2} = √16",
+        "4 · 4 = 16 → √16 = 4"
+      ],
+      "fehler": "16 · 1/2 = 8 rechnen. Hoch 1/2 halbiert nicht, sondern zieht die Quadratwurzel.",
+      "fehlerJeAntwort": {
+        "8": "16 · 1/2 = 8 – aber hoch 1/2 bedeutet Wurzel, nicht halbieren.",
+        "256": "256 = 16^2. Hoch 1/2 ist das Gegenteil vom Quadrieren."
+      }
+    },
+    {
+      "id": "pot-18",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "Berechne 27^{2/3}.",
+      "antwort": "9",
+      "tipp": "Zerlege den Bruch: Der Nenner 3 ist die Wurzel, der Zähler 2 die Potenz.",
+      "schritte": [
+        "Regel: a^{m/n} = (ⁿ√a)^m",
+        "Nenner 3 → dritte Wurzel: ³√27 = 3 (denn 3 · 3 · 3 = 27)",
+        "Zähler 2 → quadrieren: 3^2 = 9",
+        "Also 27^{2/3} = 9"
+      ],
+      "fehler": "27 · 2/3 = 18 rechnen oder nach der Wurzel das Quadrieren vergessen.",
+      "fehlerJeAntwort": {
+        "18": "27 · 2/3 = 18 – die Hochzahl wird nicht mit der Basis malgenommen.",
+        "3": "3 ist erst die dritte Wurzel. Danach muss noch quadriert werden.",
+        "729": "729 = 27^2. Die dritte Wurzel wurde vergessen."
+      }
+    },
+    {
+      "id": "pot-19",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Vereinfache (a^2 · b^3)^2 : (a · b^4).",
+      "optionen": ["a^3 · b^2", "a^3 · b", "a^4 · b^2", "a^5 · b^10"],
+      "antwort": "a^3 · b^2",
+      "tipp": "Zwei Schritte: erst die Klammer auflösen, dann teilen. Und: a allein ist a^1.",
+      "schritte": [
+        "Klammer hoch 2: jede Hochzahl darin mal 2 → a^4 · b^6",
+        "Jetzt teilen durch a · b^4 (a allein heißt a^1)",
+        "Für a: 4 − 1 = 3 → a^3",
+        "Für b: 6 − 4 = 2 → b^2",
+        "Ergebnis: a^3 · b^2"
+      ],
+      "fehler": "Beim Auflösen der Klammer die Hochzahlen addieren statt malnehmen (b^{3+2} = b^5 statt b^6) oder vergessen, dass a allein a^1 bedeutet.",
+      "fehlerJeAntwort": {
+        "a^3 · b": "Bei b: 6 − 4 = 2. Hast du (b^3)^2 = b^5 gerechnet? Richtig ist b^6.",
+        "a^4 · b^2": "Das a im Nenner (a^1) wurde nicht abgezogen.",
+        "a^5 · b^10": "Beim Teilen werden Hochzahlen abgezogen, nicht addiert."
+      }
+    },
+    {
+      "id": "pot-20",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "Löse die Gleichung: 2^x = 64.\nx = ?",
+      "antwort": "6",
+      "tipp": "Schreibe der Reihe nach auf: 2^1 = 2, 2^2 = 4, 2^3 = 8, … bis du bei 64 bist. Die Hochzahl dort ist dein x.",
+      "schritte": [
+        "Gesucht: Wie oft muss 2 malgenommen werden, um 64 zu erhalten?",
+        "2^1 = 2, 2^2 = 4, 2^3 = 8",
+        "2^4 = 16, 2^5 = 32, 2^6 = 64",
+        "Also x = 6"
+      ],
+      "fehler": "64 : 2 = 32 rechnen. Gesucht ist die Hochzahl – also wie oft man die 2 malnimmt.",
+      "fehlerJeAntwort": {
+        "32": "64 : 2 = 32 – gesucht ist aber die Hochzahl.",
+        "8": "8 · 8 = 64, aber hier ist die Basis 2, nicht 8.",
+        "5": "Du hast die Verdopplungen gezählt. Zähle die Faktoren: 2 · 2 · 2 · 2 · 2 · 2 = 64 – das sind 6 Zweien."
+      }
+    },
+    {
+      "id": "pot-21",
+      "stufe": 3,
+      "typ": "auswahl",
+      "frage": "Welche Zahl ist am größten?",
+      "optionen": ["2^{10}", "10^3", "3^6", "5^4"],
+      "antwort": "2^{10}",
+      "tipp": "Rechne alle vier Zahlen aus und vergleiche.",
+      "schritte": [
+        "2^{10}: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024 → 1024",
+        "10^3 = 1000",
+        "3^6 = 9 · 9 · 9 = 729",
+        "5^4 = 25 · 25 = 625",
+        "Größte Zahl: 2^{10} = 1024"
+      ],
+      "fehler": "Nur auf die Basis oder nur auf die Hochzahl schauen. Eine kleine Basis mit großer Hochzahl kann eine große Basis schlagen!",
+      "fehlerJeAntwort": {
+        "10^3": "Größte Basis heißt nicht größte Zahl: 10^3 = 1000, aber 2^{10} = 1024 ist knapp größer.",
+        "3^6": "3^6 = 729. 2^{10} = 1024 ist größer.",
+        "5^4": "5^4 = 625 ist sogar die kleinste der vier Zahlen. 2^{10} = 1024 ist am größten."
+      }
+    },
+    {
+      "id": "pot-22",
+      "stufe": 3,
+      "typ": "eingabe",
+      "frage": "Berechne (2/3)^{-2}. (Als Bruch oder Dezimalzahl)",
+      "antwort": ["9/4", "2,25"],
+      "tipp": "Erst das Minus in der Hochzahl loswerden: Bruch umdrehen!",
+      "schritte": [
+        "Negative Hochzahl → Kehrwert: (2/3)^{-2} = (3/2)^2",
+        "Zähler und Nenner einzeln quadrieren: 3^2 / 2^2",
+        "= 9/4",
+        "Als Dezimalzahl: 9 : 4 = 2,25"
+      ],
+      "fehler": "Den Bruch nicht umdrehen (→ 4/9) oder das Minus als negatives Ergebnis lesen (→ −4/9).",
+      "fehlerJeAntwort": {
+        "4/9": "Das ist (2/3)^2. Wegen der negativen Hochzahl muss der Bruch umgedreht werden.",
+        "-4/9": "Negative Hochzahl ≠ negatives Ergebnis – der Bruch wird umgedreht.",
+        "3/2": "Umdrehen ist richtig, aber du musst noch quadrieren."
+      }
+    }
+  ]
+}
