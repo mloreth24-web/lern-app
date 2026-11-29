@@ -1,0 +1,329 @@
+{
+  "thema": "Negative Exponenten",
+  "fragen": [
+    {
+      "id": "neg-01", "stufe": 1, "typ": "eingabe",
+      "frage": "Schreibe 2^{-3} als Bruch.",
+      "antwort": ["1/8", "0,125"],
+      "tipp": "Merke: a^{-n} = 1 / a^n. Das Minus schickt die Potenz in den Nenner.",
+      "schritte": ["Regel: a^{-n} = 1 / a^n", "2^{-3} = 1 / 2^3", "2^3 = 2 · 2 · 2 = 8", "Also 2^{-3} = 1/8"],
+      "fehler": "Basis mal Exponent rechnen (2 · 3 = 6 → 1/6) oder das Minus als negatives Ergebnis lesen (−8).",
+      "fehlerJeAntwort": {
+        "1/6": "Im Nenner muss 2^3 = 2 · 2 · 2 = 8 stehen. 2 · 3 = 6 ist Basis mal Exponent.",
+        "-8": "Ein negativer Exponent macht das Ergebnis nicht negativ – er macht einen Bruch daraus.",
+        "-6": "Zwei Fehler: Es wird nicht 2 · 3 gerechnet, und das Ergebnis ist nicht negativ."
+      }
+    },
+    {
+      "id": "neg-02", "stufe": 1, "typ": "auswahl",
+      "frage": "Welcher Bruch ist gleich 3^{-2}?",
+      "optionen": ["1/9", "1/6", "−9", "−1/9"],
+      "antwort": "1/9",
+      "tipp": "Erst in den Nenner schreiben: 1 / 3^2. Dann 3^2 ausrechnen.",
+      "schritte": ["3^{-2} = 1 / 3^2", "3^2 = 3 · 3 = 9", "Also 3^{-2} = 1/9"],
+      "fehler": "3^2 als 3 · 2 = 6 rechnen. Hoch 2 heißt: die Zahl mit sich selbst malnehmen.",
+      "fehlerJeAntwort": {
+        "1/6": "3 · 2 = 6 – aber 3^2 = 3 · 3 = 9.",
+        "−9": "Der negative Exponent bedeutet Kehrwert, nicht Minus.",
+        "−1/9": "Der Kehrwert stimmt, aber das Ergebnis ist positiv. Das Minus steckt nur im Exponenten."
+      }
+    },
+    {
+      "id": "neg-03", "stufe": 1, "typ": "eingabe",
+      "frage": "Was ergibt 7^0?",
+      "antwort": "1",
+      "tipp": "Denk an die Reihe 7^2 = 49, 7^1 = 7, … Bei jedem Schritt wird durch 7 geteilt.",
+      "schritte": ["7^2 = 49", "7^1 = 49 : 7 = 7", "7^0 = 7 : 7 = 1", "Allgemein: a^0 = 1 (für a ≠ 0)"],
+      "fehler": "0 oder 7 antworten. Jede Zahl (außer 0) hoch 0 ergibt 1.",
+      "fehlerJeAntwort": {
+        "0": "Hoch 0 ergibt nicht 0, sondern 1 – siehe Reihe in der Herleitung.",
+        "7": "7 ist 7^1. Einen Schritt weiter (: 7) kommt 7^0 = 1."
+      }
+    },
+    {
+      "id": "neg-04", "stufe": 1, "typ": "auswahl",
+      "frage": "Schreibe 1/5^4 als Potenz mit negativem Exponenten.",
+      "optionen": ["5^{-4}", "−5^4", "4^{-5}", "5^{1/4}"],
+      "antwort": "5^{-4}",
+      "tipp": "1 / a^n = a^{-n}. Die Basis bleibt gleich, nur der Exponent bekommt ein Minus.",
+      "schritte": ["Regel rückwärts: 1 / a^n = a^{-n}", "Basis 5 bleibt, Exponent 4 bekommt ein Minus", "1/5^4 = 5^{-4}"],
+      "fehler": "Das Minus vor die ganze Potenz setzen (−5^4). Das wäre eine negative Zahl, kein Bruch.",
+      "fehlerJeAntwort": {
+        "−5^4": "−5^4 = −625 ist eine negative Zahl. Das Minus gehört in den Exponenten.",
+        "4^{-5}": "Basis und Exponent sind vertauscht.",
+        "5^{1/4}": "Ein Bruch im Exponenten bedeutet Wurzel, nicht Kehrwert."
+      }
+    },
+    {
+      "id": "neg-05", "stufe": 1, "typ": "eingabe",
+      "frage": "Schreibe 10^{-3} als Dezimalzahl.",
+      "antwort": ["0,001", "1/1000"],
+      "tipp": "10^{-3} = 1/10^3 = 1/1000. Wie viele Stellen hat das nach dem Komma?",
+      "schritte": ["10^{-3} = 1 / 10^3", "10^3 = 1000", "1/1000 = 0,001", "Merkhilfe: Der Exponent −3 sagt, dass die 1 an der 3. Stelle nach dem Komma steht."],
+      "fehler": "Eine Null zu viel oder zu wenig schreiben. Bei 10^{-3} steht die 1 an der 3. Stelle nach dem Komma.",
+      "fehlerJeAntwort": {
+        "0,0001": "Das ist 10^{-4} – eine Null zu viel.",
+        "0,01": "Das ist 10^{-2} – eine Null zu wenig.",
+        "-1000": "Negativer Exponent heißt Kehrwert, nicht Minus."
+      }
+    },
+    {
+      "id": "neg-06", "stufe": 1, "typ": "auswahl",
+      "frage": "Welche Zehnerpotenz ist gleich 1/1 000 000?",
+      "optionen": ["10^{-6}", "10^{-5}", "10^6", "10^{-7}"],
+      "antwort": "10^{-6}",
+      "tipp": "Zähle die Nullen von 1 000 000.",
+      "schritte": ["1 000 000 hat 6 Nullen → 1 000 000 = 10^6", "1 / 10^6 = 10^{-6}"],
+      "fehler": "Beim Zählen der Nullen verrutschen oder das Minus vergessen.",
+      "fehlerJeAntwort": {
+        "10^6": "10^6 ist eine Million. Hier ist der Kehrwert gefragt – also mit Minus.",
+        "10^{-5}": "1 000 000 hat 6 Nullen, nicht 5.",
+        "10^{-7}": "1 000 000 hat 6 Nullen, nicht 7."
+      }
+    },
+    {
+      "id": "neg-07", "stufe": 1, "typ": "auswahl",
+      "frage": "Welche Potenz ist gleich 1/16?",
+      "optionen": ["nur 2^{-4}", "nur 4^{-2}", "2^{-4} und 4^{-2}", "keine davon"],
+      "antwort": "2^{-4} und 4^{-2}",
+      "tipp": "Rechne beide aus: 2^4 = ? und 4^2 = ?",
+      "schritte": ["2^{-4} = 1 / 2^4 = 1/16", "4^{-2} = 1 / 4^2 = 1/16", "Beide haben denselben Wert."],
+      "fehler": "Aufhören, sobald man eine passende Potenz gefunden hat. Eine Zahl kann mehrere Potenz-Schreibweisen haben.",
+      "fehlerJeAntwort": {
+        "nur 2^{-4}": "2^{-4} stimmt – aber 4^{-2} = 1/4^2 = 1/16 auch.",
+        "nur 4^{-2}": "4^{-2} stimmt – aber 2^{-4} = 1/2^4 = 1/16 auch."
+      }
+    },
+    {
+      "id": "neg-08", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 0,5^{-2}.",
+      "antwort": "4",
+      "tipp": "0,5 = 1/2. Der negative Exponent dreht den Bruch um.",
+      "schritte": ["0,5^{-2} = 1 / 0,5^2", "0,5^2 = 0,5 · 0,5 = 0,25", "1 / 0,25 = 4 (0,25 passt 4-mal in 1)", "Kürzer: 0,5 = 1/2 → umdrehen → 2^2 = 4"],
+      "fehler": "0,5^2 als 0,5 · 2 = 1 rechnen. Hoch 2 heißt 0,5 · 0,5 = 0,25.",
+      "fehlerJeAntwort": {
+        "1": "0,5^2 ist 0,5 · 0,5 = 0,25, nicht 0,5 · 2 = 1.",
+        "0,25": "0,25 ist 0,5^2. Wegen des Minus noch den Kehrwert bilden: 1 / 0,25 = 4.",
+        "-0,25": "Kein negatives Ergebnis – der Exponent −2 bedeutet Kehrwert."
+      }
+    },
+    {
+      "id": "neg-09", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 0,2^{-1}.",
+      "antwort": "5",
+      "tipp": "Hoch −1 heißt einfach: Kehrwert. Schreib 0,2 als Bruch.",
+      "schritte": ["0,2^{-1} = 1 / 0,2", "0,2 = 1/5", "Kehrwert von 1/5 ist 5"],
+      "fehler": "Das Minus als Vorzeichen nehmen (−0,2). Hoch −1 bedeutet nur Kehrwert.",
+      "fehlerJeAntwort": {
+        "-0,2": "Hoch −1 ist der Kehrwert, kein Minuszeichen.",
+        "0,2": "Das ist 0,2^1. Bei −1 kommt der Kehrwert heraus."
+      }
+    },
+    {
+      "id": "neg-10", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 4 · 2^{-2}.",
+      "antwort": "1",
+      "tipp": "Der Exponent −2 gehört nur zur 2. Rechne erst 2^{-2} aus.",
+      "schritte": ["2^{-2} = 1 / 2^2 = 1/4", "4 · 1/4 = 1"],
+      "fehler": "Den Exponenten auf 4 · 2 beziehen. Ohne Klammer gehört der Exponent nur zur Zahl direkt davor.",
+      "fehlerJeAntwort": {
+        "1/64": "Du hast (4 · 2)^{-2} gerechnet. Ohne Klammer gehört der Exponent nur zur 2.",
+        "16": "2^{-2} ist nicht 4, sondern 1/4. Also 4 · 1/4 = 1.",
+        "-16": "2^{-2} = 1/4, nicht −4."
+      }
+    },
+    {
+      "id": "neg-11", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 3^{-3} · 3^4.",
+      "antwort": "3",
+      "tipp": "Gleiche Basis → Exponenten addieren. Achte auf das Minus bei −3.",
+      "schritte": ["Gleiche Basis 3 → Exponenten addieren: 3^{−3 + 4}", "−3 + 4 = 1", "3^1 = 3", "Probe: 1/27 · 81 = 81/27 = 3 ✔"],
+      "fehler": "Das Minus bei −3 übersehen und 3 + 4 = 7 rechnen.",
+      "fehlerJeAntwort": {
+        "2187": "2187 = 3^7: Das Minus bei −3 ging verloren. Richtig ist −3 + 4 = 1.",
+        "81": "81 = 3^4. Der Faktor 3^{-3} wurde vergessen.",
+        "1/3": "−3 + 4 = +1, nicht −1."
+      }
+    },
+    {
+      "id": "neg-12", "stufe": 2, "typ": "auswahl",
+      "frage": "Welcher dieser Werte ist negativ?",
+      "optionen": ["−2^{-2}", "(−2)^{-2}", "2^{-2}", "(−2)^2"],
+      "antwort": "−2^{-2}",
+      "tipp": "Ohne Klammer gehört das Minus nicht zur Basis. Mit Klammer schon – und dann zählt, ob der Exponent gerade ist.",
+      "schritte": ["−2^{-2} = −(1/2^2) = −1/4 → negativ", "(−2)^{-2} = 1/(−2)^2 = 1/4 → positiv", "2^{-2} = 1/4 → positiv", "(−2)^2 = 4 → positiv"],
+      "fehler": "Ein negativer Exponent macht nichts negativ! Negativ wird es nur durch ein Minus vor der Potenz (ohne Klammer) oder eine negative Basis mit ungeradem Exponenten.",
+      "fehlerJeAntwort": {
+        "(−2)^{-2}": "(−2)^2 = 4 ist positiv, also auch 1/4. Gerader Exponent → positiv.",
+        "2^{-2}": "Der negative Exponent bedeutet Kehrwert: 1/4 – positiv."
+      }
+    },
+    {
+      "id": "neg-13", "stufe": 2, "typ": "auswahl",
+      "frage": "Ist (−3)^{-3} positiv oder negativ?",
+      "optionen": ["negativ", "positiv", "genau 0", "nicht definiert"],
+      "antwort": "negativ",
+      "tipp": "Erst Kehrwert: 1/(−3)^3. Dann: Ist (−3)^3 positiv oder negativ?",
+      "schritte": ["(−3)^{-3} = 1 / (−3)^3", "(−3)^3 = (−3)(−3)(−3) = −27 (ungerader Exponent)", "1 / (−27) = −1/27 → negativ"],
+      "fehler": "Glauben, der negative Exponent mache alles positiv oder negativ. Entscheidend ist die Basis −3 mit ungeradem Exponenten.",
+      "fehlerJeAntwort": {
+        "positiv": "Die Basis ist negativ und der Exponent (3) ungerade → das Ergebnis bleibt negativ.",
+        "nicht definiert": "Nur die Basis 0 ist bei negativem Exponenten verboten. −3 ist erlaubt."
+      }
+    },
+    {
+      "id": "neg-14", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 100 · 5^{-2}.",
+      "antwort": "4",
+      "tipp": "5^{-2} = 1/25. Mal 1/25 heißt: durch 25 teilen.",
+      "schritte": ["5^{-2} = 1 / 5^2 = 1/25", "100 · 1/25 = 100 : 25", "= 4"],
+      "fehler": "5^{-2} mit 25 gleichsetzen und 100 · 25 rechnen.",
+      "fehlerJeAntwort": {
+        "2500": "5^{-2} ist nicht 25, sondern 1/25. Also durch 25 teilen.",
+        "-2500": "5^{-2} = 1/25 – weder negativ noch 25."
+      }
+    },
+    {
+      "id": "neg-15", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne 2^{-4} · 4^3.",
+      "antwort": "4",
+      "tipp": "Rechne beide Potenzen einzeln aus und nimm sie dann mal.",
+      "schritte": ["2^{-4} = 1/2^4 = 1/16", "4^3 = 4 · 4 · 4 = 64", "1/16 · 64 = 64 : 16 = 4"],
+      "fehler": "Die Exponenten verwechseln oder 4^3 als 12 rechnen.",
+      "fehlerJeAntwort": {
+        "1/4": "Hast du 2^4 · 4^{-3} gerechnet? Der Exponent −4 gehört zur 2.",
+        "12": "4^3 ist 64, nicht 4 · 3 = 12."
+      }
+    },
+    {
+      "id": "neg-16", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne 5^{-2} · 10^{-1}. (Als Bruch oder Dezimalzahl)",
+      "antwort": ["1/250", "0,004"],
+      "tipp": "Zwei Brüche: 1/25 · 1/10. Brüche werden malgenommen, indem man Zähler mal Zähler und Nenner mal Nenner rechnet.",
+      "schritte": ["5^{-2} = 1/25", "10^{-1} = 1/10", "1/25 · 1/10 = 1/250", "= 0,004"],
+      "fehler": "Die Nenner addieren (1/35) statt malnehmen.",
+      "fehlerJeAntwort": {
+        "1/35": "Beim Malnehmen von Brüchen werden die Nenner multipliziert: 25 · 10 = 250.",
+        "250": "Das ist der Nenner. Das Ergebnis ist der Bruch 1/250."
+      }
+    },
+    {
+      "id": "neg-17", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne (1/4)^{-2}.",
+      "antwort": "16",
+      "tipp": "Ein negativer Exponent dreht den Bruch um. Danach ist der Exponent positiv.",
+      "schritte": ["Kehrwert: (1/4)^{-2} = 4^2", "4^2 = 16"],
+      "fehler": "Den Bruch nicht umdrehen (→ 1/16) oder 4 · 2 = 8 rechnen.",
+      "fehlerJeAntwort": {
+        "1/16": "(1/4)^2 = 1/16 – wegen des Minus noch umdrehen: 16.",
+        "8": "4^2 = 4 · 4 = 16, nicht 4 · 2.",
+        "-16": "Kein negatives Ergebnis – das Minus im Exponenten heißt Kehrwert."
+      }
+    },
+    {
+      "id": "neg-18", "stufe": 3, "typ": "auswahl",
+      "frage": "Welche Potenz ist gleich 0,04?",
+      "optionen": ["5^{-2}", "4^{-2}", "2^{-4}", "25^{-2}"],
+      "antwort": "5^{-2}",
+      "tipp": "Schreib 0,04 als gekürzten Bruch.",
+      "schritte": ["0,04 = 4/100", "Kürzen durch 4: 4/100 = 1/25", "1/25 = 1/5^2 = 5^{-2}"],
+      "fehler": "Von der Ziffer 4 auf die Basis 4 schließen. 0,04 ist aber 1/25, nicht 1/16.",
+      "fehlerJeAntwort": {
+        "4^{-2}": "4^{-2} = 1/16 = 0,0625. Die 4 in 0,04 ist eine Falle.",
+        "2^{-4}": "2^{-4} = 1/16 = 0,0625.",
+        "25^{-2}": "25^{-2} = 1/625 = 0,0016. Richtig ist 25^{-1} = 5^{-2}."
+      }
+    },
+    {
+      "id": "neg-19", "stufe": 3, "typ": "eingabe",
+      "frage": "Löse: 3^x = 1/81.\nx = ?",
+      "antwort": "-4",
+      "tipp": "Erst: 3 hoch wie viel ist 81? Dann: Wie wird daraus 1/81?",
+      "schritte": ["81 = 3 · 3 · 3 · 3 = 3^4", "1/81 = 1/3^4", "1/3^4 = 3^{-4} → x = −4"],
+      "fehler": "Das Minus vergessen (x = 4). 3^4 ist 81, für den Kehrwert 1/81 braucht es −4.",
+      "fehlerJeAntwort": {
+        "4": "3^4 = 81. Für 1/81 brauchst du den Kehrwert, also x = −4."
+      }
+    },
+    {
+      "id": "neg-20", "stufe": 3, "typ": "auswahl",
+      "frage": "Welche Zahl ist am kleinsten?",
+      "optionen": ["2^{-5}", "5^{-2}", "10^{-1}", "3^{-3}"],
+      "antwort": "2^{-5}",
+      "tipp": "Schreib alle als Bruch 1/… – je größer der Nenner, desto kleiner die Zahl.",
+      "schritte": ["2^{-5} = 1/32", "5^{-2} = 1/25", "10^{-1} = 1/10", "3^{-3} = 1/27", "Größter Nenner 32 → 2^{-5} ist am kleinsten"],
+      "fehler": "Den Exponenten −5 für „am größten“ halten. Bei 1/… gilt: großer Nenner = kleine Zahl.",
+      "fehlerJeAntwort": {
+        "5^{-2}": "1/25 ist größer als 1/32.",
+        "10^{-1}": "1/10 = 0,1 ist sogar die größte der vier Zahlen.",
+        "3^{-3}": "1/27 ist knapp größer als 1/32."
+      }
+    },
+    {
+      "id": "neg-21", "stufe": 3, "typ": "auswahl",
+      "frage": "Vergleiche −4^{-2} und 4^{-2}.",
+      "optionen": ["Sie haben unterschiedliche Vorzeichen", "Sie sind gleich", "Beide sind negativ", "Beide sind positiv"],
+      "antwort": "Sie haben unterschiedliche Vorzeichen",
+      "tipp": "Wo steht das Minus? Gehört es zur Basis oder steht es davor?",
+      "schritte": ["4^{-2} = 1/16 → positiv", "−4^{-2} = −(4^{-2}) = −1/16 → negativ", "Gleicher Betrag, aber unterschiedliches Vorzeichen"],
+      "fehler": "Das Minus vor der Potenz übersehen. Ohne Klammer steht es vor der ganzen Potenz.",
+      "fehlerJeAntwort": {
+        "Sie sind gleich": "Das Minus vor −4^{-2} bleibt stehen: −1/16 ≠ 1/16.",
+        "Beide sind negativ": "4^{-2} = 1/16 ist positiv – der negative Exponent macht nichts negativ.",
+        "Beide sind positiv": "−4^{-2} hat ein Minus vor der Potenz: −1/16."
+      }
+    },
+    {
+      "id": "neg-22", "stufe": 2, "typ": "auswahl",
+      "frage": "Welche Potenz ist positiv und größer als 1?",
+      "optionen": ["0,2^{-1}", "2^{-2}", "−2^{-2}", "(−5)^{-1}"],
+      "antwort": "0,2^{-1}",
+      "tipp": "Rechne jede aus. Der Kehrwert einer Zahl unter 1 ist größer als 1.",
+      "schritte": ["0,2^{-1} = 1/0,2 = 5 → positiv und größer als 1 ✔", "2^{-2} = 1/4 → kleiner als 1", "−2^{-2} = −1/4 → negativ", "(−5)^{-1} = −1/5 → negativ"],
+      "fehler": "Glauben, ein negativer Exponent macht die Zahl immer klein. Bei Basen zwischen 0 und 1 wird sie groß.",
+      "fehlerJeAntwort": {
+        "2^{-2}": "2^{-2} = 1/4 ist kleiner als 1.",
+        "−2^{-2}": "Das Minus vor der Potenz macht sie negativ: −1/4.",
+        "(−5)^{-1}": "(−5)^{-1} = −1/5 ist negativ."
+      }
+    },
+    {
+      "id": "neg-23", "stufe": 2, "typ": "auswahl",
+      "frage": "Nur eine Rechnung ist richtig. Welche?",
+      "optionen": ["−3^2 = −9", "2^3 = 6", "−4^{-2} = 1/16", "10^{-2} = −20"],
+      "antwort": "−3^2 = −9",
+      "tipp": "Prüfe bei jeder: Was wird hoch genommen, und wo steht das Minus?",
+      "schritte": ["−3^2 = −(3 · 3) = −9 ✔", "2^3 = 2 · 2 · 2 = 8, nicht 6", "−4^{-2} = −1/16, nicht +1/16", "10^{-2} = 1/100 = 0,01"],
+      "fehler": "Basis mal Exponent rechnen oder das Minus vor der Potenz vergessen.",
+      "fehlerJeAntwort": {
+        "2^3 = 6": "2^3 heißt 2 · 2 · 2 = 8. 2 · 3 = 6 ist ein anderer Rechenweg.",
+        "−4^{-2} = 1/16": "Das Minus vor der Potenz bleibt stehen: −1/16.",
+        "10^{-2} = −20": "10^{-2} = 1/10^2 = 0,01. Weder malnehmen noch negativ."
+      }
+    },
+    {
+      "id": "neg-24", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne 0,8^{-2}. (Als Dezimalzahl oder Bruch)",
+      "antwort": ["1,5625", "25/16"],
+      "tipp": "0,8 = 4/5. Umdrehen und dann quadrieren.",
+      "schritte": ["0,8 = 4/5", "(4/5)^{-2} = (5/4)^2", "= 25/16 = 1,5625"],
+      "fehler": "0,8^2 als 1,6 rechnen (0,8 · 2). Richtig: 0,8 · 0,8 = 0,64.",
+      "fehlerJeAntwort": {
+        "0,625": "Das ist 1/1,6 – aber 0,8^2 ist 0,64, nicht 1,6.",
+        "0,64": "0,64 ist 0,8^2. Wegen des Minus noch den Kehrwert: 1/0,64 = 1,5625."
+      }
+    },
+    {
+      "id": "neg-25", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne (−0,5)^{-3}.",
+      "antwort": "-8",
+      "tipp": "−0,5 = −1/2. Umdrehen ergibt −2. Dann hoch 3.",
+      "schritte": ["(−0,5)^{-3} = (−2)^3", "(−2)^3 = (−2)(−2)(−2)", "= −8 (ungerader Exponent → negativ)"],
+      "fehler": "Das Vorzeichen verlieren. Die Basis ist negativ und der Exponent ungerade.",
+      "fehlerJeAntwort": {
+        "8": "Negative Basis, ungerader Exponent → das Ergebnis ist negativ: −8.",
+        "-0,125": "−0,125 ist (−0,5)^3. Wegen des Minus im Exponenten noch den Kehrwert: −8."
+      }
+    }
+  ]
+}

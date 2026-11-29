@@ -13,6 +13,18 @@ const MAX_BONUS = 25;
 const TIPP_FAKTOR = 0.5;        // mit Tipp gibt es halbe Punkte (1 = Tipps kosten nichts)
 const SPEICHER_SCHLUESSEL = 'lernapp-spielstand-v1';
 
+// Lernplan
+const TAGESZIEL = 10;           // Aufgaben pro Tag
+const ANTEIL_UEBEN = 0.6;       // so viele Tagesaufgaben kommen aus "noch üben" / "fast"
+const VERLAUF_LAENGE = 20;      // Themen-Stand = die letzten 20 Antworten pro Thema
+const MIN_ANTWORTEN = 5;        // erst ab 5 Antworten gibt es eine Einschätzung
+const STATUS = {
+  sitzt: { text: 'sitzt', icon: '✅', klasse: 'sitzt' },
+  fast:  { text: 'fast',  icon: '🟡', klasse: 'fast' },
+  ueben: { text: 'noch üben', icon: '🔴', klasse: 'ueben' },
+  neu:   { text: 'neu', icon: '✨', klasse: 'neu' },
+};
+
 const STUFEN = [
   { wert: 1, name: 'Leicht', sterne: '⭐' },
   { wert: 2, name: 'Mittel', sterne: '⭐⭐' },
@@ -57,6 +69,109 @@ function gemeistertAnzahl(thema) {
   const st = spielstand.themen[thema.schluessel];
   if (!st) return 0;
   return thema.fragen.filter(f => st.gemeistert.includes(frageId(f))).length;
+}
+
+// ---------- Lernplan: Datum, Tagesziel, Serie, Themen-Stand ----------
+// Alles liegt nur im Spielstand auf dem Gerät (localStorage).
+const zwei = n => String(n).padStart(2, '0');
+const datumText = d => `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
+const heute = () => datumText(new Date());
+const alsDatum = text => { const [j, m, t] = text.split('-').map(Number); return new Date(j, m - 1, t); };
+const gueltigesDatum = text => /^\d{4}-\d{2}-\d{2}$/.test(text || '') && !isNaN(alsDatum(text));
+
+function tageBis(text) {
+  const [j1, m1, t1] = heute().split('-').map(Number);
+  const [j2, m2, t2] = text.split('-').map(Number);
+  return Math.round((Date.UTC(j2, m2 - 1, t2) - Date.UTC(j1, m1 - 1, t1)) / 86400000);
+}
+
+function tagDavor(text) {
+  const d = alsDatum(text);
+  d.setDate(d.getDate() - 1);
+  return datumText(d);
+}
+
+const schoenesDatum = text => alsDatum(text).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+const aufgabenAm = tag => (spielstand.tage && spielstand.tage[tag]) || 0;
+
+// Wie viele Tage am Stück wurde das Tagesziel geschafft?
+// Heute zählt mit, sobald es geschafft ist – sonst zählt die Serie bis gestern.
+function tagesSerie() {
+  let tag = aufgabenAm(heute()) >= TAGESZIEL ? heute() : tagDavor(heute());
+  let serie = 0;
+  while (aufgabenAm(tag) >= TAGESZIEL) { serie++; tag = tagDavor(tag); }
+  return serie;
+}
+
+// Jede beantwortete Frage zählt fürs Tagesziel und für den Themen-Stand.
+// Rückgabe: true, wenn genau mit dieser Antwort das Tagesziel erreicht wurde.
+function zaehleAntwort(thema, richtig) {
+  spielstand.tage = spielstand.tage || {};
+  spielstand.verlauf = spielstand.verlauf || {};
+  const tag = heute();
+  spielstand.tage[tag] = aufgabenAm(tag) + 1;
+  // Alte Tage (älter als 100 Tage) aufräumen, damit der Speicher klein bleibt
+  for (const t of Object.keys(spielstand.tage)) {
+    if (tageBis(t) < -100) delete spielstand.tage[t];
+  }
+  const liste = spielstand.verlauf[thema.schluessel] || [];
+  liste.push(richtig ? 1 : 0);
+  spielstand.verlauf[thema.schluessel] = liste.slice(-VERLAUF_LAENGE);
+  return spielstand.tage[tag] === TAGESZIEL;
+}
+
+function themaStatus(thema) {
+  const liste = (spielstand.verlauf && spielstand.verlauf[thema.schluessel]) || [];
+  if (liste.length < MIN_ANTWORTEN) return { ...STATUS.neu, art: 'neu', prozent: null, anzahl: liste.length };
+  const prozent = Math.round(liste.reduce((a, b) => a + b, 0) / liste.length * 100);
+  const art = prozent > 80 ? 'sitzt' : prozent >= 50 ? 'fast' : 'ueben';
+  return { ...STATUS[art], art, prozent, anzahl: liste.length };
+}
+
+function alleThemen() {
+  return faecher.flatMap(fach => fach.themen || []).filter(t => t.fragen && t.fragen.length);
+}
+
+// ---------- Smarte Auswahl der Tagesaufgaben ----------
+// ca. 60 % aus Themen mit "noch üben" oder "fast", der Rest aus den anderen Themen.
+// Die Schwierigkeit passt sich an: wer noch übt, bekommt eher leichte Fragen.
+const STUFEN_FUER = { ueben: [1, 2], fast: [2, 3], sitzt: [3, 2], neu: [1, 2] };
+
+function zieheFragen(themen, anzahl, schonDrin) {
+  const ergebnis = [];
+  const reihe = mische(themen);
+  let versuche = 0;
+  while (ergebnis.length < anzahl && reihe.length && versuche < anzahl * reihe.length * 3) {
+    const thema = reihe[versuche % reihe.length];
+    versuche++;
+    const gemeistert = (spielstand.themen[thema.schluessel] || { gemeistert: [] }).gemeistert;
+    const frei = thema.fragen.filter(f => !schonDrin.has(frageId(f)));
+    if (!frei.length) continue;
+    const stufen = STUFEN_FUER[themaStatus(thema).art];
+    // Reihenfolge der Wünsche: passende Stufe & noch nicht gemeistert → passende Stufe → irgendeine
+    const kandidaten =
+      [f => stufen.includes(f.stufe) && !gemeistert.includes(frageId(f)), f => stufen.includes(f.stufe), () => true]
+        .map(bedingung => frei.filter(bedingung)).find(l => l.length);
+    const frage = zufall(kandidaten);
+    schonDrin.add(frageId(frage));
+    ergebnis.push({ frage, thema });
+  }
+  return ergebnis;
+}
+
+function tagesAuswahl() {
+  const themen = alleThemen();
+  const ueben = themen.filter(t => ['ueben', 'fast'].includes(themaStatus(t).art));
+  const neu = themen.filter(t => themaStatus(t).art === 'neu');
+  // Gibt es (noch) keine Schwachstellen, nehmen wir die Themen ohne Einschätzung
+  const schwerpunkt = ueben.length ? ueben : neu.length ? neu : themen;
+  const andere = themen.filter(t => !schwerpunkt.includes(t));
+  const schonDrin = new Set();
+  const anzahlSchwerpunkt = Math.round(TAGESZIEL * ANTEIL_UEBEN);
+  const auswahl = zieheFragen(schwerpunkt, anzahlSchwerpunkt, schonDrin);
+  auswahl.push(...zieheFragen(andere.length ? andere : themen, TAGESZIEL - auswahl.length, schonDrin));
+  if (auswahl.length < TAGESZIEL) auswahl.push(...zieheFragen(themen, TAGESZIEL - auswahl.length, schonDrin));
+  return mische(auswahl);
 }
 
 // =========================================================
@@ -271,20 +386,30 @@ function zeigeNamensfrage() {
 function zeigeStart() {
   runde = null;
   if (!spielstand.nameGefragt) { zeigeNamensfrage(); return; }
+  if (!spielstand.arbeitGefragt) { zeigeArbeitFrage(true); return; }
   const hallo = begruessung();
   let html = `
     <header class="kopf">
       <div><h1>${hallo.titel}</h1><p>${hallo.text}</p></div>
-      <div class="punkte-badge" title="Gesamtpunkte">🏆 ${spielstand.gesamtPunkte}</div>
-    </header>`;
+      <div class="kopf-rechts">
+        <div class="punkte-badge" title="Gesamtpunkte">🏆 ${spielstand.gesamtPunkte}</div>
+        <button class="zahnrad" id="einstellungen" aria-label="Einstellungen">⚙️</button>
+      </div>
+    </header>
+    ${countdownHtml()}
+    ${tageszielHtml()}`;
 
   for (const fach of faecher) {
-    html += `<section class="fach"><h2>${esc(fach.icon || '📚')} ${esc(fach.name)}</h2><div class="themen">`;
+    html += `<section class="fach"><h2>${esc(fach.icon || '📚')} ${esc(fach.name)} <small class="leise">· Themen-Stand</small></h2><div class="themen">`;
     for (const thema of fach.themen || []) {
       const st = spielstand.themen[thema.schluessel] || { highscore: 0 };
       const gesamt = thema.fragen.length;
       const geschafft = gemeistertAnzahl(thema);
       const prozent = gesamt ? Math.round(geschafft / gesamt * 100) : 0;
+      const stand = themaStatus(thema);
+      const standText = stand.art === 'neu'
+        ? `${stand.icon} neu`
+        : `${stand.icon} ${stand.text} · ${stand.prozent} %`;
       const meta = thema.fehler
         ? '⚠️ Datei hat einen Fehler – tippen für Details'
         : `${geschafft} / ${gesamt} gemeistert · Highscore ${st.highscore}`;
@@ -292,25 +417,151 @@ function zeigeStart() {
         <button class="thema-karte" data-thema="${esc(thema.schluessel)}" style="--farbe:${esc(thema.farbe || fach.farbe || '#6c5ce7')}">
           <div class="thema-oben">
             <div class="thema-icon">${esc(thema.icon || '📘')}</div>
-            <div><div class="thema-name">${mathe(thema.name)}</div><div class="thema-meta">${meta}</div></div>
+            <div class="thema-text">
+              <div class="thema-name">${mathe(thema.name)}</div>
+              <div class="thema-meta">${meta}</div>
+              <span class="status-chip ${stand.klasse}" title="${stand.art === 'neu'
+                ? `Noch zu wenig Antworten für eine Einschätzung (${stand.anzahl}/${MIN_ANTWORTEN})`
+                : `Aus den letzten ${stand.anzahl} Antworten`}">${standText}</span>
+            </div>
           </div>
           <div class="balken"><div style="width:${prozent}%"></div></div>
         </button>`;
     }
     html += `</div></section>`;
   }
-  html += `<div class="fuss">
-      <button class="link-knopf" id="name-aendern">${name() ? 'Name ändern' : 'Namen eingeben'}</button>
-      <button class="link-knopf" id="zuruecksetzen">Fortschritt zurücksetzen</button>
-    </div>`;
+  html += `<p class="legende">✅ sitzt = über 80 % · 🟡 fast = 50–80 % · 🔴 noch üben = unter 50 %<br>
+    (aus den letzten ${VERLAUF_LAENGE} Antworten pro Thema)</p>`;
   zeige(html);
 
   beiKlick('.thema-karte', el => zeigeStufenwahl(findeThema(el.dataset.thema)));
+  beiKlick('#einstellungen', zeigeEinstellungen);
+  beiKlick('.datum-eintragen', () => zeigeArbeitFrage(false));
+  beiKlick('#mission', starteTagesmission);
+}
+
+// ---------- Countdown bis zur Mathe-Arbeit ----------
+function countdownHtml() {
+  const datum = spielstand.arbeit;
+  if (!gueltigesDatum(datum)) {
+    return `<div class="countdown leer">
+        <div class="countdown-klein">📅 Wann ist die nächste Mathe-Arbeit?</div>
+        <button class="zweit datum-eintragen">Datum eintragen</button>
+      </div>`;
+  }
+  const tage = tageBis(datum);
+  if (tage < 0) {
+    return `<div class="countdown vorbei">
+        <div class="countdown-gross">Arbeit geschafft! 🙌</div>
+        <div class="countdown-klein">Wann ist die nächste? Dann planen wir wieder.</div>
+        <button class="zweit datum-eintragen">Neues Datum eintragen</button>
+      </div>`;
+  }
+  if (tage === 0) {
+    return `<div class="countdown heute">
+        <div class="countdown-gross">Heute ist es so weit – du schaffst das! 💪</div>
+        <div class="countdown-klein">Kurz aufwärmen? Eine Tagesmission geht immer.</div>
+      </div>`;
+  }
+  const spruch = tage === 1 ? 'Morgen ist es so weit. Du bist vorbereitet! 🍀'
+    : tage <= 3 ? 'Endspurt! Jetzt die Wackelkandidaten festigen. 🎯'
+    : tage <= 7 ? 'Noch eine Woche – jeden Tag ein bisschen. 🔥'
+    : 'Genug Zeit, entspannt Stück für Stück. 😎';
+  return `<div class="countdown">
+      <div class="countdown-zeile">Noch <span class="countdown-zahl">${tage}</span> ${tage === 1 ? 'Tag' : 'Tage'}</div>
+      <div class="countdown-gross">bis zur Mathe-Arbeit</div>
+      <div class="countdown-klein">${esc(schoenesDatum(datum))} · ${spruch}</div>
+    </div>`;
+}
+
+// ---------- Tagesziel mit Fortschrittsbalken und Serie ----------
+function tageszielHtml() {
+  const anzahl = aufgabenAm(heute());
+  const geschafft = anzahl >= TAGESZIEL;
+  const serie = tagesSerie();
+  const prozent = Math.min(100, anzahl / TAGESZIEL * 100);
+  const serieText = serie > 0
+    ? `🔥 ${serie} ${serie === 1 ? 'Tag' : 'Tage'} am Stück`
+    : '🔥 Starte deine Serie!';
+  const status = geschafft
+    ? `<strong>✅ Für heute geschafft!</strong>${anzahl > TAGESZIEL ? ` <span class="bonus-chip">+${anzahl - TAGESZIEL} Bonus</span>` : ''}`
+    : `<strong>${anzahl} von ${TAGESZIEL}</strong> Aufgaben heute`;
+  return `<div class="karte tagesziel ${geschafft ? 'geschafft' : ''}">
+      <div class="tagesziel-kopf">
+        <h2>🎯 Tagesziel</h2>
+        <span class="serie-chip">${serieText}</span>
+      </div>
+      <div class="ziel-balken"><div style="width:${prozent}%"></div></div>
+      <p class="ziel-text">${status}</p>
+      <button class="haupt" id="mission">${geschafft ? 'Weiterüben – zählt als Bonus ✨' : anzahl ? 'Tagesmission weitermachen 🚀' : 'Tagesmission starten 🚀'}</button>
+      <p class="ziel-hinweis">10 Aufgaben, zu ca. 60 % aus deinen „noch üben“- und „fast“-Themen.</p>
+    </div>`;
+}
+
+// ---------- Datum der Mathe-Arbeit eintragen ----------
+function zeigeArbeitFrage(ersterStart) {
+  const wert = gueltigesDatum(spielstand.arbeit) && tageBis(spielstand.arbeit) >= 0 ? spielstand.arbeit : '';
+  zeige(`
+    ${ersterStart ? '' : '<header class="leiste"><button class="zurueck">‹ Zurück</button></header>'}
+    <div class="karte willkommen">
+      <div class="gross-icon">📅</div>
+      <h1>Wann ist die nächste Mathe-Arbeit?</h1>
+      <p>Dann zählt die App die Tage runter und plant jeden Tag 10 Aufgaben für dich.</p>
+      <form id="datumsform" autocomplete="off">
+        <input class="eingabe datum" id="datumsfeld" type="date" min="${heute()}" value="${wert}" aria-label="Datum der Mathe-Arbeit" required>
+        <p class="fehlermeldung" id="datumsfehler" hidden>Bitte ein Datum ab heute auswählen.</p>
+        <div style="height:14px"></div>
+        <button class="haupt" type="submit">Speichern ✅</button>
+      </form>
+      ${ersterStart ? '<button class="link-knopf" id="spaeter">Weiß ich noch nicht</button>' : ''}
+      <p class="klein">🔒 Das Datum bleibt nur auf diesem Gerät.</p>
+    </div>`);
+  const fertig = () => { spielstand.arbeitGefragt = true; speichere(); zeigeStart(); };
+  app.querySelector('#datumsform').addEventListener('submit', e => {
+    e.preventDefault();
+    const datum = app.querySelector('#datumsfeld').value;
+    if (!gueltigesDatum(datum) || tageBis(datum) < 0) {
+      app.querySelector('#datumsfehler').hidden = false;
+      return;
+    }
+    spielstand.arbeit = datum;
+    fertig();
+  });
+  beiKlick('#spaeter', fertig);
+  beiKlick('.zurueck', zeigeStart);
+}
+
+// ---------- Einstellungen (Zahnrad) ----------
+function zeigeEinstellungen() {
+  const datum = gueltigesDatum(spielstand.arbeit) ? spielstand.arbeit : '';
+  zeige(`
+    <header class="leiste"><button class="zurueck">‹ Übersicht</button></header>
+    <div class="karte">
+      <h1>⚙️ Einstellungen</h1>
+      <div class="einstellung">
+        <div><strong>📅 Mathe-Arbeit</strong><span>${datum ? esc(schoenesDatum(datum)) : 'noch kein Datum'}</span></div>
+        <button class="zweit klein-knopf datum-eintragen">${datum ? 'Ändern' : 'Eintragen'}</button>
+      </div>
+      ${datum ? '<button class="link-knopf" id="datum-loeschen">Datum entfernen</button>' : ''}
+      <div class="einstellung">
+        <div><strong>👋 Name</strong><span>${name() ? esc(name()) : 'ohne Namen'}</span></div>
+        <button class="zweit klein-knopf" id="name-aendern">Ändern</button>
+      </div>
+      <div class="einstellung">
+        <div><strong>🧹 Fortschritt</strong><span>Punkte, Highscores, Tagesziele und Themen-Stand löschen</span></div>
+        <button class="zweit klein-knopf gefahr" id="zuruecksetzen">Löschen</button>
+      </div>
+      <p class="klein datenschutz">🔒 Alles – Name, Datum, Punkte, Fortschritt – wird nur auf diesem Gerät gespeichert. Nichts wird ins Internet geschickt.</p>
+    </div>`);
+  beiKlick('.zurueck', zeigeStart);
+  beiKlick('.datum-eintragen', () => zeigeArbeitFrage(false));
+  beiKlick('#datum-loeschen', () => { delete spielstand.arbeit; speichere(); zeigeEinstellungen(); });
   beiKlick('#name-aendern', zeigeNamensfrage);
   beiKlick('#zuruecksetzen', () => {
-    if (confirm('Wirklich alle Punkte, Highscores und den Fortschritt löschen?')) {
-      // Der Name bleibt erhalten, nur Punkte und Fortschritt werden gelöscht
-      spielstand = { gesamtPunkte: 0, themen: {}, name: spielstand.name, nameGefragt: spielstand.nameGefragt };
+    if (confirm('Wirklich alle Punkte, Highscores, Tagesziele und den Themen-Stand löschen?')) {
+      // Name und Datum der Arbeit bleiben erhalten
+      const { name: n, nameGefragt, arbeit, arbeitGefragt } = spielstand;
+      spielstand = { gesamtPunkte: 0, themen: {}, name: n, nameGefragt, arbeit, arbeitGefragt };
       speichere();
       zeigeStart();
     }
@@ -364,9 +615,23 @@ function zeigeStufenwahl(thema) {
 // =========================================================
 function starteRunde(thema, stufe) {
   const auswahl = thema.fragen.filter(f => stufe === 0 || f.stufe === stufe);
+  const fragen = mische(auswahl).slice(0, FRAGEN_PRO_RUNDE);
   runde = {
-    thema, stufe,
-    fragen: mische(auswahl).slice(0, FRAGEN_PRO_RUNDE),
+    thema, stufe, fragen,
+    themen: fragen.map(() => thema),
+    index: 0, punkte: 0, richtig: 0, serie: 0, besteSerie: 0,
+  };
+  zeigeFrage();
+}
+
+// Tagesmission: 10 Fragen aus verschiedenen Themen (smarte Auswahl)
+function starteTagesmission() {
+  const auswahl = tagesAuswahl();
+  if (!auswahl.length) return;
+  runde = {
+    mission: true, thema: null, stufe: 0,
+    fragen: auswahl.map(a => a.frage),
+    themen: auswahl.map(a => a.thema),
     index: 0, punkte: 0, richtig: 0, serie: 0, besteSerie: 0,
   };
   zeigeFrage();
@@ -374,6 +639,7 @@ function starteRunde(thema, stufe) {
 
 function zeigeFrage() {
   const f = runde.fragen[runde.index];
+  const thema = runde.themen[runde.index];
   const nr = runde.index + 1;
   const gesamt = runde.fragen.length;
   runde.beantwortet = false;
@@ -387,7 +653,7 @@ function zeigeFrage() {
     </header>
     ${runde.serie >= 2 ? `<div class="serie">🔥 ${runde.serie}er-Serie!</div>` : ''}
     <div class="karte">
-      <div class="frage-meta">Frage ${nr} von ${gesamt} · ${STUFEN[f.stufe - 1].sterne} ${STUFEN[f.stufe - 1].name}</div>
+      <div class="frage-meta">${runde.mission ? `🚀 Tagesmission · ${esc(thema.icon || '📘')} ${mathe(thema.name)}<br>` : ''}Frage ${nr} von ${gesamt} · ${STUFEN[f.stufe - 1].sterne} ${STUFEN[f.stufe - 1].name}</div>
       <h2 class="frage-text">${mathe(f.frage)}</h2>`;
 
   if (f.tipp) {
@@ -421,8 +687,12 @@ function zeigeFrage() {
   zeige(html);
 
   beiKlick('.abbrechen', () => {
-    if (confirm('Runde beenden? Deine Punkte bis jetzt bleiben gespeichert, aber es zählt nicht für den Highscore.')) {
-      zeigeStufenwahl(runde.thema);
+    const text = runde.mission
+      ? 'Mission pausieren? Alle beantworteten Aufgaben zählen schon fürs Tagesziel.'
+      : 'Runde beenden? Deine Punkte bis jetzt bleiben gespeichert, aber es zählt nicht für den Highscore.';
+    if (confirm(text)) {
+      if (runde.mission) zeigeStart();
+      else zeigeStufenwahl(runde.thema);
     }
   });
 
@@ -502,9 +772,14 @@ function werteAus(richtig, loesung, gegeben) {
   runde.beantwortet = true;
   const f = runde.fragen[runde.index];
   const schritte = schritteVon(f);
+  const thema = runde.themen[runde.index];
   const tippKnopf = app.querySelector('.tipp-knopf');
   if (tippKnopf) tippKnopf.remove();
   let titel, extra = '', inhalt = '';
+
+  // Fürs Tagesziel und den Themen-Stand zählen (jede Antwort, in jedem Modus)
+  const zielErreicht = zaehleAntwort(thema, richtig);
+  speichere();
 
   if (richtig) {
     runde.serie++;
@@ -515,7 +790,7 @@ function werteAus(richtig, loesung, gegeben) {
     runde.punkte += basis + bonus;
     spielstand.gesamtPunkte += basis + bonus;
 
-    const st = themenStand(runde.thema);
+    const st = themenStand(thema);
     if (!st.gemeistert.includes(frageId(f))) st.gemeistert.push(frageId(f));
     speichere();
 
@@ -553,6 +828,10 @@ function werteAus(richtig, loesung, gegeben) {
   const letzte = runde.index === runde.fragen.length - 1;
   const weiterText = letzte ? 'Zum Ergebnis 🏁' : 'Weiter →';
   const box = app.querySelector('#feedback');
+  if (zielErreicht) {
+    konfetti();
+    extra += `<div class="ziel-erreicht">🎉 Für heute geschafft${mitName('{name}')}! Tagesziel erreicht – alles ab jetzt ist Bonus.</div>`;
+  }
   box.innerHTML = `
     <div class="feedback ${richtig ? 'richtig' : 'falsch'}">
       <div class="feedback-titel">${titel}</div>
@@ -599,6 +878,7 @@ function werteAus(richtig, loesung, gegeben) {
 // 7. Ergebnis
 // =========================================================
 function zeigeErgebnis() {
+  if (runde.mission) { zeigeMissionsErgebnis(); return; }
   const { thema, punkte, richtig, besteSerie } = runde;
   const gesamt = runde.fragen.length;
   const st = themenStand(thema);
@@ -635,6 +915,43 @@ function zeigeErgebnis() {
   const { stufe } = runde;
   beiKlick('#nochmal', () => starteRunde(thema, stufe));
   beiKlick('#stufe', () => zeigeStufenwahl(thema));
+  beiKlick('#start', zeigeStart);
+}
+
+function zeigeMissionsErgebnis() {
+  const { punkte, richtig, besteSerie } = runde;
+  const gesamt = runde.fragen.length;
+  const anzahl = aufgabenAm(heute());
+  const geschafft = anzahl >= TAGESZIEL;
+  const serie = tagesSerie();
+
+  // Welche Themen waren dabei, und wie stehen sie jetzt?
+  const themen = [...new Set(runde.themen)];
+  const liste = themen.map(t => {
+    const s = themaStatus(t);
+    return `<li><span>${esc(t.icon || '📘')} ${mathe(t.name)}</span><span class="status-chip ${s.klasse}">${s.icon} ${s.text}</span></li>`;
+  }).join('');
+
+  zeige(`
+    <div class="karte ergebnis">
+      <div class="gross-icon">${geschafft ? '🏅' : '🚀'}</div>
+      <h1>${geschafft ? mitName('Für heute geschafft{name}!') : 'Mission erledigt!'}</h1>
+      <p>${geschafft
+        ? (anzahl > TAGESZIEL ? `Tagesziel erreicht – und schon ${anzahl - TAGESZIEL} Bonus-Aufgaben obendrauf. 😎` : 'Tagesziel erreicht. Stark durchgezogen! 💜')
+        : `Heute ${anzahl} von ${TAGESZIEL} – nur noch ${TAGESZIEL - anzahl} bis zum Tagesziel!`}</p>
+      ${serie > 1 ? `<div class="rekord">🔥 ${serie} Tage am Stück!</div>` : ''}
+      <div class="statistik">
+        <div><strong>${punkte}</strong><span>Punkte</span></div>
+        <div><strong>${richtig}/${gesamt}</strong><span>richtig</span></div>
+        <div><strong>${besteSerie}</strong><span>beste Serie</span></div>
+      </div>
+      <h2 class="liste-titel">Themen-Stand</h2>
+      <ul class="stand-liste">${liste}</ul>
+      <div style="height:18px"></div>
+      <button class="haupt" id="nochmal">${geschafft ? 'Weiterüben – zählt als Bonus ✨' : 'Noch eine Mission 🚀'}</button>
+      <button class="zweit" id="start">Zur Übersicht</button>
+    </div>`);
+  beiKlick('#nochmal', starteTagesmission);
   beiKlick('#start', zeigeStart);
 }
 

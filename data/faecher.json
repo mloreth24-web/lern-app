@@ -7,11 +7,53 @@
       "farbe": "#6c5ce7",
       "themen": [
         {
-          "id": "potenzen",
-          "name": "Potenzen & Potenzgesetze",
-          "icon": "⚡",
+          "id": "negative-exponenten",
+          "name": "Negative Exponenten",
+          "icon": "➖",
+          "farbe": "#e84393",
+          "datei": "data/mathe/negative-exponenten.json"
+        },
+        {
+          "id": "gleiche-basis",
+          "name": "Potenzgesetze: gleiche Basis",
+          "icon": "🧱",
           "farbe": "#6c5ce7",
+          "datei": "data/mathe/gleiche-basis.json"
+        },
+        {
+          "id": "gleicher-exponent",
+          "name": "Potenzgesetze: gleicher Exponent",
+          "icon": "🔗",
+          "farbe": "#a55eea",
+          "datei": "data/mathe/gleicher-exponent.json"
+        },
+        {
+          "id": "wurzeln",
+          "name": "Wurzeln als Potenzen",
+          "icon": "🌱",
+          "farbe": "#20bf6b",
+          "datei": "data/mathe/wurzeln.json"
+        },
+        {
+          "id": "potenzen",
+          "name": "Potenzen-Mix",
+          "icon": "⚡",
+          "farbe": "#5f27cd",
           "datei": "data/mathe/potenzen.json"
+        },
+        {
+          "id": "quadratische-funktionen",
+          "name": "Quadratische Funktionen",
+          "icon": "🏹",
+          "farbe": "#fa8231",
+          "datei": "data/mathe/quadratische-funktionen.json"
+        },
+        {
+          "id": "nullstellen",
+          "name": "Nullstellen von Funktionen",
+          "icon": "🎯",
+          "farbe": "#00a884",
+          "datei": "data/mathe/nullstellen.json"
         },
         {
           "id": "potenzfunktionen",
@@ -21,11 +63,11 @@
           "datei": "data/mathe/potenzfunktionen.json"
         },
         {
-          "id": "nullstellen",
-          "name": "Nullstellen von Funktionen",
-          "icon": "🎯",
-          "farbe": "#00a884",
-          "datei": "data/mathe/nullstellen.json"
+          "id": "funktionstypen",
+          "name": "Funktionstypen erkennen",
+          "icon": "🔍",
+          "farbe": "#eb3b5a",
+          "datei": "data/mathe/funktionstypen.json"
         }
       ]
     }

@@ -1,0 +1,324 @@
+{
+  "thema": "Wurzeln als Potenzen",
+  "fragen": [
+    {
+      "id": "wu-01", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 9^{1/2}.",
+      "antwort": "3",
+      "tipp": "Hoch 1/2 bedeutet: Quadratwurzel ziehen.",
+      "schritte": ["a^{1/2} = √a", "9^{1/2} = √9", "= 3, denn 3 · 3 = 9"],
+      "fehler": "9 · 1/2 = 4,5 rechnen. Ein Bruch im Exponenten bedeutet Wurzel, nicht Malnehmen.",
+      "fehlerJeAntwort": {
+        "4,5": "9 · 1/2 = 4,5 – aber hoch 1/2 heißt Wurzel ziehen: √9 = 3.",
+        "81": "81 = 9^2. Hoch 1/2 ist das Gegenteil: die Wurzel."
+      }
+    },
+    {
+      "id": "wu-02", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 8^{1/3}.",
+      "antwort": "2",
+      "tipp": "Hoch 1/3 bedeutet dritte Wurzel: Welche Zahl hoch 3 ergibt 8?",
+      "schritte": ["a^{1/3} = ∛a", "8^{1/3} = ∛8", "= 2, denn 2 · 2 · 2 = 8"],
+      "fehler": "8 : 3 rechnen. Gesucht ist die Zahl, die dreimal mit sich selbst malgenommen 8 ergibt.",
+      "fehlerJeAntwort": {
+        "8/3": "Nicht teilen: ∛8 ist die Zahl, die hoch 3 genau 8 ergibt – also 2.",
+        "512": "512 = 8^3. Hoch 1/3 ist das Gegenteil: die dritte Wurzel."
+      }
+    },
+    {
+      "id": "wu-03", "stufe": 1, "typ": "auswahl",
+      "frage": "Wie schreibt man √x als Potenz?",
+      "optionen": ["x^{1/2}", "x^2", "x^{-2}", "x^{-1/2}"],
+      "antwort": "x^{1/2}",
+      "tipp": "Quadrieren und Wurzelziehen heben sich auf: (x^{1/2})^2 = x^1.",
+      "schritte": ["√x · √x = x", "x^{1/2} · x^{1/2} = x^{1/2 + 1/2} = x^1 = x", "Also √x = x^{1/2}"],
+      "fehler": "Wurzel mit Quadrat oder mit Kehrwert verwechseln.",
+      "fehlerJeAntwort": {
+        "x^2": "x^2 ist x · x. Die Wurzel ist das Gegenteil: x^{1/2}.",
+        "x^{-2}": "Ein negativer Exponent bedeutet Kehrwert, nicht Wurzel.",
+        "x^{-1/2}": "Das wäre 1/√x. Für √x ist der Exponent positiv."
+      }
+    },
+    {
+      "id": "wu-04", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 16^{1/4}.",
+      "antwort": "2",
+      "tipp": "Welche Zahl viermal mit sich selbst malgenommen ergibt 16?",
+      "schritte": ["16^{1/4} = vierte Wurzel aus 16", "2 · 2 · 2 · 2 = 16", "Also 16^{1/4} = 2"],
+      "fehler": "16 : 4 = 4 rechnen. Aber 4^4 = 256, nicht 16.",
+      "fehlerJeAntwort": {
+        "4": "4 · 4 · 4 · 4 = 256. Gesucht ist die Zahl mit x^4 = 16: das ist 2."
+      }
+    },
+    {
+      "id": "wu-05", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 25^{1/2}.",
+      "antwort": "5",
+      "tipp": "25^{1/2} = √25",
+      "schritte": ["25^{1/2} = √25", "= 5, denn 5 · 5 = 25"],
+      "fehler": "25 : 2 = 12,5 rechnen.",
+      "fehlerJeAntwort": {
+        "12,5": "Hoch 1/2 heißt Wurzel ziehen, nicht halbieren: √25 = 5."
+      }
+    },
+    {
+      "id": "wu-06", "stufe": 1, "typ": "auswahl",
+      "frage": "Wie schreibt man ∛a (dritte Wurzel) als Potenz?",
+      "optionen": ["a^{1/3}", "a^3", "3a", "a^{-3}"],
+      "antwort": "a^{1/3}",
+      "tipp": "n-te Wurzel = hoch 1/n.",
+      "schritte": ["Regel: n-te Wurzel aus a = a^{1/n}", "Dritte Wurzel → n = 3", "∛a = a^{1/3}"],
+      "fehler": "Die Wurzel als hoch 3 oder als Kehrwert schreiben.",
+      "fehlerJeAntwort": {
+        "a^3": "a^3 ist a · a · a. Die dritte Wurzel ist das Gegenteil: a^{1/3}.",
+        "3a": "3a ist a + a + a – keine Wurzel.",
+        "a^{-3}": "a^{-3} ist 1/a^3, ein Kehrwert."
+      }
+    },
+    {
+      "id": "wu-07", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 100^{1/2}.",
+      "antwort": "10",
+      "tipp": "Welche Zahl mal sich selbst ergibt 100?",
+      "schritte": ["100^{1/2} = √100", "= 10"],
+      "fehler": "100 : 2 = 50 rechnen.",
+      "fehlerJeAntwort": {
+        "50": "Hoch 1/2 heißt Wurzel ziehen, nicht halbieren: √100 = 10."
+      }
+    },
+    {
+      "id": "wu-08", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 8^{2/3}.",
+      "antwort": "4",
+      "tipp": "Erst die dritte Wurzel (Nenner 3), dann quadrieren (Zähler 2).",
+      "schritte": ["8^{2/3} = (8^{1/3})^2", "8^{1/3} = 2", "2^2 = 4"],
+      "fehler": "Zähler und Nenner vertauschen oder 8 · 2/3 rechnen.",
+      "fehlerJeAntwort": {
+        "16/3": "8 · 2/3 ist Malnehmen. Der Bruch im Exponenten heißt: dritte Wurzel, dann hoch 2.",
+        "64": "Das ist 8^2. Die dritte Wurzel fehlt noch.",
+        "2": "2 ist 8^{1/3}. Danach noch quadrieren: 2^2 = 4."
+      }
+    },
+    {
+      "id": "wu-09", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 27^{2/3}.",
+      "antwort": "9",
+      "tipp": "Dritte Wurzel aus 27, dann das Ergebnis quadrieren.",
+      "schritte": ["27^{1/3} = 3 (denn 3^3 = 27)", "27^{2/3} = 3^2", "= 9"],
+      "fehler": "Nach der Wurzel das Quadrieren vergessen.",
+      "fehlerJeAntwort": {
+        "3": "3 ist 27^{1/3}. Der Zähler 2 sagt: noch quadrieren → 9.",
+        "18": "27 · 2/3 = 18 ist Malnehmen. Gemeint ist: Wurzel, dann hoch 2."
+      }
+    },
+    {
+      "id": "wu-10", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 16^{3/4}.",
+      "antwort": "8",
+      "tipp": "Vierte Wurzel aus 16, dann hoch 3.",
+      "schritte": ["16^{1/4} = 2", "16^{3/4} = 2^3", "= 8"],
+      "fehler": "16 · 3/4 = 12 rechnen.",
+      "fehlerJeAntwort": {
+        "12": "16 · 3/4 = 12 ist Malnehmen. Richtig: vierte Wurzel (2), dann hoch 3 → 8.",
+        "6": "2^3 = 8, nicht 2 · 3."
+      }
+    },
+    {
+      "id": "wu-11", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 4^{-1/2}. (Als Bruch oder Dezimalzahl)",
+      "antwort": ["1/2", "0,5"],
+      "tipp": "Das Minus heißt Kehrwert, das 1/2 heißt Wurzel. Beides nacheinander.",
+      "schritte": ["4^{-1/2} = 1 / 4^{1/2}", "4^{1/2} = √4 = 2", "= 1/2"],
+      "fehler": "Das Minus als negatives Ergebnis lesen (−2).",
+      "fehlerJeAntwort": {
+        "-2": "Das Minus im Exponenten macht einen Kehrwert: 1/2, nicht −2.",
+        "2": "√4 = 2 stimmt – wegen des Minus noch den Kehrwert: 1/2."
+      }
+    },
+    {
+      "id": "wu-12", "stufe": 2, "typ": "auswahl",
+      "frage": "Wie schreibt man √(x^3) als Potenz?",
+      "optionen": ["x^{3/2}", "x^{2/3}", "x^6", "x^{1/6}"],
+      "antwort": "x^{3/2}",
+      "tipp": "Die Hochzahl unter der Wurzel kommt in den Zähler, die Wurzel-Art in den Nenner.",
+      "schritte": ["√(x^3) = (x^3)^{1/2}", "= x^{3 · 1/2}", "= x^{3/2}"],
+      "fehler": "Zähler und Nenner vertauschen.",
+      "fehlerJeAntwort": {
+        "x^{2/3}": "Vertauscht: Das wäre die dritte Wurzel aus x^2.",
+        "x^6": "Wurzel ziehen halbiert den Exponenten, es verdoppelt ihn nicht.",
+        "x^{1/6}": "Das wäre die sechste Wurzel aus x. Richtig: (x^3)^{1/2} = x^{3 · 1/2} = x^{3/2}."
+      }
+    },
+    {
+      "id": "wu-13", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 9^{3/2}.",
+      "antwort": "27",
+      "tipp": "Erst √9, dann hoch 3.",
+      "schritte": ["9^{1/2} = 3", "9^{3/2} = 3^3", "= 27"],
+      "fehler": "Die Reihenfolge durcheinanderbringen oder 3 · 3 = 9 statt 3^3 rechnen.",
+      "fehlerJeAntwort": {
+        "9": "3^3 = 3 · 3 · 3 = 27.",
+        "13,5": "9 · 3/2 ist Malnehmen. Gemeint ist: Wurzel, dann hoch 3."
+      }
+    },
+    {
+      "id": "wu-14", "stufe": 2, "typ": "eingabe",
+      "frage": "x^{1/2} · x^{1/2} = x^n\nWie groß ist n?",
+      "antwort": "1",
+      "tipp": "Gleiche Basis → Exponenten addieren: 1/2 + 1/2.",
+      "schritte": ["x^{1/2} · x^{1/2} = x^{1/2 + 1/2}", "= x^1", "Passt: √x · √x = x"],
+      "fehler": "1/2 · 1/2 = 1/4 rechnen. Beim Malnehmen werden die Exponenten addiert.",
+      "fehlerJeAntwort": {
+        "1/4": "1/2 · 1/2 = 1/4 – aber die Exponenten werden addiert: 1/2 + 1/2 = 1.",
+        "2/4": "Brüche addieren: 1/2 + 1/2 = 2/2 = 1. Die Nenner werden nicht addiert."
+      }
+    },
+    {
+      "id": "wu-15", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 0,25^{1/2}.",
+      "antwort": ["0,5", "1/2"],
+      "tipp": "0,25 = 1/4. Ziehe die Wurzel aus Zähler und Nenner.",
+      "schritte": ["0,25 = 1/4", "√(1/4) = √1 / √4 = 1/2", "= 0,5"],
+      "fehler": "Glauben, die Wurzel macht Zahlen immer kleiner. Bei Zahlen zwischen 0 und 1 wird sie größer: 0,5 > 0,25.",
+      "fehlerJeAntwort": {
+        "0,125": "Hoch 1/2 heißt Wurzel, nicht halbieren. √0,25 = 0,5.",
+        "0,05": "0,05 · 0,05 = 0,0025. Gesucht: 0,5 · 0,5 = 0,25."
+      }
+    },
+    {
+      "id": "wu-16", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne 32^{-2/5}. (Als Bruch oder Dezimalzahl)",
+      "antwort": ["1/4", "0,25"],
+      "tipp": "Drei Schritte: fünfte Wurzel, dann hoch 2, dann Kehrwert.",
+      "schritte": ["32^{1/5} = 2 (denn 2^5 = 32)", "32^{2/5} = 2^2 = 4", "32^{-2/5} = 1/4"],
+      "fehler": "Den Kehrwert vergessen (→ 4) oder ein negatives Ergebnis angeben.",
+      "fehlerJeAntwort": {
+        "4": "4 ist 32^{2/5}. Wegen des Minus noch den Kehrwert: 1/4.",
+        "-4": "Das Minus im Exponenten bedeutet Kehrwert, nicht negativ."
+      }
+    },
+    {
+      "id": "wu-17", "stufe": 3, "typ": "eingabe",
+      "frage": "x^{1/3} · x^{2/3} = x^n\nWie groß ist n?",
+      "antwort": "1",
+      "tipp": "1/3 + 2/3 = ?",
+      "schritte": ["Exponenten addieren: 1/3 + 2/3", "= 3/3 = 1", "x^{1/3} · x^{2/3} = x"],
+      "fehler": "Die Brüche malnehmen (2/9) statt addieren.",
+      "fehlerJeAntwort": {
+        "2/9": "Beim Malnehmen gleicher Basen werden die Exponenten addiert: 1/3 + 2/3 = 1.",
+        "3/6": "Gleicher Nenner → nur Zähler addieren: 1/3 + 2/3 = 3/3 = 1."
+      }
+    },
+    {
+      "id": "wu-18", "stufe": 3, "typ": "eingabe",
+      "frage": "(a^{1/2})^4 = a^n\nWie groß ist n?",
+      "antwort": "2",
+      "tipp": "Potenz einer Potenz: Exponenten malnehmen.",
+      "schritte": ["(a^{1/2})^4 = a^{1/2 · 4}", "1/2 · 4 = 2", "= a^2"],
+      "fehler": "Die Exponenten addieren: 1/2 + 4 = 4,5.",
+      "fehlerJeAntwort": {
+        "4,5": "Bei (a^m)^n werden die Exponenten malgenommen: 1/2 · 4 = 2.",
+        "1/8": "1/2 · 4 = 4/2 = 2, nicht 1/8."
+      }
+    },
+    {
+      "id": "wu-19", "stufe": 3, "typ": "eingabe",
+      "frage": "Eine Algenfläche wächst nach A(t) = 50 · 9^t (in cm², t in Tagen).\nWie groß ist sie nach einem halben Tag (t = 1/2)?",
+      "antwort": "150",
+      "tipp": "Erst 9^{1/2} ausrechnen, dann mal 50.",
+      "schritte": ["A(1/2) = 50 · 9^{1/2}", "9^{1/2} = √9 = 3", "50 · 3 = 150 cm²"],
+      "fehler": "9 · 1/2 = 4,5 rechnen. Hoch 1/2 ist die Wurzel.",
+      "fehlerJeAntwort": {
+        "225": "9 · 1/2 = 4,5 ist falsch: 9^{1/2} = √9 = 3, also 50 · 3 = 150.",
+        "450": "50 · 9 wäre nach einem ganzen Tag. Nach einem halben Tag: 50 · √9 = 150.",
+        "1": "Die Vorzahl 50 darf nicht verloren gehen."
+      }
+    },
+    {
+      "id": "wu-20", "stufe": 3, "typ": "eingabe",
+      "frage": "Gleiche Algenfläche: A(t) = 50 · 9^t.\nWie groß ist sie am Anfang (t = 0)?",
+      "antwort": "50",
+      "tipp": "Was ist 9^0?",
+      "schritte": ["A(0) = 50 · 9^0", "9^0 = 1", "50 · 1 = 50 cm²", "Darum heißt die Vorzahl auch Anfangswert."],
+      "fehler": "Das ganze Ergebnis als 1 angeben. Nur 9^0 ist 1 – die 50 bleibt.",
+      "fehlerJeAntwort": {
+        "1": "9^0 = 1 stimmt – aber dann noch mal 50: 50 · 1 = 50.",
+        "0": "9^0 ist 1, nicht 0. Also 50 · 1 = 50."
+      }
+    },
+    {
+      "id": "wu-21", "stufe": 3, "typ": "auswahl",
+      "frage": "Welcher Ausdruck hat keine Lösung in den reellen Zahlen?",
+      "optionen": ["√(−4)", "√4", "∛8", "4^{-1/2}"],
+      "antwort": "√(−4)",
+      "tipp": "Gibt es eine Zahl, die mit sich selbst malgenommen eine negative Zahl ergibt?",
+      "schritte": ["√4 = 2", "∛8 = 2", "4^{-1/2} = 1/2", "√(−4): x · x ist nie negativ → keine reelle Lösung"],
+      "fehler": "√(−4) = −2 sagen. Aber (−2) · (−2) = +4.",
+      "fehlerJeAntwort": {
+        "4^{-1/2}": "Ein negativer Exponent ist erlaubt: 4^{-1/2} = 1/2.",
+        "√4": "√4 = 2.",
+        "∛8": "∛8 = 2, denn 2^3 = 8."
+      }
+    },
+    {
+      "id": "wu-22", "stufe": 3, "typ": "eingabe",
+      "frage": "Löse: 2^x = √2\nx = ?",
+      "antwort": ["1/2", "0,5"],
+      "tipp": "Schreib √2 als Potenz von 2.",
+      "schritte": ["√2 = 2^{1/2}", "2^x = 2^{1/2}", "x = 1/2"],
+      "fehler": "x = 2 antworten, weil bei der Wurzel eine unsichtbare 2 steht. Die Wurzel ist aber hoch 1/2.",
+      "fehlerJeAntwort": {
+        "2": "2^2 = 4, nicht √2. Die Quadratwurzel ist hoch 1/2.",
+        "1": "2^1 = 2. Für √2 ≈ 1,41 brauchst du x = 1/2."
+      }
+    },
+    {
+      "id": "wu-23", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 125^{1/3}.",
+      "antwort": "5",
+      "tipp": "Welche Zahl hoch 3 ergibt 125?",
+      "schritte": ["125^{1/3} = ∛125", "5 · 5 · 5 = 125", "= 5"],
+      "fehler": "125 : 3 rechnen. Gesucht ist die dritte Wurzel.",
+      "fehlerJeAntwort": {
+        "125/3": "Nicht teilen: ∛125 ist die Zahl mit x^3 = 125, also 5.",
+        "25": "25 · 25 · 25 ist viel größer als 125. Richtig: 5^3 = 125."
+      }
+    },
+    {
+      "id": "wu-24", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 81^{1/4}.",
+      "antwort": "3",
+      "tipp": "Welche Zahl viermal mit sich selbst malgenommen ergibt 81?",
+      "schritte": ["81^{1/4} = vierte Wurzel aus 81", "3 · 3 · 3 · 3 = 81", "= 3"],
+      "fehler": "81 : 4 rechnen oder die Quadratwurzel (9) nehmen.",
+      "fehlerJeAntwort": {
+        "9": "9 ist √81 = 81^{1/2}. Hier ist es die vierte Wurzel: 3.",
+        "20,25": "Nicht teilen: Gesucht ist die Zahl mit x^4 = 81."
+      }
+    },
+    {
+      "id": "wu-25", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 6^{2/3} · 6^{4/3}.",
+      "antwort": "36",
+      "tipp": "Gleiche Basis → Exponenten addieren: 2/3 + 4/3.",
+      "schritte": ["2/3 + 4/3 = 6/3 = 2", "6^{2/3} · 6^{4/3} = 6^2", "= 36"],
+      "fehler": "Die Brüche malnehmen (8/9). Beim Malnehmen gleicher Basen wird addiert.",
+      "fehlerJeAntwort": {
+        "6": "2/3 + 4/3 = 2, also 6^2 = 36.",
+        "12": "6^2 = 6 · 6 = 36, nicht 6 · 2."
+      }
+    },
+    {
+      "id": "wu-26", "stufe": 3, "typ": "eingabe",
+      "frage": "Eine Algenkultur wiegt G(t) = 200 · 4^t Gramm (t in Tagen).\nWie schwer ist sie nach t = 3/2 Tagen?",
+      "antwort": "1600",
+      "tipp": "4^{3/2}: erst √4, dann hoch 3.",
+      "schritte": ["4^{3/2} = (√4)^3", "√4 = 2, 2^3 = 8", "200 · 8 = 1600 g"],
+      "fehler": "4 · 3/2 = 6 rechnen. Ein Bruch im Exponenten heißt: Wurzel und Potenz.",
+      "fehlerJeAntwort": {
+        "1200": "4 · 3/2 = 6 ist Malnehmen. Richtig: 4^{3/2} = 8, also 200 · 8 = 1600.",
+        "8": "8 ist 4^{3/2}. Noch mal 200: 1600 g."
+      }
+    }
+  ]
+}

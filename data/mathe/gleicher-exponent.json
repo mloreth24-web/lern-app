@@ -1,0 +1,328 @@
+{
+  "thema": "Potenzgesetze: gleicher Exponent",
+  "fragen": [
+    {
+      "id": "ge-01", "stufe": 1, "typ": "auswahl",
+      "frage": "Vereinfache: 2^3 · 5^3",
+      "optionen": ["10^3", "10^6", "7^3", "10^9"],
+      "antwort": "10^3",
+      "tipp": "Gleicher Exponent beim Malnehmen: Basen malnehmen, Exponent bleibt.",
+      "schritte": ["Regel: a^n · b^n = (a · b)^n", "2^3 · 5^3 = (2 · 5)^3", "= 10^3 = 1000", "Probe: 8 · 125 = 1000 ✔"],
+      "fehler": "Die Exponenten addieren (10^6) oder die Basen addieren (7^3).",
+      "fehlerJeAntwort": {
+        "10^6": "Bei gleichem Exponenten bleibt der Exponent stehen. Nur die Basen werden malgenommen.",
+        "7^3": "Die Basen werden malgenommen (2 · 5 = 10), nicht addiert.",
+        "10^9": "Der Exponent bleibt 3 – er wird nicht malgenommen."
+      }
+    },
+    {
+      "id": "ge-02", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 2^4 · 5^4 ohne Taschenrechner.",
+      "antwort": "10000",
+      "tipp": "Fasse zusammen zu (2 · 5)^4.",
+      "schritte": ["2^4 · 5^4 = (2 · 5)^4", "= 10^4", "= 10 000"],
+      "fehler": "Mühsam 16 · 625 rechnen und sich verrechnen. Mit dem Potenzgesetz geht es schneller.",
+      "fehlerJeAntwort": {
+        "100000000": "Das ist 10^8. Der Exponent 4 bleibt: 10^4 = 10 000.",
+        "1000": "Das ist 10^3. Hier ist der Exponent 4: 10 000."
+      }
+    },
+    {
+      "id": "ge-03", "stufe": 1, "typ": "auswahl",
+      "frage": "Vereinfache: (3x)^2",
+      "optionen": ["9x^2", "3x^2", "6x^2", "9x"],
+      "antwort": "9x^2",
+      "tipp": "Der Exponent gilt für alles in der Klammer – für die 3 und für das x.",
+      "schritte": ["(3x)^2 = 3^2 · x^2", "3^2 = 9", "= 9x^2"],
+      "fehler": "Nur das x quadrieren und die 3 vergessen. Oder 3 · 2 = 6 rechnen.",
+      "fehlerJeAntwort": {
+        "3x^2": "Die 3 steht in der Klammer und wird auch quadriert: 3^2 = 9.",
+        "6x^2": "3^2 = 3 · 3 = 9, nicht 3 · 2 = 6.",
+        "9x": "Auch das x wird quadriert: x^2."
+      }
+    },
+    {
+      "id": "ge-04", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 4^3 · 0,25^3.",
+      "antwort": "1",
+      "tipp": "Was ergibt 4 · 0,25?",
+      "schritte": ["4^3 · 0,25^3 = (4 · 0,25)^3", "4 · 0,25 = 1", "1^3 = 1"],
+      "fehler": "Gleich mit 64 · 0,015625 losrechnen. Erst die Basen malnehmen spart viel Arbeit.",
+      "fehlerJeAntwort": {
+        "3": "4 · 0,25 = 1 und 1^3 = 1 · 1 · 1 = 1, nicht 3."
+      }
+    },
+    {
+      "id": "ge-05", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 12^2 : 4^2.",
+      "antwort": "9",
+      "tipp": "Gleicher Exponent beim Teilen: Basen teilen, Exponent bleibt.",
+      "schritte": ["Regel: a^n : b^n = (a : b)^n", "12^2 : 4^2 = (12 : 4)^2", "= 3^2 = 9", "Probe: 144 : 16 = 9 ✔"],
+      "fehler": "12 : 4 = 3 rechnen und das Quadrat vergessen.",
+      "fehlerJeAntwort": {
+        "3": "12 : 4 = 3 – aber das Quadrat bleibt: 3^2 = 9.",
+        "6": "3^2 = 3 · 3 = 9, nicht 3 · 2."
+      }
+    },
+    {
+      "id": "ge-06", "stufe": 1, "typ": "auswahl",
+      "frage": "Vereinfache: (2a)^3",
+      "optionen": ["8a^3", "2a^3", "6a^3", "8a"],
+      "antwort": "8a^3",
+      "tipp": "(2a)^3 = 2a · 2a · 2a",
+      "schritte": ["(2a)^3 = 2^3 · a^3", "2^3 = 8", "= 8a^3"],
+      "fehler": "Die 2 nicht mitpotenzieren oder 2 · 3 = 6 rechnen.",
+      "fehlerJeAntwort": {
+        "2a^3": "Die 2 steht in der Klammer: 2^3 = 8.",
+        "6a^3": "2^3 = 2 · 2 · 2 = 8, nicht 2 · 3 = 6.",
+        "8a": "Auch das a wird hoch 3 genommen."
+      }
+    },
+    {
+      "id": "ge-07", "stufe": 1, "typ": "eingabe",
+      "frage": "Berechne 20^3 : 10^3.",
+      "antwort": "8",
+      "tipp": "Erst 20 : 10, dann hoch 3.",
+      "schritte": ["20^3 : 10^3 = (20 : 10)^3", "= 2^3", "= 8"],
+      "fehler": "Nur 20 : 10 = 2 rechnen und den Exponenten vergessen.",
+      "fehlerJeAntwort": {
+        "2": "20 : 10 = 2, aber der Exponent bleibt: 2^3 = 8.",
+        "6": "2^3 = 8, nicht 2 · 3."
+      }
+    },
+    {
+      "id": "ge-08", "stufe": 1, "typ": "auswahl",
+      "frage": "Vereinfache: (x/2)^2",
+      "optionen": ["x^2/4", "x^2/2", "x/4", "2x^2"],
+      "antwort": "x^2/4",
+      "tipp": "Zähler und Nenner werden beide quadriert.",
+      "schritte": ["(x/2)^2 = x^2 / 2^2", "2^2 = 4", "= x^2/4"],
+      "fehler": "Nur den Zähler quadrieren und den Nenner vergessen.",
+      "fehlerJeAntwort": {
+        "x^2/2": "Auch der Nenner wird quadriert: 2^2 = 4.",
+        "x/4": "Auch der Zähler wird quadriert: x^2.",
+        "2x^2": "Durch 2 teilen ist nicht dasselbe wie mal 2."
+      }
+    },
+    {
+      "id": "ge-09", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 25^2 · 4^2.",
+      "antwort": "10000",
+      "tipp": "25 · 4 ergibt eine schöne runde Zahl.",
+      "schritte": ["25^2 · 4^2 = (25 · 4)^2", "25 · 4 = 100", "100^2 = 10 000"],
+      "fehler": "Die Exponenten addieren (100^4). Bei gleichem Exponenten bleibt er stehen.",
+      "fehlerJeAntwort": {
+        "100": "25 · 4 = 100 – aber das Quadrat bleibt: 100^2 = 10 000.",
+        "100000000": "Das ist 100^4. Der Exponent 2 bleibt: 100^2."
+      }
+    },
+    {
+      "id": "ge-10", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 0,5^4 · 6^4.",
+      "antwort": "81",
+      "tipp": "0,5 · 6 = ?",
+      "schritte": ["0,5^4 · 6^4 = (0,5 · 6)^4", "0,5 · 6 = 3", "3^4 = 3 · 3 · 3 · 3 = 81"],
+      "fehler": "3^4 als 3 · 4 = 12 rechnen.",
+      "fehlerJeAntwort": {
+        "12": "3^4 = 3 · 3 · 3 · 3 = 81, nicht 3 · 4.",
+        "27": "Das ist 3^3. Hier ist der Exponent 4: 81."
+      }
+    },
+    {
+      "id": "ge-11", "stufe": 2, "typ": "auswahl",
+      "frage": "Vereinfache: (−2x)^3",
+      "optionen": ["−8x^3", "8x^3", "−6x^3", "−2x^3"],
+      "antwort": "−8x^3",
+      "tipp": "Das Minus steht in der Klammer und wird mit hoch 3 genommen. Ungerader Exponent!",
+      "schritte": ["(−2x)^3 = (−2)^3 · x^3", "(−2)^3 = (−2)(−2)(−2) = −8", "= −8x^3"],
+      "fehler": "Das Vorzeichen falsch setzen. Bei ungeradem Exponenten bleibt eine negative Basis negativ.",
+      "fehlerJeAntwort": {
+        "8x^3": "(−2)^3 ist negativ, weil der Exponent ungerade ist: −8.",
+        "−6x^3": "(−2)^3 = −8, nicht −2 · 3.",
+        "−2x^3": "Die 2 wird auch hoch 3 genommen."
+      }
+    },
+    {
+      "id": "ge-12", "stufe": 2, "typ": "auswahl",
+      "frage": "Vereinfache: (−3a)^2",
+      "optionen": ["9a^2", "−9a^2", "−6a^2", "6a^2"],
+      "antwort": "9a^2",
+      "tipp": "Minus mal Minus ergibt Plus. Gerader Exponent!",
+      "schritte": ["(−3a)^2 = (−3)^2 · a^2", "(−3)^2 = (−3) · (−3) = 9", "= 9a^2"],
+      "fehler": "Das Minus stehen lassen. Bei geradem Exponenten wird eine negative Basis positiv.",
+      "fehlerJeAntwort": {
+        "−9a^2": "(−3) · (−3) = +9. Gerader Exponent → positiv.",
+        "−6a^2": "Quadrieren heißt mit sich selbst malnehmen: (−3)(−3) = 9.",
+        "6a^2": "3^2 = 9, nicht 3 · 2."
+      }
+    },
+    {
+      "id": "ge-13", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 6^5 : 3^5.",
+      "antwort": "32",
+      "tipp": "6 : 3 = 2, dann hoch 5.",
+      "schritte": ["6^5 : 3^5 = (6 : 3)^5", "= 2^5", "= 32"],
+      "fehler": "2^5 als 2 · 5 = 10 rechnen.",
+      "fehlerJeAntwort": {
+        "10": "2^5 = 2 · 2 · 2 · 2 · 2 = 32, nicht 2 · 5.",
+        "1": "Der Exponent bleibt 5 – er wird nicht abgezogen."
+      }
+    },
+    {
+      "id": "ge-14", "stufe": 2, "typ": "auswahl",
+      "frage": "Welcher Ausdruck ist gleich 15^4?",
+      "optionen": ["3^4 · 5^4", "3^4 + 5^4", "3^2 · 5^2", "10^4 · 5^4"],
+      "antwort": "3^4 · 5^4",
+      "tipp": "Zerlege 15 in zwei Faktoren.",
+      "schritte": ["15 = 3 · 5", "15^4 = (3 · 5)^4", "= 3^4 · 5^4"],
+      "fehler": "Malnehmen und Addieren verwechseln. Das Gesetz gilt nur für Produkte, nicht für Summen.",
+      "fehlerJeAntwort": {
+        "3^4 + 5^4": "Das Gesetz gilt nur für Produkte: 81 + 625 = 706, aber 15^4 = 50 625.",
+        "3^2 · 5^2": "Das ist 15^2. Der Exponent muss 4 bleiben.",
+        "10^4 · 5^4": "Das wäre (10 · 5)^4 = 50^4."
+      }
+    },
+    {
+      "id": "ge-15", "stufe": 2, "typ": "auswahl",
+      "frage": "Vereinfache: (2x^3)^2",
+      "optionen": ["4x^6", "2x^6", "4x^5", "2x^5"],
+      "antwort": "4x^6",
+      "tipp": "Beide Faktoren quadrieren: 2^2 und (x^3)^2.",
+      "schritte": ["(2x^3)^2 = 2^2 · (x^3)^2", "2^2 = 4", "(x^3)^2 = x^{3·2} = x^6", "= 4x^6"],
+      "fehler": "Die 2 nicht quadrieren oder bei (x^3)^2 die Exponenten addieren.",
+      "fehlerJeAntwort": {
+        "2x^6": "Die 2 steht in der Klammer: 2^2 = 4.",
+        "4x^5": "(x^3)^2: Exponenten malnehmen, 3 · 2 = 6.",
+        "2x^5": "Zwei Fehler: 2^2 = 4 und 3 · 2 = 6."
+      }
+    },
+    {
+      "id": "ge-16", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne 8^3 · (1/4)^3.",
+      "antwort": "8",
+      "tipp": "8 · 1/4 = 8 : 4.",
+      "schritte": ["8^3 · (1/4)^3 = (8 · 1/4)^3", "8 · 1/4 = 2", "2^3 = 8"],
+      "fehler": "8 · 1/4 = 32 rechnen. Mal 1/4 heißt durch 4 teilen.",
+      "fehlerJeAntwort": {
+        "32768": "Das ist 32^3. 8 · 1/4 ist aber 8 : 4 = 2.",
+        "2": "8 · 1/4 = 2 stimmt – aber dann noch hoch 3: 2^3 = 8."
+      }
+    },
+    {
+      "id": "ge-17", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne 0,2^3 · 50^3.",
+      "antwort": "1000",
+      "tipp": "0,2 · 50 = ?",
+      "schritte": ["0,2^3 · 50^3 = (0,2 · 50)^3", "0,2 · 50 = 10", "10^3 = 1000"],
+      "fehler": "0,2 · 50 falsch rechnen. 0,2 ist ein Fünftel, also 50 : 5 = 10.",
+      "fehlerJeAntwort": {
+        "10": "0,2 · 50 = 10 – aber dann noch hoch 3: 1000.",
+        "1000000": "Das ist 10^6. Der Exponent bleibt 3."
+      }
+    },
+    {
+      "id": "ge-18", "stufe": 3, "typ": "auswahl",
+      "frage": "Vereinfache: (3a^2b)^3",
+      "optionen": ["27a^6b^3", "9a^6b^3", "27a^5b^3", "27a^6b"],
+      "antwort": "27a^6b^3",
+      "tipp": "Jeder Faktor in der Klammer bekommt den Exponenten 3: die 3, das a^2 und das b.",
+      "schritte": ["(3a^2b)^3 = 3^3 · (a^2)^3 · b^3", "3^3 = 27", "(a^2)^3 = a^6", "= 27a^6b^3"],
+      "fehler": "Einen Faktor vergessen oder bei (a^2)^3 die Exponenten addieren.",
+      "fehlerJeAntwort": {
+        "9a^6b^3": "3^3 = 27, nicht 9.",
+        "27a^5b^3": "(a^2)^3: Exponenten malnehmen, 2 · 3 = 6.",
+        "27a^6b": "Auch das b wird hoch 3 genommen."
+      }
+    },
+    {
+      "id": "ge-19", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne geschickt: 2^5 · 5^3.",
+      "antwort": "4000",
+      "tipp": "Die Exponenten sind verschieden. Zerlege 2^5 = 2^2 · 2^3.",
+      "schritte": ["2^5 = 2^2 · 2^3", "2^2 · 2^3 · 5^3 = 4 · (2 · 5)^3", "= 4 · 10^3", "= 4000"],
+      "fehler": "Einfach (2 · 5)^8 oder 10^5 schreiben. Das Gesetz braucht gleiche Exponenten.",
+      "fehlerJeAntwort": {
+        "100000": "10^5 geht nicht: Die Exponenten 5 und 3 sind verschieden. Erst 2^5 = 4 · 2^3 zerlegen.",
+        "1000": "Zwei Zweien bleiben übrig: 2^5 = 2^2 · 2^3, also 4 · 1000 = 4000."
+      }
+    },
+    {
+      "id": "ge-20", "stufe": 3, "typ": "auswahl",
+      "frage": "Vereinfache: (a/b)^{-2}",
+      "optionen": ["b^2/a^2", "a^2/b^2", "−a^2/b^2", "1/(a^2 · b^2)"],
+      "antwort": "b^2/a^2",
+      "tipp": "Negativer Exponent: Bruch umdrehen. Danach quadrieren.",
+      "schritte": ["(a/b)^{-2} = (b/a)^2", "= b^2/a^2"],
+      "fehler": "Den Bruch nicht umdrehen oder das Minus als Vorzeichen lesen.",
+      "fehlerJeAntwort": {
+        "a^2/b^2": "Das ist (a/b)^2. Wegen des Minus muss der Bruch umgedreht werden.",
+        "−a^2/b^2": "Der negative Exponent macht nichts negativ, er dreht den Bruch um.",
+        "1/(a^2 · b^2)": "Umdrehen heißt: Zähler und Nenner tauschen – b kommt nach oben."
+      }
+    },
+    {
+      "id": "ge-21", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne 1,5^3 · 4^3.",
+      "antwort": "216",
+      "tipp": "1,5 · 4 = ?",
+      "schritte": ["1,5^3 · 4^3 = (1,5 · 4)^3", "1,5 · 4 = 6", "6^3 = 6 · 6 · 6 = 216"],
+      "fehler": "6^3 als 6 · 3 = 18 rechnen.",
+      "fehlerJeAntwort": {
+        "18": "6^3 = 6 · 6 · 6 = 216, nicht 6 · 3.",
+        "36": "Das ist 6^2. Hier ist der Exponent 3: 216."
+      }
+    },
+    {
+      "id": "ge-22", "stufe": 2, "typ": "auswahl",
+      "frage": "Tim rechnet: 2^7 · 8^7 = 16^{14}. Was ist richtig?",
+      "optionen": ["16^7", "16^{14}", "10^7", "10^{14}"],
+      "antwort": "16^7",
+      "tipp": "Gleicher Exponent: Basen malnehmen, der Exponent bleibt.",
+      "schritte": ["2^7 · 8^7 = (2 · 8)^7", "= 16^7", "Tims Fehler: Er hat auch die Exponenten addiert."],
+      "fehler": "Die Exponenten addieren. Bei gleichem Exponenten bleibt er unverändert.",
+      "fehlerJeAntwort": {
+        "16^{14}": "Das ist Tims Fehler: Der Exponent 7 bleibt stehen, er wird nicht verdoppelt.",
+        "10^7": "Die Basen werden malgenommen (2 · 8 = 16), nicht addiert.",
+        "10^{14}": "Zwei Fehler: Basen malnehmen (16) und Exponent bleibt (7)."
+      }
+    },
+    {
+      "id": "ge-23", "stufe": 2, "typ": "auswahl",
+      "frage": "Vereinfache: 15^6 : 5^6",
+      "optionen": ["3^6", "3^0", "3", "10^6"],
+      "antwort": "3^6",
+      "tipp": "Basen teilen, Exponent bleibt.",
+      "schritte": ["15^6 : 5^6 = (15 : 5)^6", "= 3^6"],
+      "fehler": "Die Exponenten voneinander abziehen (6 − 6 = 0). Das gilt nur bei gleicher Basis.",
+      "fehlerJeAntwort": {
+        "3^0": "6 − 6 rechnet man nur bei gleicher Basis. Hier ist der Exponent gleich – er bleibt 6.",
+        "3": "Der Exponent 6 bleibt stehen: 3^6.",
+        "10^6": "15 : 5 = 3, nicht 15 − 5 = 10."
+      }
+    },
+    {
+      "id": "ge-24", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 2 · 3^4. Achtung, keine Klammer!",
+      "antwort": "162",
+      "tipp": "Ohne Klammer gehört der Exponent nur zur 3.",
+      "schritte": ["3^4 = 81", "2 · 81 = 162", "Zum Vergleich: (2 · 3)^4 = 6^4 = 1296"],
+      "fehler": "2 · 3^4 = 6^4 rechnen. Bei a · b^n wird nur b potenziert.",
+      "fehlerJeAntwort": {
+        "1296": "Das ist (2 · 3)^4 = 6^4. Ohne Klammer gehört die 4 nur zur 3: 2 · 81 = 162.",
+        "24": "3^4 = 3 · 3 · 3 · 3 = 81, nicht 3 · 4."
+      }
+    },
+    {
+      "id": "ge-25", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne (4 · 10)^{-3}. (Als Bruch)",
+      "antwort": ["1/64000"],
+      "tipp": "Erst die Klammer: 4 · 10 = 40. Dann 40^{-3} = 1/40^3.",
+      "schritte": ["(4 · 10)^{-3} = 40^{-3}", "40^3 = 40 · 40 · 40 = 64 000", "= 1/64 000"],
+      "fehler": "Den Exponenten nur auf die 10 anwenden (4 · 10^{-3} = 0,004).",
+      "fehlerJeAntwort": {
+        "0,004": "Das wäre 4 · 10^{-3}. Die Klammer sagt: Auch die 4 wird hoch −3 genommen.",
+        "-64000": "Hoch −3 heißt Kehrwert, nicht Minus."
+      }
+    }
+  ]
+}

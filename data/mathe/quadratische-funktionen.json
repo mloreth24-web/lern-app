@@ -1,0 +1,337 @@
+{
+  "thema": "Quadratische Funktionen",
+  "fragen": [
+    {
+      "id": "qf-01", "stufe": 1, "typ": "auswahl",
+      "frage": "Wo liegt der Scheitelpunkt von f(x) = (x − 3)^2 + 2?",
+      "optionen": ["S(3|2)", "S(−3|2)", "S(3|−2)", "S(2|3)"],
+      "antwort": "S(3|2)",
+      "tipp": "Scheitelform f(x) = (x − d)^2 + e → S(d|e). Achtung: In der Klammer steht ein Minus.",
+      "schritte": ["Scheitelform: (x − d)^2 + e mit S(d|e)", "(x − 3)^2 → d = 3", "+ 2 → e = 2", "S(3|2)"],
+      "fehler": "Das Vorzeichen in der Klammer übernehmen. (x − 3) bedeutet: um 3 nach rechts, also x = +3.",
+      "fehlerJeAntwort": {
+        "S(−3|2)": "(x − 3) heißt Verschiebung nach rechts: x-Wert +3.",
+        "S(3|−2)": "Das + 2 hinter der Klammer bleibt + 2: nach oben.",
+        "S(2|3)": "Die Zahl in der Klammer ist der x-Wert, die Zahl dahinter der y-Wert."
+      }
+    },
+    {
+      "id": "qf-02", "stufe": 1, "typ": "auswahl",
+      "frage": "Wo liegt der Scheitelpunkt von f(x) = (x + 1)^2 − 4?",
+      "optionen": ["S(−1|−4)", "S(1|−4)", "S(−1|4)", "S(1|4)"],
+      "antwort": "S(−1|−4)",
+      "tipp": "(x + 1) = (x − (−1)). Welcher x-Wert macht die Klammer zu 0?",
+      "schritte": ["Klammer wird 0 bei x = −1", "Dahinter steht − 4 → y = −4", "S(−1|−4)"],
+      "fehler": "Bei (x + 1) den x-Wert +1 ablesen. Plus in der Klammer bedeutet: nach links.",
+      "fehlerJeAntwort": {
+        "S(1|−4)": "Plus in der Klammer heißt nach links: x = −1.",
+        "S(−1|4)": "− 4 hinter der Klammer heißt nach unten: y = −4.",
+        "S(1|4)": "Beide Vorzeichen falsch: x = −1 (Klammer wird 0) und y = −4."
+      }
+    },
+    {
+      "id": "qf-03", "stufe": 1, "typ": "auswahl",
+      "frage": "Wie ist die Parabel von f(x) = −x^2 + 5 geöffnet?",
+      "optionen": ["nach unten", "nach oben", "nach links", "nach rechts"],
+      "antwort": "nach unten",
+      "tipp": "Schau auf das Vorzeichen vor dem x^2.",
+      "schritte": ["Vor x^2 steht ein Minus (a = −1)", "a < 0 → Parabel nach unten geöffnet", "Die + 5 verschiebt nur nach oben."],
+      "fehler": "Sich von der + 5 täuschen lassen. Die Öffnung bestimmt nur das Vorzeichen vor x^2.",
+      "fehlerJeAntwort": {
+        "nach oben": "Das Minus vor x^2 dreht die Parabel um: nach unten.",
+        "nach links": "Parabeln der Form ax^2 + c öffnen sich immer nach oben oder unten.",
+        "nach rechts": "Parabeln der Form ax^2 + c öffnen sich immer nach oben oder unten."
+      }
+    },
+    {
+      "id": "qf-04", "stufe": 1, "typ": "auswahl",
+      "frage": "Bestimme die Nullstellen von f(x) = x^2 − 9.",
+      "optionen": ["x = 3 und x = −3", "nur x = 3", "x = 9 und x = −9", "keine"],
+      "antwort": "x = 3 und x = −3",
+      "tipp": "Setze f(x) = 0 und löse x^2 = 9. Denk an beide Vorzeichen.",
+      "schritte": ["x^2 − 9 = 0", "x^2 = 9", "x = 3 oder x = −3, denn auch (−3)^2 = 9"],
+      "fehler": "Die negative Lösung vergessen.",
+      "fehlerJeAntwort": {
+        "nur x = 3": "Auch (−3)^2 = 9. Es gibt zwei Nullstellen.",
+        "x = 9 und x = −9": "Noch die Wurzel ziehen: √9 = 3.",
+        "keine": "x^2 = 9 hat Lösungen: ±3."
+      }
+    },
+    {
+      "id": "qf-05", "stufe": 1, "typ": "eingabe",
+      "frage": "Wie viele Nullstellen hat f(x) = x^2 + 2?",
+      "antwort": "0",
+      "tipp": "Wo liegt der Scheitelpunkt, und wohin ist die Parabel geöffnet?",
+      "schritte": ["Scheitel S(0|2), oberhalb der x-Achse", "Parabel nach oben geöffnet", "Sie berührt die x-Achse nie → 0 Nullstellen", "Rechnerisch: x^2 = −2 hat keine Lösung."],
+      "fehler": "x = ±√2 angeben. Gleichung ist aber x^2 = −2, und ein Quadrat ist nie negativ.",
+      "fehlerJeAntwort": {
+        "2": "x^2 + 2 = 0 heißt x^2 = −2. Ein Quadrat ist nie negativ → keine Nullstelle.",
+        "1": "Der Scheitel liegt bei y = 2 über der x-Achse, nicht auf ihr."
+      }
+    },
+    {
+      "id": "qf-06", "stufe": 1, "typ": "eingabe",
+      "frage": "f(x) = x^2 − 3x + 1. Berechne f(2).",
+      "antwort": "-1",
+      "tipp": "Setze überall für x die 2 ein.",
+      "schritte": ["f(2) = 2^2 − 3 · 2 + 1", "= 4 − 6 + 1", "= −1"],
+      "fehler": "Beim − 3 · 2 das Minus verlieren. Es heißt 4 − 6 + 1.",
+      "fehlerJeAntwort": {
+        "11": "Es heißt − 3 · 2 = −6, nicht + 6.",
+        "3": "Rechne der Reihe nach: 4 − 6 = −2, dann + 1 = −1."
+      }
+    },
+    {
+      "id": "qf-07", "stufe": 1, "typ": "auswahl",
+      "frage": "Wo schneidet f(x) = x^2 − 4x + 7 die y-Achse?",
+      "optionen": ["(0|7)", "(7|0)", "(0|−4)", "(0|4)"],
+      "antwort": "(0|7)",
+      "tipp": "Auf der y-Achse ist x = 0.",
+      "schritte": ["f(0) = 0^2 − 4 · 0 + 7", "= 7", "Schnittpunkt (0|7)"],
+      "fehler": "x- und y-Koordinate vertauschen.",
+      "fehlerJeAntwort": {
+        "(7|0)": "Auf der y-Achse ist x = 0: Der Punkt heißt (0|7).",
+        "(0|−4)": "−4 gehört zu −4x und fällt bei x = 0 weg.",
+        "(0|4)": "Setze x = 0 ein: Nur die + 7 bleibt übrig."
+      }
+    },
+    {
+      "id": "qf-08", "stufe": 2, "typ": "auswahl",
+      "frage": "Multipliziere aus: (x − 2)^2",
+      "optionen": ["x^2 − 4x + 4", "x^2 + 4", "x^2 − 4", "x^2 − 2x + 4"],
+      "antwort": "x^2 − 4x + 4",
+      "tipp": "2. binomische Formel: (a − b)^2 = a^2 − 2ab + b^2",
+      "schritte": ["a = x, b = 2", "a^2 = x^2", "2ab = 2 · x · 2 = 4x", "b^2 = 4", "(x − 2)^2 = x^2 − 4x + 4"],
+      "fehler": "Nur die beiden Teile quadrieren und den Mittelteil 2ab vergessen.",
+      "fehlerJeAntwort": {
+        "x^2 + 4": "Es fehlt der Mittelteil −2 · x · 2 = −4x.",
+        "x^2 − 4": "Das ist (x − 2)(x + 2). Bei (x − 2)^2 gibt es einen Mittelteil −4x und + 4.",
+        "x^2 − 2x + 4": "Der Mittelteil ist 2 · x · 2 = 4x, nicht 2x."
+      }
+    },
+    {
+      "id": "qf-09", "stufe": 2, "typ": "auswahl",
+      "frage": "Schreibe f(x) = (x − 1)^2 + 3 in Normalform.",
+      "optionen": ["x^2 − 2x + 4", "x^2 + 2x + 4", "x^2 − 2x + 1", "x^2 + 4"],
+      "antwort": "x^2 − 2x + 4",
+      "tipp": "Erst die Klammer mit der binomischen Formel auflösen, dann + 3.",
+      "schritte": ["(x − 1)^2 = x^2 − 2x + 1", "+ 3 dazu: x^2 − 2x + 1 + 3", "= x^2 − 2x + 4"],
+      "fehler": "Die + 3 vergessen oder beim Mittelteil das Vorzeichen falsch setzen.",
+      "fehlerJeAntwort": {
+        "x^2 + 2x + 4": "Bei (x − 1)^2 ist der Mittelteil negativ: −2x.",
+        "x^2 − 2x + 1": "Die + 3 hinter der Klammer fehlt noch: 1 + 3 = 4.",
+        "x^2 + 4": "Der Mittelteil −2x fehlt."
+      }
+    },
+    {
+      "id": "qf-10", "stufe": 2, "typ": "eingabe",
+      "frage": "Wie viele Nullstellen hat f(x) = (x − 4)^2?",
+      "antwort": "1",
+      "tipp": "Wo liegt der Scheitelpunkt?",
+      "schritte": ["Scheitel S(4|0) – er liegt genau auf der x-Achse", "Die Parabel berührt die x-Achse nur dort", "→ genau 1 Nullstelle (x = 4)"],
+      "fehler": "Automatisch 2 sagen. Liegt der Scheitel auf der x-Achse, gibt es nur eine (doppelte) Nullstelle.",
+      "fehlerJeAntwort": {
+        "2": "(x − 4)^2 = 0 nur bei x = 4. Der Scheitel berührt die x-Achse – eine Nullstelle.",
+        "0": "Der Scheitel S(4|0) liegt auf der x-Achse – das ist eine Nullstelle."
+      }
+    },
+    {
+      "id": "qf-11", "stufe": 2, "typ": "eingabe",
+      "frage": "Wie viele Nullstellen hat f(x) = (x − 1)^2 − 9?",
+      "antwort": "2",
+      "tipp": "Scheitel ablesen. Liegt er unter der x-Achse? Wohin ist die Parabel geöffnet?",
+      "schritte": ["Scheitel S(1|−9), unterhalb der x-Achse", "Parabel nach oben geöffnet", "→ sie schneidet die x-Achse zweimal", "Rechnerisch: (x − 1)^2 = 9 → x − 1 = ±3 → x = 4 oder x = −2"],
+      "fehler": "Wegen des Minus „keine“ sagen. Scheitel unten + Öffnung nach oben = 2 Nullstellen.",
+      "fehlerJeAntwort": {
+        "0": "Der Scheitel liegt unter der x-Achse und die Parabel geht nach oben – sie muss die x-Achse schneiden.",
+        "1": "Nur wenn der Scheitel auf der x-Achse liegt, gibt es eine Nullstelle. Hier liegt er bei y = −9."
+      }
+    },
+    {
+      "id": "qf-12", "stufe": 2, "typ": "auswahl",
+      "frage": "Bestimme die Nullstellen von f(x) = (x − 2)(x + 5).",
+      "optionen": ["x = 2 und x = −5", "x = −2 und x = 5", "x = 2 und x = 5", "x = −10"],
+      "antwort": "x = 2 und x = −5",
+      "tipp": "Ein Produkt ist 0, wenn einer der Faktoren 0 ist.",
+      "schritte": ["x − 2 = 0 → x = 2", "x + 5 = 0 → x = −5", "Nullstellen: 2 und −5"],
+      "fehler": "Die Vorzeichen aus der Klammer übernehmen. Gesucht ist der x-Wert, der die Klammer zu 0 macht.",
+      "fehlerJeAntwort": {
+        "x = −2 und x = 5": "Setz ein: (−2 − 2) = −4 ≠ 0. Die Vorzeichen sind vertauscht.",
+        "x = 2 und x = 5": "x + 5 = 0 ergibt x = −5.",
+        "x = −10": "Nicht ausmultiplizieren – jede Klammer einzeln gleich 0 setzen."
+      }
+    },
+    {
+      "id": "qf-13", "stufe": 2, "typ": "auswahl",
+      "frage": "Bestimme die Nullstellen von f(x) = x^2 − 6x + 5.",
+      "optionen": ["x = 1 und x = 5", "x = −1 und x = −5", "x = 2 und x = 3", "x = 3"],
+      "antwort": "x = 1 und x = 5",
+      "tipp": "p-q-Formel mit p = −6 und q = 5: x = −p/2 ± √((p/2)^2 − q).",
+      "schritte": ["p = −6, q = 5", "−p/2 = 3", "(p/2)^2 − q = 9 − 5 = 4, √4 = 2", "x = 3 ± 2 → x = 5 oder x = 1", "Probe: 1 − 6 + 5 = 0 ✔"],
+      "fehler": "Bei −p/2 das Vorzeichen falsch nehmen. Weil p = −6 ist, ist −p/2 = +3.",
+      "fehlerJeAntwort": {
+        "x = −1 und x = −5": "−p/2 = −(−6)/2 = +3. Die Lösungen sind positiv.",
+        "x = 2 und x = 3": "2 · 3 = 6 passt zu + 6, nicht zu + 5. Probe mit x = 2: 4 − 12 + 5 = −3 ≠ 0.",
+        "x = 3": "3 ist der Scheitel-x-Wert. Die Wurzel 2 kommt noch dazu: 3 ± 2."
+      }
+    },
+    {
+      "id": "qf-14", "stufe": 2, "typ": "eingabe",
+      "frage": "f(x) = x^2 − 8x + 10. Welche x-Koordinate hat der Scheitelpunkt?",
+      "antwort": "4",
+      "tipp": "Bei x^2 + px + q liegt der Scheitel bei x = −p/2.",
+      "schritte": ["p = −8", "x_S = −p/2 = −(−8)/2", "= 4"],
+      "fehler": "Das Vorzeichen falsch übernehmen (x = −4).",
+      "fehlerJeAntwort": {
+        "-4": "−p/2 = −(−8)/2 = +4.",
+        "8": "Noch durch 2 teilen: 8 : 2 = 4."
+      }
+    },
+    {
+      "id": "qf-15", "stufe": 2, "typ": "auswahl",
+      "frage": "Eine verschobene Normalparabel hat die Nullstellen 1 und 4. Wie heißt die Funktion?",
+      "optionen": ["x^2 − 5x + 4", "x^2 + 5x + 4", "x^2 − 4x + 1", "x^2 − 5x − 4"],
+      "antwort": "x^2 − 5x + 4",
+      "tipp": "Produktform: f(x) = (x − 1)(x − 4). Dann ausmultiplizieren.",
+      "schritte": ["f(x) = (x − 1)(x − 4)", "= x^2 − 4x − x + 4", "= x^2 − 5x + 4"],
+      "fehler": "In der Produktform die Vorzeichen falsch setzen: Nullstelle 1 → Klammer (x − 1).",
+      "fehlerJeAntwort": {
+        "x^2 + 5x + 4": "Das wäre (x + 1)(x + 4) mit Nullstellen −1 und −4.",
+        "x^2 − 4x + 1": "Die Nullstellen sind nicht einfach die Zahlen in der Funktion. Ausmultiplizieren: (x − 1)(x − 4).",
+        "x^2 − 5x − 4": "(−1) · (−4) = +4, nicht −4."
+      }
+    },
+    {
+      "id": "qf-16", "stufe": 3, "typ": "auswahl",
+      "frage": "Eine Parabel ist nach unten geöffnet, hat den Scheitel S(0|4) und die Nullstellen −2 und 2. Wie heißt sie?",
+      "optionen": ["f(x) = −x^2 + 4", "f(x) = x^2 − 4", "f(x) = −x^2 − 4", "f(x) = −(x − 4)^2"],
+      "antwort": "f(x) = −x^2 + 4",
+      "tipp": "Nach unten → Minus vor x^2. Scheitel bei y = 4 → + 4.",
+      "schritte": ["Nach unten geöffnet → −x^2", "S(0|4) → f(x) = −x^2 + 4", "Probe: f(2) = −4 + 4 = 0 ✔"],
+      "fehler": "Öffnung und Verschiebung vertauschen. x^2 − 4 ist nach oben geöffnet mit Scheitel bei −4.",
+      "fehlerJeAntwort": {
+        "f(x) = x^2 − 4": "Gleiche Nullstellen, aber nach oben geöffnet mit Scheitel S(0|−4).",
+        "f(x) = −x^2 − 4": "Scheitel wäre bei (0|−4), dann gäbe es gar keine Nullstellen.",
+        "f(x) = −(x − 4)^2": "Das ist nach rechts verschoben: Scheitel (4|0)."
+      }
+    },
+    {
+      "id": "qf-17", "stufe": 3, "typ": "auswahl",
+      "frage": "Bringe f(x) = x^2 + 2x − 8 in Scheitelform.",
+      "optionen": ["(x + 1)^2 − 9", "(x + 1)^2 − 8", "(x − 1)^2 − 9", "(x + 2)^2 − 8"],
+      "antwort": "(x + 1)^2 − 9",
+      "tipp": "Quadratische Ergänzung: halbe Vorzahl von x ist 1. Ergänze + 1^2 − 1^2.",
+      "schritte": ["x^2 + 2x − 8 = x^2 + 2x + 1 − 1 − 8", "= (x + 1)^2 − 9", "Probe: (x + 1)^2 − 9 = x^2 + 2x + 1 − 9 ✔"],
+      "fehler": "Die ergänzte Zahl nicht wieder abziehen (→ − 8 statt − 9).",
+      "fehlerJeAntwort": {
+        "(x + 1)^2 − 8": "(x + 1)^2 enthält schon + 1. Diese 1 muss wieder abgezogen werden: −8 − 1 = −9.",
+        "(x − 1)^2 − 9": "+ 2x gehört zu (x + 1)^2, nicht zu (x − 1)^2.",
+        "(x + 2)^2 − 8": "In die Klammer kommt die halbe Vorzahl: 2 : 2 = 1."
+      }
+    },
+    {
+      "id": "qf-18", "stufe": 3, "typ": "eingabe",
+      "frage": "Wie viele Nullstellen hat f(x) = x^2 − 4x + 5?",
+      "antwort": "0",
+      "tipp": "Unter der Wurzel der p-q-Formel: (p/2)^2 − q. Ist das positiv, null oder negativ?",
+      "schritte": ["p = −4, q = 5", "(p/2)^2 − q = 4 − 5 = −1", "Negativ unter der Wurzel → keine Nullstelle", "Scheitelform: (x − 2)^2 + 1 → Scheitel über der x-Achse"],
+      "fehler": "Einfach weiterrechnen, obwohl unter der Wurzel eine negative Zahl steht.",
+      "fehlerJeAntwort": {
+        "2": "Unter der Wurzel steht −1. Daraus kann man keine Wurzel ziehen → keine Nullstellen.",
+        "1": "Eine Nullstelle gibt es nur, wenn unter der Wurzel genau 0 steht. Hier: −1."
+      }
+    },
+    {
+      "id": "qf-19", "stufe": 3, "typ": "eingabe",
+      "frage": "f(x) = 2(x − 3)^2 − 8. Wie heißt die größere Nullstelle?",
+      "antwort": "5",
+      "tipp": "f(x) = 0 setzen: + 8, dann : 2, dann Wurzel ziehen.",
+      "schritte": ["2(x − 3)^2 − 8 = 0", "2(x − 3)^2 = 8", "(x − 3)^2 = 4", "x − 3 = 2 oder x − 3 = −2", "x = 5 oder x = 1 → größere: 5"],
+      "fehler": "Die 2 vor der Klammer vergessen und (x − 3)^2 = 8 rechnen.",
+      "fehlerJeAntwort": {
+        "1": "1 ist die kleinere Nullstelle. Gefragt war die größere: 5.",
+        "3": "3 ist der x-Wert des Scheitels, keine Nullstelle."
+      }
+    },
+    {
+      "id": "qf-20", "stufe": 3, "typ": "eingabe",
+      "frage": "Für welche Zahl c hat f(x) = x^2 + 6x + c genau eine Nullstelle?",
+      "antwort": "9",
+      "tipp": "Genau eine Nullstelle, wenn unter der Wurzel 0 steht: (p/2)^2 − c = 0.",
+      "schritte": ["p = 6 → (p/2)^2 = 3^2 = 9", "9 − c = 0", "c = 9", "Dann ist f(x) = (x + 3)^2"],
+      "fehler": "(p/2)^2 als p/2 = 3 rechnen und das Quadrat vergessen.",
+      "fehlerJeAntwort": {
+        "3": "(p/2)^2 = 3^2 = 9, nicht 3.",
+        "36": "Erst halbieren, dann quadrieren: (6/2)^2 = 9."
+      }
+    },
+    {
+      "id": "qf-21", "stufe": 3, "typ": "auswahl",
+      "frage": "Die Normalparabel y = x^2 wird um 2 nach rechts und um 3 nach unten verschoben. Wie heißt die neue Funktion?",
+      "optionen": ["(x − 2)^2 − 3", "(x + 2)^2 − 3", "(x − 3)^2 + 2", "(x − 2)^2 + 3"],
+      "antwort": "(x − 2)^2 − 3",
+      "tipp": "Nach rechts → Minus in der Klammer. Nach unten → Minus hinter der Klammer.",
+      "schritte": ["2 nach rechts → (x − 2)^2", "3 nach unten → − 3", "f(x) = (x − 2)^2 − 3, Scheitel S(2|−3)"],
+      "fehler": "„Rechts“ mit „Plus“ gleichsetzen. In der Klammer ist es umgekehrt.",
+      "fehlerJeAntwort": {
+        "(x + 2)^2 − 3": "(x + 2) verschiebt nach links. Nach rechts: (x − 2).",
+        "(x − 3)^2 + 2": "Rechts/links gehört in die Klammer, oben/unten dahinter.",
+        "(x − 2)^2 + 3": "+ 3 wäre nach oben. Nach unten: − 3."
+      }
+    },
+    {
+      "id": "qf-22", "stufe": 2, "typ": "auswahl",
+      "frage": "Multipliziere aus: (x − 1,5)^2",
+      "optionen": ["x^2 − 3x + 2,25", "x^2 − 3x − 2,25", "x^2 − 1,5x + 2,25", "x^2 − 3x + 3"],
+      "antwort": "x^2 − 3x + 2,25",
+      "tipp": "(a − b)^2 = a^2 − 2ab + b^2. Das letzte Glied b^2 ist immer positiv.",
+      "schritte": ["a = x, b = 1,5", "2ab = 2 · x · 1,5 = 3x", "b^2 = 1,5 · 1,5 = 2,25", "(x − 1,5)^2 = x^2 − 3x + 2,25"],
+      "fehler": "Beim letzten Glied ein Minus setzen. b^2 ist ein Quadrat und damit immer positiv.",
+      "fehlerJeAntwort": {
+        "x^2 − 3x − 2,25": "(−1,5) · (−1,5) = +2,25. Das letzte Glied ist immer plus.",
+        "x^2 − 1,5x + 2,25": "Der Mittelteil ist 2 · x · 1,5 = 3x.",
+        "x^2 − 3x + 3": "1,5^2 = 1,5 · 1,5 = 2,25, nicht 1,5 · 2 = 3."
+      }
+    },
+    {
+      "id": "qf-23", "stufe": 3, "typ": "auswahl",
+      "frage": "Eine Parabel hat die Nullstellen −1 und 1. Ihr Scheitel liegt bei y = 1. Wie heißt sie?",
+      "optionen": ["y = −x^2 + 1", "y = x^2 + 1", "y = x^2 − 1", "y = −x^2 − 1"],
+      "antwort": "y = −x^2 + 1",
+      "tipp": "Mach eine Skizze! Der Scheitel liegt über der x-Achse. Wohin muss die Parabel geöffnet sein, damit sie die x-Achse trifft?",
+      "schritte": ["Scheitel S(0|1) liegt über der x-Achse", "Damit es Nullstellen gibt, muss die Parabel nach unten gehen → −x^2", "y = −x^2 + 1", "Probe: −1^2 + 1 = 0 ✔"],
+      "fehler": "Die Öffnung vergessen. x^2 + 1 hat den richtigen Scheitel, aber gar keine Nullstellen.",
+      "fehlerJeAntwort": {
+        "y = x^2 + 1": "Nach oben geöffnet mit Scheitel über der x-Achse → keine Nullstellen. Sie muss nach unten.",
+        "y = x^2 − 1": "Gleiche Nullstellen, aber der Scheitel läge bei y = −1.",
+        "y = −x^2 − 1": "Scheitel bei y = −1 und nach unten → keine Nullstellen."
+      }
+    },
+    {
+      "id": "qf-24", "stufe": 2, "typ": "eingabe",
+      "frage": "Wie viele Nullstellen hat y = 3(x − 7)^2 + 7?",
+      "antwort": "0",
+      "tipp": "Scheitel ablesen. Die 3 vor der Klammer ist positiv – wohin ist die Parabel geöffnet?",
+      "schritte": ["Scheitel S(7|7), über der x-Achse", "Vorfaktor 3 > 0 → nach oben geöffnet", "Sie geht nur weiter nach oben → keine Nullstelle"],
+      "fehler": "Sich von der 3 verwirren lassen. Sie macht die Parabel nur schmaler, ändert aber nicht die Richtung.",
+      "fehlerJeAntwort": {
+        "2": "Der Scheitel liegt über der x-Achse und die Parabel geht nach oben – sie trifft die x-Achse nie.",
+        "1": "Eine Nullstelle gäbe es nur, wenn der Scheitel auf der x-Achse läge."
+      }
+    },
+    {
+      "id": "qf-25", "stufe": 2, "typ": "auswahl",
+      "frage": "Eine Normalparabel (nach oben) hat die Nullstellen −3 und −1. Wo liegt ihr Scheitel?",
+      "optionen": ["S(−2|−1)", "S(2|−1)", "S(−2|1)", "S(−1|−3)"],
+      "antwort": "S(−2|−1)",
+      "tipp": "Der Scheitel liegt genau in der Mitte zwischen den Nullstellen. Dann den y-Wert ausrechnen.",
+      "schritte": ["Mitte von −3 und −1: x = −2", "y = (−2 + 3)(−2 + 1) = 1 · (−1) = −1", "S(−2|−1), Gleichung y = (x + 2)^2 − 1"],
+      "fehler": "Beim Mittelwert das Vorzeichen falsch setzen.",
+      "fehlerJeAntwort": {
+        "S(2|−1)": "Die Mitte von −3 und −1 ist −2, nicht +2.",
+        "S(−2|1)": "Nach oben geöffnet mit Nullstellen → der Scheitel liegt unter der x-Achse: y = −1.",
+        "S(−1|−3)": "Das sind die Nullstellen, nicht der Scheitel."
+      }
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "thema": "Potenzgesetze: gleiche Basis",
+  "fragen": [
+    {
+      "id": "gb-01", "stufe": 1, "typ": "auswahl",
+      "frage": "Vereinfache: 2^3 · 2^4",
+      "optionen": ["2^7", "2^{12}", "4^7", "4^{12}"],
+      "antwort": "2^7",
+      "tipp": "Gleiche Basis beim Malnehmen: Basis bleibt, Exponenten werden addiert.",
+      "schritte": ["Regel: a^m · a^n = a^{m+n}", "2^3 · 2^4 = 2^{3+4}", "= 2^7", "Probe: 8 · 16 = 128 = 2^7 ✔"],
+      "fehler": "Die Exponenten malnehmen oder die Basen addieren. Die Basis bleibt gleich, nur die Exponenten werden addiert.",
+      "fehlerJeAntwort": {
+        "2^{12}": "3 · 4 = 12: Beim Malnehmen werden die Exponenten addiert, nicht multipliziert.",
+        "4^7": "Die Basis bleibt 2. Sie wird nicht zu 2 + 2 = 4.",
+        "4^{12}": "Zwei Fehler: Basis bleibt 2, und die Exponenten werden addiert."
+      }
+    },
+    {
+      "id": "gb-02", "stufe": 1, "typ": "eingabe",
+      "frage": "x^5 · x^3 = x^n\nWie groß ist n?",
+      "antwort": "8",
+      "tipp": "Gleiche Basis x → Exponenten addieren.",
+      "schritte": ["x^5 · x^3 = x^{5+3}", "= x^8", "Also n = 8"],
+      "fehler": "5 · 3 = 15 rechnen. Malnehmen der Potenzen heißt: Exponenten addieren.",
+      "fehlerJeAntwort": {
+        "15": "5 · 3 = 15 – beim Malnehmen gleicher Basen werden die Exponenten aber addiert: 5 + 3 = 8.",
+        "2": "5 − 3 gehört zum Teilen. Hier wird malgenommen: 5 + 3."
+      }
+    },
+    {
+      "id": "gb-03", "stufe": 1, "typ": "auswahl",
+      "frage": "Vereinfache: 5^6 : 5^2",
+      "optionen": ["5^4", "5^3", "5^8", "1^4"],
+      "antwort": "5^4",
+      "tipp": "Gleiche Basis beim Teilen: Exponenten subtrahieren.",
+      "schritte": ["Regel: a^m : a^n = a^{m−n}", "5^6 : 5^2 = 5^{6−2}", "= 5^4"],
+      "fehler": "Die Exponenten teilen (6 : 2 = 3) statt subtrahieren.",
+      "fehlerJeAntwort": {
+        "5^3": "6 : 2 = 3 – beim Teilen werden die Exponenten aber subtrahiert: 6 − 2 = 4.",
+        "5^8": "6 + 2 gehört zum Malnehmen. Beim Teilen: 6 − 2.",
+        "1^4": "Die Basis bleibt 5. Sie wird nicht durch sich selbst geteilt."
+      }
+    },
+    {
+      "id": "gb-04", "stufe": 1, "typ": "eingabe",
+      "frage": "a^7 : a^3 = a^n\nWie groß ist n?",
+      "antwort": "4",
+      "tipp": "Teilen bei gleicher Basis: großer Exponent minus kleiner Exponent.",
+      "schritte": ["a^7 : a^3 = a^{7−3}", "= a^4", "Also n = 4"],
+      "fehler": "7 : 3 rechnen oder die Exponenten addieren.",
+      "fehlerJeAntwort": {
+        "10": "7 + 3 gehört zum Malnehmen. Beim Teilen wird subtrahiert: 7 − 3 = 4."
+      }
+    },
+    {
+      "id": "gb-05", "stufe": 1, "typ": "auswahl",
+      "frage": "Vereinfache: (3^2)^4",
+      "optionen": ["3^8", "3^6", "3^{16}", "6^8"],
+      "antwort": "3^8",
+      "tipp": "Potenz einer Potenz: Exponenten werden malgenommen.",
+      "schritte": ["Regel: (a^m)^n = a^{m·n}", "(3^2)^4 = 3^{2·4}", "= 3^8"],
+      "fehler": "Beim Potenzieren die Exponenten addieren (2 + 4 = 6). Hier wird malgenommen.",
+      "fehlerJeAntwort": {
+        "3^6": "2 + 4 = 6 – bei (a^m)^n werden die Exponenten aber multipliziert: 2 · 4 = 8.",
+        "3^{16}": "Das wäre (3^4)^4. Hier: 2 · 4 = 8.",
+        "6^8": "Die Basis bleibt 3."
+      }
+    },
+    {
+      "id": "gb-06", "stufe": 1, "typ": "eingabe",
+      "frage": "(y^3)^5 = y^n\nWie groß ist n?",
+      "antwort": "15",
+      "tipp": "Klammer hoch etwas: Exponenten malnehmen.",
+      "schritte": ["(y^3)^5 = y^3 · y^3 · y^3 · y^3 · y^3", "= y^{3+3+3+3+3} = y^{15}", "Kurz: 3 · 5 = 15"],
+      "fehler": "3 + 5 = 8 rechnen. (y^3)^5 heißt: fünfmal y^3 malnehmen.",
+      "fehlerJeAntwort": {
+        "8": "3 + 5 = 8 wäre y^3 · y^5. Hier steht (y^3)^5 → 3 · 5 = 15."
+      }
+    },
+    {
+      "id": "gb-07", "stufe": 1, "typ": "eingabe",
+      "frage": "10^4 · 10^2 = 10^n\nWie groß ist n?",
+      "antwort": "6",
+      "tipp": "10^4 = 10 000 und 10^2 = 100. Wie viele Nullen hat das Produkt?",
+      "schritte": ["10^4 · 10^2 = 10^{4+2} = 10^6", "Probe: 10 000 · 100 = 1 000 000 (6 Nullen) ✔"],
+      "fehler": "4 · 2 = 8 rechnen. Beim Malnehmen werden die Nullen (Exponenten) addiert.",
+      "fehlerJeAntwort": {
+        "8": "10 000 · 100 hat 4 + 2 = 6 Nullen, nicht 8."
+      }
+    },
+    {
+      "id": "gb-08", "stufe": 1, "typ": "auswahl",
+      "frage": "Vereinfache: x · x^4",
+      "optionen": ["x^5", "x^4", "2x^4", "x^6"],
+      "antwort": "x^5",
+      "tipp": "Ein x ohne Exponent hat den unsichtbaren Exponenten 1.",
+      "schritte": ["x = x^1", "x^1 · x^4 = x^{1+4}", "= x^5"],
+      "fehler": "Das einzelne x übersehen oder als 2x lesen. x hat den Exponenten 1.",
+      "fehlerJeAntwort": {
+        "x^4": "Das einzelne x zählt mit: x = x^1, also 1 + 4 = 5.",
+        "2x^4": "x · x^4 ist kein Addieren. 2x^4 wäre x^4 + x^4.",
+        "x^6": "Ein x ohne Exponent ist x^1 – nicht x^2. Also 1 + 4 = 5."
+      }
+    },
+    {
+      "id": "gb-09", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 2^5 · 2^{-2}.",
+      "antwort": "8",
+      "tipp": "Exponenten addieren – auch wenn einer negativ ist: 5 + (−2).",
+      "schritte": ["2^5 · 2^{-2} = 2^{5+(−2)}", "= 2^3", "= 8"],
+      "fehler": "Das Minus verlieren und 5 + 2 = 7 rechnen.",
+      "fehlerJeAntwort": {
+        "128": "128 = 2^7: Das Minus bei −2 ging verloren. 5 + (−2) = 3.",
+        "1/8": "5 + (−2) = +3, nicht −3."
+      }
+    },
+    {
+      "id": "gb-10", "stufe": 2, "typ": "eingabe",
+      "frage": "x^3 · x^{-5} = x^n\nWie groß ist n?",
+      "antwort": "-2",
+      "tipp": "3 + (−5) = ?",
+      "schritte": ["x^3 · x^{-5} = x^{3+(−5)}", "3 − 5 = −2", "= x^{-2} = 1/x^2"],
+      "fehler": "Beim Rechnen mit negativen Zahlen das Vorzeichen verlieren.",
+      "fehlerJeAntwort": {
+        "2": "3 + (−5) = −2, nicht +2.",
+        "8": "Das Minus bei −5 ging verloren.",
+        "-15": "Beim Malnehmen gleicher Basen werden die Exponenten addiert, nicht multipliziert."
+      }
+    },
+    {
+      "id": "gb-11", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 3^2 : 3^5. (Als Bruch)",
+      "antwort": ["1/27"],
+      "tipp": "2 − 5 ist negativ. Das Ergebnis ist also ein Bruch.",
+      "schritte": ["3^2 : 3^5 = 3^{2−5} = 3^{-3}", "3^{-3} = 1 / 3^3", "= 1/27", "Probe: 9 : 243 = 1/27 ✔"],
+      "fehler": "Die Exponenten in der falschen Reihenfolge abziehen (5 − 2 = 3 → 27).",
+      "fehlerJeAntwort": {
+        "27": "Es heißt 2 − 5 = −3, nicht 5 − 2. Also 3^{-3} = 1/27.",
+        "-27": "3^{-3} ist nicht −27, sondern der Kehrwert 1/27."
+      }
+    },
+    {
+      "id": "gb-12", "stufe": 2, "typ": "auswahl",
+      "frage": "Vereinfache: a^4 · a^2 · a",
+      "optionen": ["a^7", "a^6", "a^8", "3a^6"],
+      "antwort": "a^7",
+      "tipp": "Alle Exponenten addieren. Das letzte a hat den Exponenten 1.",
+      "schritte": ["a = a^1", "a^4 · a^2 · a^1 = a^{4+2+1}", "= a^7"],
+      "fehler": "Das einzelne a vergessen. Es zählt als a^1.",
+      "fehlerJeAntwort": {
+        "a^6": "Das einzelne a fehlt: 4 + 2 + 1 = 7.",
+        "a^8": "4 · 2 = 8 – hier wird aber addiert: 4 + 2 + 1 = 7.",
+        "3a^6": "Hier wird malgenommen, nicht addiert. Die Basis bleibt a, die Exponenten addieren sich."
+      }
+    },
+    {
+      "id": "gb-13", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne (2^3)^2 : 2^4.",
+      "antwort": "4",
+      "tipp": "Erst die Klammer: Exponenten malnehmen. Dann teilen: Exponenten abziehen.",
+      "schritte": ["(2^3)^2 = 2^{3·2} = 2^6", "2^6 : 2^4 = 2^{6−4} = 2^2", "= 4"],
+      "fehler": "In der Klammer addieren (2^5) statt malnehmen.",
+      "fehlerJeAntwort": {
+        "2": "Hast du (2^3)^2 = 2^5 gerechnet? Richtig ist 2^6, also 2^6 : 2^4 = 2^2 = 4."
+      }
+    },
+    {
+      "id": "gb-14", "stufe": 2, "typ": "auswahl",
+      "frage": "Welcher Ausdruck ist gleich x^{12}?",
+      "optionen": ["(x^3)^4", "x^3 · x^4", "x^6 · x^2", "(x^{10})^2"],
+      "antwort": "(x^3)^4",
+      "tipp": "Rechne bei jeder Option den Exponenten aus.",
+      "schritte": ["(x^3)^4 = x^{3·4} = x^{12} ✔", "x^3 · x^4 = x^7", "x^6 · x^2 = x^8", "(x^{10})^2 = x^{20}"],
+      "fehler": "Malnehmen (Exponenten addieren) und Potenzieren (Exponenten malnehmen) verwechseln.",
+      "fehlerJeAntwort": {
+        "x^3 · x^4": "Beim Malnehmen werden die Exponenten addiert: 3 + 4 = 7.",
+        "x^6 · x^2": "6 + 2 = 8, nicht 12.",
+        "(x^{10})^2": "10 · 2 = 20, nicht 12."
+      }
+    },
+    {
+      "id": "gb-15", "stufe": 2, "typ": "auswahl",
+      "frage": "Vereinfache: 2x^3 · 4x^2",
+      "optionen": ["8x^5", "6x^5", "8x^6", "6x^6"],
+      "antwort": "8x^5",
+      "tipp": "Zahlen mit Zahlen malnehmen, Potenzen mit Potenzen.",
+      "schritte": ["Sortieren: (2 · 4) · (x^3 · x^2)", "2 · 4 = 8", "x^3 · x^2 = x^5", "Ergebnis: 8x^5"],
+      "fehler": "Die Vorzahlen addieren (2 + 4 = 6) oder die Exponenten malnehmen.",
+      "fehlerJeAntwort": {
+        "6x^5": "Die Vorzahlen werden malgenommen: 2 · 4 = 8.",
+        "8x^6": "Bei x^3 · x^2 werden die Exponenten addiert: 3 + 2 = 5.",
+        "6x^6": "Vorzahlen: 2 · 4 = 8. Exponenten: 3 + 2 = 5."
+      }
+    },
+    {
+      "id": "gb-16", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne (−2)^3 · (−2)^2.",
+      "antwort": "-32",
+      "tipp": "Erst zusammenfassen zu (−2)^{…}. Ist der Exponent gerade oder ungerade?",
+      "schritte": ["(−2)^3 · (−2)^2 = (−2)^{3+2} = (−2)^5", "Ungerader Exponent → Ergebnis negativ", "(−2)^5 = −32", "Probe: (−8) · 4 = −32 ✔"],
+      "fehler": "Das Vorzeichen vergessen. Negative Basis mit ungeradem Exponenten ergibt eine negative Zahl.",
+      "fehlerJeAntwort": {
+        "32": "(−2)^5 hat einen ungeraden Exponenten → negativ: −32.",
+        "-64": "Das wäre (−2)^6. Hier: 3 + 2 = 5."
+      }
+    },
+    {
+      "id": "gb-17", "stufe": 3, "typ": "eingabe",
+      "frage": "(a^2)^3 · a^{-4} = a^n\nWie groß ist n?",
+      "antwort": "2",
+      "tipp": "Erst die Klammer (malnehmen), dann die Exponenten addieren.",
+      "schritte": ["(a^2)^3 = a^{2·3} = a^6", "a^6 · a^{-4} = a^{6+(−4)}", "= a^2 → n = 2"],
+      "fehler": "In der Klammer addieren (a^5) oder das Minus bei −4 vergessen.",
+      "fehlerJeAntwort": {
+        "1": "(a^2)^3 ist a^6, nicht a^5. Dann 6 − 4 = 2.",
+        "10": "Das Minus bei −4 ging verloren: 6 + (−4) = 2."
+      }
+    },
+    {
+      "id": "gb-18", "stufe": 3, "typ": "eingabe",
+      "frage": "(x^{-2})^3 = x^n\nWie groß ist n?",
+      "antwort": "-6",
+      "tipp": "Exponenten malnehmen: (−2) · 3.",
+      "schritte": ["(x^{-2})^3 = x^{(−2)·3}", "= x^{-6}", "Also n = −6"],
+      "fehler": "Das Minus verlieren oder addieren statt malnehmen.",
+      "fehlerJeAntwort": {
+        "6": "(−2) · 3 = −6. Das Minus bleibt.",
+        "1": "−2 + 3 = 1 wäre x^{-2} · x^3. Hier wird malgenommen."
+      }
+    },
+    {
+      "id": "gb-19", "stufe": 3, "typ": "eingabe",
+      "frage": "Löse: 2^x · 2^3 = 2^{10}\nx = ?",
+      "antwort": "7",
+      "tipp": "Links zusammenfassen: 2^{x+3}. Dann die Exponenten vergleichen.",
+      "schritte": ["2^x · 2^3 = 2^{x+3}", "2^{x+3} = 2^{10} → x + 3 = 10", "x = 7"],
+      "fehler": "10 : 3 rechnen, weil man an Malnehmen denkt. Gleichsetzen der Exponenten: x + 3 = 10.",
+      "fehlerJeAntwort": {
+        "13": "x + 3 = 10, also x = 10 − 3 = 7."
+      }
+    },
+    {
+      "id": "gb-20", "stufe": 3, "typ": "eingabe",
+      "frage": "Schreibe 4^3 · 2^4 als Potenz von 2.\n4^3 · 2^4 = 2^n, n = ?",
+      "antwort": "10",
+      "tipp": "4 = 2^2. Schreib 4^3 erst als Zweierpotenz.",
+      "schritte": ["4 = 2^2 → 4^3 = (2^2)^3 = 2^6", "2^6 · 2^4 = 2^{6+4} = 2^{10}", "Probe: 64 · 16 = 1024 = 2^{10} ✔"],
+      "fehler": "Einfach 3 + 4 = 7 rechnen, obwohl die Basen verschieden sind (4 und 2).",
+      "fehlerJeAntwort": {
+        "7": "Die Basen 4 und 2 sind verschieden. Erst 4^3 = 2^6 schreiben, dann 6 + 4 = 10."
+      }
+    },
+    {
+      "id": "gb-21", "stufe": 3, "typ": "eingabe",
+      "frage": "Berechne 9^2 : 3^3.",
+      "antwort": "3",
+      "tipp": "9 = 3^2. Dann haben beide die Basis 3.",
+      "schritte": ["9^2 = (3^2)^2 = 3^4", "3^4 : 3^3 = 3^{4−3} = 3^1", "= 3", "Probe: 81 : 27 = 3 ✔"],
+      "fehler": "Mit verschiedenen Basen direkt die Exponenten abziehen (9^{-1} oder 3^{-1}).",
+      "fehlerJeAntwort": {
+        "1/3": "2 − 3 darfst du nur rechnen, wenn die Basen gleich sind. Erst 9^2 = 3^4 schreiben.",
+        "1/9": "Die Basen 9 und 3 sind verschieden. Erst 9^2 = 3^4, dann 4 − 3 = 1."
+      }
+    },
+    {
+      "id": "gb-22", "stufe": 3, "typ": "eingabe",
+      "frage": "Schachbrett-Legende: Auf Feld 1 liegt 1 Reiskorn, auf jedem weiteren Feld doppelt so viele wie auf dem davor. Feld n hat also 2^{n−1} Körner.\nWie viele Körner liegen auf Feld 11?",
+      "antwort": "1024",
+      "tipp": "Setze n = 11 in 2^{n−1} ein.",
+      "schritte": ["Feld 1: 2^0 = 1, Feld 2: 2^1 = 2, Feld 3: 2^2 = 4 …", "Feld 11: 2^{11−1} = 2^{10}", "2^{10} = 1024"],
+      "fehler": "2^{11} rechnen und das „−1“ vergessen. Feld 1 hat 2^0, also ist der Exponent immer eins kleiner als die Feldnummer.",
+      "fehlerJeAntwort": {
+        "2048": "2048 = 2^{11}. Feld 11 hat aber 2^{10}, weil Feld 1 mit 2^0 = 1 beginnt.",
+        "22": "Verdoppeln heißt nicht + 2, sondern · 2 bei jedem Feld.",
+        "20": "Verdoppeln heißt · 2 bei jedem Feld – das wächst viel schneller."
+      }
+    },
+    {
+      "id": "gb-23", "stufe": 3, "typ": "eingabe",
+      "frage": "Schachbrett-Legende (Feld n hat 2^{n−1} Körner):\nWie viel-mal so viele Körner liegen auf Feld 30 wie auf Feld 20?",
+      "antwort": "1024",
+      "tipp": "Teile 2^{29} durch 2^{19}. Gleiche Basis → Exponenten abziehen.",
+      "schritte": ["Feld 30: 2^{29}, Feld 20: 2^{19}", "2^{29} : 2^{19} = 2^{29−19} = 2^{10}", "2^{10} = 1024"],
+      "fehler": "Denken, 10 Felder weiter sind 10-mal oder 20-mal so viele Körner. Es wird aber 10-mal verdoppelt: 2^{10}.",
+      "fehlerJeAntwort": {
+        "10": "Zehnmal verdoppeln ist 2^{10} = 1024 – nicht 10.",
+        "20": "Zehnmal verdoppeln ist 2^{10} = 1024 – nicht 2 · 10.",
+        "1,5": "Es geht nicht um 30 : 20, sondern um 2^{29} : 2^{19}."
+      }
+    },
+    {
+      "id": "gb-24", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne (4^2)^{-1}. (Als Bruch oder Dezimalzahl)",
+      "antwort": ["1/16", "0,0625"],
+      "tipp": "Exponenten malnehmen: 2 · (−1).",
+      "schritte": ["(4^2)^{-1} = 4^{2·(−1)} = 4^{-2}", "4^{-2} = 1/4^2", "= 1/16"],
+      "fehler": "Nur den äußeren Exponenten übernehmen (4^{-1}). Beide Exponenten werden malgenommen.",
+      "fehlerJeAntwort": {
+        "1/4": "Das wäre 4^{-1}. Richtig: 2 · (−1) = −2, also 4^{-2} = 1/16.",
+        "4": "4 = 4^1: Hast du 2 + (−1) gerechnet? Bei (a^m)^n wird malgenommen.",
+        "-16": "Der negative Exponent bedeutet Kehrwert, nicht Minus."
+      }
+    },
+    {
+      "id": "gb-25", "stufe": 2, "typ": "eingabe",
+      "frage": "Berechne 11^4 · 11^{-3}.",
+      "antwort": "11",
+      "tipp": "Exponenten addieren: 4 + (−3).",
+      "schritte": ["11^4 · 11^{-3} = 11^{4+(−3)}", "4 − 3 = 1", "= 11^1 = 11"],
+      "fehler": "4 + 3 rechnen und das Minus verlieren. 4 + (−3) ist 4 − 3.",
+      "fehlerJeAntwort": {
+        "19487171": "Das ist 11^7: Das Minus bei −3 ging verloren. Richtig: 4 + (−3) = 1.",
+        "1/11": "4 + (−3) = +1, nicht −1."
+      }
+    },
+    {
+      "id": "gb-26", "stufe": 2, "typ": "auswahl",
+      "frage": "Nur eine Vereinfachung ist richtig. Welche?",
+      "optionen": ["x^6 : x^3 = x^3", "a^3 · a^4 = a^{12}", "(b^2)^3 = b^5", "y^3 · y^{-3} = 0"],
+      "antwort": "x^6 : x^3 = x^3",
+      "tipp": "Malnehmen → addieren, Teilen → subtrahieren, Klammer hoch → malnehmen.",
+      "schritte": ["x^6 : x^3 = x^{6−3} = x^3 ✔", "a^3 · a^4 = a^7 (addieren)", "(b^2)^3 = b^6 (malnehmen)", "y^3 · y^{-3} = y^0 = 1, nicht 0"],
+      "fehler": "Die drei Regeln durcheinanderbringen.",
+      "fehlerJeAntwort": {
+        "a^3 · a^4 = a^{12}": "Beim Malnehmen werden die Exponenten addiert: a^7.",
+        "(b^2)^3 = b^5": "Bei der Klammer werden die Exponenten malgenommen: b^6.",
+        "y^3 · y^{-3} = 0": "3 + (−3) = 0, und y^0 = 1 – nicht 0."
+      }
+    },
+    {
+      "id": "gb-27", "stufe": 2, "typ": "eingabe",
+      "frage": "Fülle die Lücke: 2^? · 2^{-7} = 1",
+      "antwort": "7",
+      "tipp": "1 = 2^0. Welche Zahl plus (−7) ergibt 0?",
+      "schritte": ["1 = 2^0", "? + (−7) = 0", "? = 7"],
+      "fehler": "−7 eintragen. Dann wäre es 2^{-14}.",
+      "fehlerJeAntwort": {
+        "-7": "−7 + (−7) = −14. Damit 0 herauskommt, brauchst du +7.",
+        "0": "2^0 · 2^{-7} = 2^{-7}, nicht 1."
+      }
+    },
+    {
+      "id": "gb-28", "stufe": 3, "typ": "eingabe",
+      "frage": "a^{n+2} · a^{-n} = a^?\nWelcher Exponent kommt heraus?",
+      "antwort": "2",
+      "tipp": "Exponenten addieren: (n + 2) + (−n).",
+      "schritte": ["(n + 2) + (−n)", "= n + 2 − n", "= 2 → a^2"],
+      "fehler": "Mit Buchstaben im Exponenten aufgeben. Die Regel ist dieselbe wie mit Zahlen.",
+      "fehlerJeAntwort": {
+        "-2": "n + 2 − n = +2.",
+        "0": "Das n hebt sich weg, aber die + 2 bleibt."
+      }
+    },
+    {
+      "id": "gb-29", "stufe": 3, "typ": "eingabe",
+      "frage": "1 km = 10^5 cm.\n1 km² = 10^n cm². Wie groß ist n?",
+      "antwort": "10",
+      "tipp": "1 km² = 1 km · 1 km = 10^5 cm · 10^5 cm.",
+      "schritte": ["1 km² = (10^5 cm)^2", "= 10^{5·2} cm²", "= 10^{10} cm²"],
+      "fehler": "Bei Flächen nur einmal umrechnen. Fläche heißt: Länge mal Länge, also quadrieren.",
+      "fehlerJeAntwort": {
+        "5": "Das ist die Umrechnung für die Länge. Für die Fläche: (10^5)^2 = 10^{10}.",
+        "7": "(10^5)^2: Exponenten malnehmen, 5 · 2 = 10."
+      }
+    },
+    {
+      "id": "gb-30", "stufe": 3, "typ": "eingabe",
+      "frage": "Schachbrett-Legende (Feld n hat 2^{n−1} Körner):\nAuf welchem Feld liegen zum ersten Mal mindestens 1 Milliarde Körner?\nTipp-Hilfe: 2^{10} ≈ 1000.",
+      "antwort": "31",
+      "tipp": "1 Milliarde = 1000 · 1000 · 1000 ≈ 2^{10} · 2^{10} · 2^{10}.",
+      "schritte": ["2^{10} = 1024 ≈ 1000", "2^{30} = (2^{10})^3 ≈ 1000^3 = 1 Milliarde", "Genau: 2^{30} = 1 073 741 824 ≥ 1 Milliarde, 2^{29} ≈ 537 Mio. ist zu wenig", "2^{30} liegt auf Feld 30 + 1 = 31"],
+      "fehler": "Feld 30 antworten. Feld n hat 2^{n−1} – für 2^{30} also Feld 31.",
+      "fehlerJeAntwort": {
+        "30": "Auf Feld 30 liegen 2^{29} ≈ 537 Millionen. 2^{30} liegt auf Feld 31.",
+        "1000": "So viele Felder hat ein Schachbrett nicht – es sind 64."
+      }
+    }
+  ]
+}

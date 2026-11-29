@@ -10,7 +10,8 @@ Eine Quiz-App zum Lernen – läuft im Browser auf iPhone, iPad und PC und läss
 
 - **Kein Login, keine Datenbank, keine Analytics, keine Werbung, keine externen Schriften oder Dienste.**
 - Der **Vorname** wird beim ersten Start abgefragt (freiwillig) und steht nirgends im Code – nur auf dem Gerät.
-- Punkte, Highscores und Fortschritt liegen nur im **localStorage des Browsers** auf dem jeweiligen Gerät (Schlüssel `lernapp-spielstand-v1`). Sie werden nie gesendet.
+- Das **Datum der nächsten Mathe-Arbeit** wird genauso nur auf dem Gerät gespeichert.
+- Punkte, Highscores, Tagesziele, Themen-Stand und Fortschritt liegen nur im **localStorage des Browsers** auf dem jeweiligen Gerät (Schlüssel `lernapp-spielstand-v1`). Sie werden nie gesendet.
 - Die App lädt ausschließlich ihre eigenen Dateien (HTML, CSS, JS, Icons, Fragen-JSON). Das wird doppelt abgesichert:
   1. Eine **Content-Security-Policy** in `index.html` verbietet dem Browser jede Verbindung zu fremden Servern.
   2. `app.js` lädt Fragen-Dateien nur aus dem eigenen App-Ordner – eine Internet-Adresse in `faecher.json` wird abgelehnt.
@@ -214,3 +215,14 @@ Jetzt startet die Lern-App wie eine normale App im Vollbild – und funktioniert
 Eine Runde hat 10 Fragen. Der **Highscore** pro Thema ist die beste Punktzahl einer vollständigen Runde. **Gemeistert** zählt, wie viele verschiedene Fragen eines Themas schon mindestens einmal richtig beantwortet wurden.
 
 Die Werte kannst du ganz oben in `app.js` ändern (z. B. `FRAGEN_PRO_RUNDE`, oder `TIPP_FAKTOR = 1`, damit Tipps nichts kosten).
+
+---
+
+## 📅 Lernplan bis zur Klassenarbeit
+
+- **Datum der Arbeit:** wird beim ersten Start gefragt und lässt sich über das ⚙️-Zahnrad ändern. Es steht nur auf dem Gerät, nie im Code.
+- **Countdown:** „Noch X Tage bis zur Mathe-Arbeit“. Am Tag selbst kommt ein Mutmacher, danach kann man das nächste Datum eintragen.
+- **Tagesziel:** 10 Aufgaben pro Tag (`TAGESZIEL`). Jede beantwortete Frage zählt, egal in welchem Modus. Ist das Ziel erreicht, gibt es Konfetti; alles danach zählt als Bonus.
+- **Serie:** wie viele Tage am Stück das Tagesziel geschafft wurde.
+- **Themen-Stand:** aus den letzten 20 Antworten pro Thema: ✅ *sitzt* (über 80 %), 🟡 *fast* (50–80 %), 🔴 *noch üben* (unter 50 %). Unter 5 Antworten steht dort ✨ *neu*.
+- **Tagesmission:** 10 Aufgaben, davon ca. 60 % (`ANTEIL_UEBEN`) aus „noch üben“- und „fast“-Themen. Wer noch übt, bekommt eher leichte Fragen, wer schon fast sicher ist, eher schwere.

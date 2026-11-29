@@ -1,0 +1,373 @@
+{
+  "thema": "Funktionstypen erkennen",
+  "fragen": [
+    {
+      "id": "ft-01", "stufe": 1, "typ": "auswahl",
+      "frage": "Welcher Funktionstyp ist f(x) = 2^x?",
+      "optionen": ["Exponentialfunktion", "Potenzfunktion", "lineare Funktion", "quadratische Funktion"],
+      "antwort": "Exponentialfunktion",
+      "tipp": "Wo steht das x – in der Basis oder im Exponenten?",
+      "schritte": ["Das x steht im Exponenten", "Variable im Exponenten → Exponentialfunktion", "Zum Vergleich: x^2 hat das x in der Basis → Potenzfunktion"],
+      "fehler": "2^x und x^2 verwechseln. Entscheidend ist, wo das x steht.",
+      "fehlerJeAntwort": {
+        "Potenzfunktion": "Bei einer Potenzfunktion steht x in der Basis (x^n). Hier steht x oben.",
+        "quadratische Funktion": "Quadratisch wäre x^2. Hier ist die 2 die Basis und x der Exponent.",
+        "lineare Funktion": "Linear wäre mx + b – eine Gerade."
+      }
+    },
+    {
+      "id": "ft-02", "stufe": 1, "typ": "auswahl",
+      "frage": "Welcher Funktionstyp ist f(x) = x^3?",
+      "optionen": ["Potenzfunktion", "Exponentialfunktion", "lineare Funktion", "quadratische Funktion"],
+      "antwort": "Potenzfunktion",
+      "tipp": "Das x steht in der Basis, der Exponent ist eine feste Zahl.",
+      "schritte": ["x steht unten (Basis), 3 ist fest", "f(x) = x^n → Potenzfunktion (hier n = 3)"],
+      "fehler": "Jede Funktion mit einer Hochzahl für eine Exponentialfunktion halten.",
+      "fehlerJeAntwort": {
+        "Exponentialfunktion": "Bei einer Exponentialfunktion steht x im Exponenten, z. B. 3^x.",
+        "quadratische Funktion": "Quadratisch hat den höchsten Exponenten 2. Hier ist er 3.",
+        "lineare Funktion": "Linear hat den Exponenten 1."
+      }
+    },
+    {
+      "id": "ft-03", "stufe": 1, "typ": "auswahl",
+      "frage": "Welcher Funktionstyp ist f(x) = 3x − 1?",
+      "optionen": ["lineare Funktion", "quadratische Funktion", "Exponentialfunktion", "Potenzfunktion mit n = 3"],
+      "antwort": "lineare Funktion",
+      "tipp": "Form f(x) = mx + b?",
+      "schritte": ["f(x) = 3x − 1 hat die Form mx + b", "m = 3 (Steigung), b = −1", "→ lineare Funktion, der Graph ist eine Gerade"],
+      "fehler": "Die 3 vor dem x für einen Exponenten halten.",
+      "fehlerJeAntwort": {
+        "Potenzfunktion mit n = 3": "Die 3 ist eine Vorzahl (Steigung), kein Exponent.",
+        "quadratische Funktion": "Es kommt kein x^2 vor.",
+        "Exponentialfunktion": "x steht nicht im Exponenten."
+      }
+    },
+    {
+      "id": "ft-04", "stufe": 1, "typ": "auswahl",
+      "frage": "Welcher Funktionstyp ist f(x) = x^2 − 4x?",
+      "optionen": ["quadratische Funktion", "lineare Funktion", "Exponentialfunktion", "keine Funktion"],
+      "antwort": "quadratische Funktion",
+      "tipp": "Was ist der höchste Exponent von x?",
+      "schritte": ["Höchster Exponent ist 2", "→ quadratische Funktion, der Graph ist eine Parabel"],
+      "fehler": "Wegen des −4x an eine lineare Funktion denken. Der höchste Exponent entscheidet.",
+      "fehlerJeAntwort": {
+        "lineare Funktion": "Das x^2 macht sie quadratisch – auch wenn ein −4x dabei ist.",
+        "Exponentialfunktion": "x steht nicht im Exponenten."
+      }
+    },
+    {
+      "id": "ft-05", "stufe": 1, "typ": "auswahl",
+      "frage": "Was ist das Besondere an f(x) = 0,5^x?",
+      "optionen": ["Sie fällt", "Sie steigt", "Sie ist konstant", "Sie hat eine Nullstelle"],
+      "antwort": "Sie fällt",
+      "tipp": "Rechne f(0), f(1), f(2) aus.",
+      "schritte": ["f(0) = 1, f(1) = 0,5, f(2) = 0,25", "Die Werte werden kleiner → fallend", "Regel: Basis zwischen 0 und 1 → Exponentialfunktion fällt"],
+      "fehler": "Glauben, Exponentialfunktionen steigen immer. Bei einer Basis unter 1 fallen sie.",
+      "fehlerJeAntwort": {
+        "Sie steigt": "0,5 · 0,5 = 0,25 – die Werte werden kleiner. Basis < 1 → fallend.",
+        "Sie hat eine Nullstelle": "0,5^x wird zwar sehr klein, aber nie 0."
+      }
+    },
+    {
+      "id": "ft-06", "stufe": 1, "typ": "eingabe",
+      "frage": "f(x) = 2^x schneidet die y-Achse im Punkt (0|?). Welcher y-Wert?",
+      "antwort": "1",
+      "tipp": "Setze x = 0 ein.",
+      "schritte": ["f(0) = 2^0", "= 1", "Jede Funktion b^x geht durch (0|1)."],
+      "fehler": "2^0 = 0 oder 2^0 = 2 rechnen.",
+      "fehlerJeAntwort": {
+        "0": "2^0 = 1, nicht 0.",
+        "2": "2 ist 2^1. Bei x = 0: 2^0 = 1."
+      }
+    },
+    {
+      "id": "ft-07", "stufe": 1, "typ": "auswahl",
+      "frage": "Welcher Funktionstyp ist f(x) = 1/x = x^{-1}?",
+      "optionen": ["Potenzfunktion (Hyperbel)", "Exponentialfunktion", "lineare Funktion", "quadratische Funktion"],
+      "antwort": "Potenzfunktion (Hyperbel)",
+      "tipp": "x steht in der Basis, der Exponent −1 ist fest.",
+      "schritte": ["f(x) = x^{-1}: x in der Basis, fester Exponent", "→ Potenzfunktion mit negativem Exponenten", "Ihr Graph heißt Hyperbel."],
+      "fehler": "Bei negativen Exponenten an eine andere Funktionsart denken. Es bleibt eine Potenzfunktion.",
+      "fehlerJeAntwort": {
+        "Exponentialfunktion": "x steht in der Basis, nicht im Exponenten.",
+        "lineare Funktion": "1/x ist keine Gerade – der Graph hat zwei getrennte Äste.",
+        "quadratische Funktion": "Der Exponent ist −1, nicht 2."
+      }
+    },
+    {
+      "id": "ft-08", "stufe": 2, "typ": "auswahl",
+      "frage": "Welche Asymptote hat f(x) = 2^x + 3?",
+      "optionen": ["y = 3", "y = 0", "x = 3", "y = 2"],
+      "antwort": "y = 3",
+      "tipp": "2^x kommt für sehr kleine x der 0 beliebig nah. Was bleibt dann übrig?",
+      "schritte": ["Für x → −∞ geht 2^x → 0", "Dann bleibt f(x) → 0 + 3 = 3", "Waagerechte Asymptote: y = 3"],
+      "fehler": "y = 0 nehmen, weil das bei 2^x gilt. Das + 3 verschiebt die Asymptote nach oben.",
+      "fehlerJeAntwort": {
+        "y = 0": "Bei 2^x wäre es y = 0. Das + 3 verschiebt alles um 3 nach oben.",
+        "x = 3": "Die Asymptote ist waagerecht, also y = …",
+        "y = 2": "Die 2 ist die Basis. Die Verschiebung kommt von + 3."
+      }
+    },
+    {
+      "id": "ft-09", "stufe": 2, "typ": "auswahl",
+      "frage": "Welche Symmetrie hat der Graph von f(x) = x^4?",
+      "optionen": ["achsensymmetrisch zur y-Achse", "punktsymmetrisch zum Ursprung", "keine Symmetrie", "symmetrisch zur x-Achse"],
+      "antwort": "achsensymmetrisch zur y-Achse",
+      "tipp": "Vergleiche f(2) und f(−2).",
+      "schritte": ["f(2) = 16, f(−2) = 16", "f(−x) = f(x) → achsensymmetrisch zur y-Achse", "Regel: gerader Exponent → achsensymmetrisch"],
+      "fehler": "Gerade und ungerade Exponenten verwechseln.",
+      "fehlerJeAntwort": {
+        "punktsymmetrisch zum Ursprung": "Punktsymmetrisch sind ungerade Exponenten wie x^3. Bei x^4 gilt f(−2) = f(2).",
+        "symmetrisch zur x-Achse": "Ein Funktionsgraph kann nicht zur x-Achse symmetrisch sein (sonst hätte ein x zwei y-Werte).",
+        "keine Symmetrie": "f(−2) = f(2) = 16 – das ist Symmetrie zur y-Achse."
+      }
+    },
+    {
+      "id": "ft-10", "stufe": 2, "typ": "auswahl",
+      "frage": "Welche Symmetrie hat der Graph von f(x) = x^3?",
+      "optionen": ["punktsymmetrisch zum Ursprung", "achsensymmetrisch zur y-Achse", "keine Symmetrie", "symmetrisch zur x-Achse"],
+      "antwort": "punktsymmetrisch zum Ursprung",
+      "tipp": "Vergleiche f(2) und f(−2).",
+      "schritte": ["f(2) = 8, f(−2) = −8", "f(−x) = −f(x) → punktsymmetrisch zum Ursprung", "Regel: ungerader Exponent → punktsymmetrisch"],
+      "fehler": "Gerade und ungerade Exponenten verwechseln.",
+      "fehlerJeAntwort": {
+        "achsensymmetrisch zur y-Achse": "f(−2) = −8, f(2) = 8. Die Werte haben unterschiedliche Vorzeichen → punktsymmetrisch.",
+        "keine Symmetrie": "f(−x) = −f(x) – das ist Punktsymmetrie.",
+        "symmetrisch zur x-Achse": "Das ist bei Funktionsgraphen nicht möglich."
+      }
+    },
+    {
+      "id": "ft-11", "stufe": 2, "typ": "auswahl",
+      "frage": "Was ist der Definitionsbereich von f(x) = 1/x?",
+      "optionen": ["alle reellen Zahlen außer 0", "alle reellen Zahlen", "nur positive Zahlen", "nur x = 1"],
+      "antwort": "alle reellen Zahlen außer 0",
+      "tipp": "Durch welche Zahl darf man nicht teilen?",
+      "schritte": ["Durch 0 darf man nicht teilen", "Jede andere Zahl ist erlaubt, auch negative", "D = ℝ \\ {0}"],
+      "fehler": "Negative x-Werte ausschließen. 1/(−2) = −0,5 ist erlaubt.",
+      "fehlerJeAntwort": {
+        "alle reellen Zahlen": "x = 0 geht nicht: 1/0 ist nicht definiert.",
+        "nur positive Zahlen": "Auch negative Zahlen gehen: 1/(−2) = −0,5.",
+        "nur x = 1": "Jede Zahl außer 0 darf eingesetzt werden."
+      }
+    },
+    {
+      "id": "ft-12", "stufe": 2, "typ": "auswahl",
+      "frage": "Was ist der Wertebereich von f(x) = 2^x?",
+      "optionen": ["alle y > 0", "alle y ≥ 0", "alle reellen Zahlen", "alle y ≥ 1"],
+      "antwort": "alle y > 0",
+      "tipp": "Kann 2^x negativ werden? Kann es genau 0 werden?",
+      "schritte": ["2^x ist immer positiv", "Für x → −∞ kommt 2^x der 0 nah, erreicht sie aber nie", "W = {y | y > 0}"],
+      "fehler": "Die 0 dazunehmen. 2^x wird nie genau 0.",
+      "fehlerJeAntwort": {
+        "alle y ≥ 0": "Die 0 wird nie erreicht – es gibt kein x mit 2^x = 0.",
+        "alle reellen Zahlen": "2^x ist nie negativ.",
+        "alle y ≥ 1": "Für negative x ist 2^x kleiner als 1, z. B. 2^{-1} = 0,5."
+      }
+    },
+    {
+      "id": "ft-13", "stufe": 2, "typ": "auswahl",
+      "frage": "Was ist der Wertebereich von f(x) = x^2?",
+      "optionen": ["alle y ≥ 0", "alle y > 0", "alle reellen Zahlen", "alle y ≤ 0"],
+      "antwort": "alle y ≥ 0",
+      "tipp": "Ein Quadrat ist nie negativ. Kann es 0 werden?",
+      "schritte": ["x^2 ≥ 0 für alle x", "Bei x = 0 ist f(0) = 0 → die 0 gehört dazu", "W = {y | y ≥ 0}"],
+      "fehler": "Die 0 vergessen. Der Scheitel (0|0) liegt auf der x-Achse.",
+      "fehlerJeAntwort": {
+        "alle y > 0": "f(0) = 0, also gehört y = 0 dazu.",
+        "alle reellen Zahlen": "Ein Quadrat ist nie negativ.",
+        "alle y ≤ 0": "Die Parabel x^2 ist nach oben geöffnet."
+      }
+    },
+    {
+      "id": "ft-14", "stufe": 2, "typ": "auswahl",
+      "frage": "Welche Funktion wird für große x (z. B. x = 20) am größten?",
+      "optionen": ["2^x", "x^3", "x^2", "100x"],
+      "antwort": "2^x",
+      "tipp": "Setze x = 20 ein und vergleiche.",
+      "schritte": ["2^{20} = 1 048 576", "20^3 = 8000", "20^2 = 400", "100 · 20 = 2000", "Exponentialfunktionen überholen langfristig jede Potenzfunktion."],
+      "fehler": "Für kleine x testen und daraus auf große x schließen. Bei x = 5 liegt x^3 noch vorn, bei x = 20 längst nicht mehr.",
+      "fehlerJeAntwort": {
+        "x^3": "20^3 = 8000, aber 2^{20} ist über eine Million.",
+        "x^2": "20^2 = 400 – viel kleiner als 2^{20}.",
+        "100x": "100 · 20 = 2000 – viel kleiner als 2^{20}."
+      }
+    },
+    {
+      "id": "ft-15", "stufe": 2, "typ": "auswahl",
+      "frage": "Hat f(x) = 3^x eine Nullstelle?",
+      "optionen": ["nein, nie", "ja, bei x = 0", "ja, bei x = −1", "ja, bei x = −3"],
+      "antwort": "nein, nie",
+      "tipp": "Wie groß ist 3^x bei x = 0 und bei x = −1?",
+      "schritte": ["3^0 = 1, 3^{-1} = 1/3, 3^{-3} = 1/27", "Die Werte werden kleiner, bleiben aber positiv", "3^x ist nie 0 → keine Nullstelle"],
+      "fehler": "Glauben, bei x = 0 ist der Wert 0. Dort ist er 1.",
+      "fehlerJeAntwort": {
+        "ja, bei x = 0": "3^0 = 1, nicht 0.",
+        "ja, bei x = −1": "3^{-1} = 1/3 – positiv.",
+        "ja, bei x = −3": "3^{-3} = 1/27 – positiv, wenn auch klein."
+      }
+    },
+    {
+      "id": "ft-16", "stufe": 3, "typ": "eingabe",
+      "frage": "Bestimme die Nullstelle von f(x) = −2 · 3^x + 18.\nx = ?",
+      "antwort": "2",
+      "tipp": "f(x) = 0 setzen, nach 3^x auflösen, dann überlegen: 3 hoch wie viel?",
+      "schritte": ["−2 · 3^x + 18 = 0", "−2 · 3^x = −18", "3^x = 9", "9 = 3^2 → x = 2"],
+      "fehler": "Durch −2 teilen und das Vorzeichen verlieren (→ 3^x = −9).",
+      "fehlerJeAntwort": {
+        "3": "3^3 = 27. Gesucht ist 3^x = 9, also x = 2.",
+        "9": "9 ist der Wert von 3^x. Gesucht ist der Exponent: 3^2 = 9 → x = 2."
+      }
+    },
+    {
+      "id": "ft-17", "stufe": 3, "typ": "eingabe",
+      "frage": "Löse 3x^4 = 48. Wie heißt die positive Lösung?",
+      "antwort": "2",
+      "tipp": "Erst durch 3 teilen, dann die vierte Wurzel ziehen.",
+      "schritte": ["3x^4 = 48 | : 3", "x^4 = 16", "x = ±2, denn 2^4 = 16", "Positive Lösung: 2"],
+      "fehler": "x^4 = 16 mit x = 4 lösen. Aber 4^4 = 256.",
+      "fehlerJeAntwort": {
+        "4": "4^4 = 256. Gesucht: x^4 = 16 → x = 2.",
+        "16": "16 ist x^4. Jetzt noch die vierte Wurzel ziehen: 2.",
+        "-2": "−2 ist auch eine Lösung, aber gefragt war die positive."
+      }
+    },
+    {
+      "id": "ft-18", "stufe": 3, "typ": "auswahl",
+      "frage": "Welche Aussage über f(x) = x^{-2} stimmt?",
+      "optionen": ["Der Graph liegt ganz oberhalb der x-Achse", "Der Graph geht durch (0|0)", "Der Graph ist punktsymmetrisch zum Ursprung", "f(2) = −4"],
+      "antwort": "Der Graph liegt ganz oberhalb der x-Achse",
+      "tipp": "x^{-2} = 1/x^2. Kann x^2 negativ sein? Was ist bei x = 0?",
+      "schritte": ["f(x) = 1/x^2", "x^2 > 0 für x ≠ 0 → f(x) > 0", "x = 0 ist verboten (Teilen durch 0)", "Gerader Exponent → achsensymmetrisch, nicht punktsymmetrisch", "f(2) = 1/4"],
+      "fehler": "Den negativen Exponenten als negative Funktionswerte lesen.",
+      "fehlerJeAntwort": {
+        "Der Graph geht durch (0|0)": "Bei x = 0 müsste man durch 0 teilen – f(0) gibt es nicht.",
+        "Der Graph ist punktsymmetrisch zum Ursprung": "Der Exponent −2 ist gerade → achsensymmetrisch zur y-Achse.",
+        "f(2) = −4": "f(2) = 2^{-2} = 1/4. Ein negativer Exponent macht nichts negativ."
+      }
+    },
+    {
+      "id": "ft-19", "stufe": 3, "typ": "eingabe",
+      "frage": "Eine Exponentialfunktion startet bei f(0) = 5 und verdoppelt sich pro Schritt: f(x) = 5 · 2^x.\nBerechne f(3).",
+      "antwort": "40",
+      "tipp": "Erst 2^3, dann mal 5.",
+      "schritte": ["f(3) = 5 · 2^3", "2^3 = 8", "5 · 8 = 40"],
+      "fehler": "Erst 5 · 2 = 10 rechnen und dann 10^3. Potenzen werden vor dem Malnehmen berechnet.",
+      "fehlerJeAntwort": {
+        "1000": "Punkt vor Strich, aber Potenz vor Punkt: erst 2^3 = 8, dann 5 · 8.",
+        "30": "2^3 = 8, nicht 2 · 3 = 6.",
+        "11": "Verdoppeln heißt malnehmen, nicht addieren."
+      }
+    },
+    {
+      "id": "ft-20", "stufe": 3, "typ": "auswahl",
+      "frage": "Bakterien verdoppeln sich jede Stunde. Welcher Funktionstyp beschreibt ihre Anzahl?",
+      "optionen": ["Exponentialfunktion", "lineare Funktion", "quadratische Funktion", "Potenzfunktion x^2"],
+      "antwort": "Exponentialfunktion",
+      "tipp": "Wird pro Stunde immer gleich viel addiert oder immer mit demselben Faktor malgenommen?",
+      "schritte": ["Pro Stunde · 2 → gleicher Faktor", "Gleicher Faktor pro Schritt → Exponentialfunktion", "z. B. N(t) = N_0 · 2^t"],
+      "fehler": "Wachstum mit festem Faktor und mit festem Summanden verwechseln.",
+      "fehlerJeAntwort": {
+        "lineare Funktion": "Linear wäre: jede Stunde kommt gleich viel dazu. Hier wird verdoppelt.",
+        "quadratische Funktion": "Quadratisch wächst nicht mit festem Faktor pro Schritt.",
+        "Potenzfunktion x^2": "Bei x^2 steht x in der Basis. Verdoppeln führt zu 2^t – x im Exponenten."
+      }
+    },
+    {
+      "id": "ft-21", "stufe": 3, "typ": "eingabe",
+      "frage": "Welche Amplitude hat f(x) = 3 · sin(x)? (Nur falls ihr Sinus schon hattet.)",
+      "antwort": "3",
+      "tipp": "Die Zahl vor dem sin streckt den Graphen nach oben und unten.",
+      "schritte": ["sin(x) schwankt zwischen −1 und 1", "3 · sin(x) schwankt zwischen −3 und 3", "Amplitude = 3"],
+      "fehler": "Die Amplitude als Abstand von ganz unten bis ganz oben (6) angeben. Sie ist der Abstand von der Mittellinie.",
+      "fehlerJeAntwort": {
+        "6": "6 ist der Abstand von −3 bis 3. Die Amplitude zählt nur von der Mitte aus: 3.",
+        "1": "1 ist die Amplitude von sin(x). Die 3 streckt sie auf 3."
+      }
+    },
+    {
+      "id": "ft-22", "stufe": 3, "typ": "auswahl",
+      "frage": "Welche Periode hat f(α) = sin(2α)? (Nur falls ihr Sinus schon hattet.)",
+      "optionen": ["180°", "360°", "720°", "2°"],
+      "antwort": "180°",
+      "tipp": "sin(α) wiederholt sich alle 360°. Die 2 vor dem α macht die Schwingung doppelt so schnell.",
+      "schritte": ["Periode von sin(α): 360°", "sin(b · α) hat die Periode 360° : b", "360° : 2 = 180°"],
+      "fehler": "Die Periode verdoppeln statt halbieren. Eine schnellere Schwingung hat eine kürzere Periode.",
+      "fehlerJeAntwort": {
+        "360°": "360° ist die Periode von sin(α). Die 2 vor dem α halbiert sie.",
+        "720°": "Die 2 macht die Schwingung schneller, die Periode wird kürzer: 360° : 2 = 180°.",
+        "2°": "Die 2 ist der Faktor, nicht die Periode: 360° : 2 = 180°."
+      }
+    },
+    {
+      "id": "ft-23", "stufe": 2, "typ": "auswahl",
+      "frage": "f(x) = 3 · 0,5^x. Welche Aussage stimmt?",
+      "optionen": ["fallend, schneidet die y-Achse bei (0|3)", "steigend, schneidet die y-Achse bei (0|3)", "fallend, schneidet die y-Achse bei (0|0,5)", "steigend, schneidet die y-Achse bei (0|1)"],
+      "antwort": "fallend, schneidet die y-Achse bei (0|3)",
+      "tipp": "Bei f(x) = a · q^x: a ist der y-Achsenabschnitt, q entscheidet über steigend/fallend.",
+      "schritte": ["f(0) = 3 · 0,5^0 = 3 · 1 = 3 → (0|3)", "q = 0,5 liegt zwischen 0 und 1 → fallend", "(a ist positiv, also kein Umdrehen)"],
+      "fehler": "Den y-Achsenabschnitt immer bei 1 vermuten. Das gilt nur, wenn vorne keine Zahl steht.",
+      "fehlerJeAntwort": {
+        "steigend, schneidet die y-Achse bei (0|3)": "q = 0,5 < 1 → die Werte halbieren sich, der Graph fällt.",
+        "fallend, schneidet die y-Achse bei (0|0,5)": "f(0) = 3 · 0,5^0 = 3 · 1 = 3.",
+        "steigend, schneidet die y-Achse bei (0|1)": "Bei a · q^x ist f(0) = a = 3, und q < 1 heißt fallend."
+      }
+    },
+    {
+      "id": "ft-24", "stufe": 3, "typ": "auswahl",
+      "frage": "f(x) = −3^x. Welche Aussage stimmt?",
+      "optionen": ["fallend, schneidet die y-Achse bei (0|−1)", "steigend, schneidet die y-Achse bei (0|1)", "fallend, schneidet die y-Achse bei (0|−3)", "steigend, schneidet die y-Achse bei (0|−1)"],
+      "antwort": "fallend, schneidet die y-Achse bei (0|−1)",
+      "tipp": "−3^x = −1 · 3^x. Das Minus spiegelt den Graphen von 3^x an der x-Achse.",
+      "schritte": ["f(0) = −3^0 = −1 → (0|−1)", "3^x steigt; das Minus spiegelt ihn nach unten", "Gespiegelt wird aus steigend fallend"],
+      "fehler": "Das Minus zur Basis zählen. Ohne Klammer gehört es vor die ganze Potenz.",
+      "fehlerJeAntwort": {
+        "steigend, schneidet die y-Achse bei (0|1)": "Das wäre 3^x ohne Minus.",
+        "fallend, schneidet die y-Achse bei (0|−3)": "f(0) = −3^0 = −1, denn 3^0 = 1.",
+        "steigend, schneidet die y-Achse bei (0|−1)": "Wird der steigende Graph 3^x an der x-Achse gespiegelt, fällt er."
+      }
+    },
+    {
+      "id": "ft-25", "stufe": 3, "typ": "auswahl",
+      "frage": "Hat f(x) = 3 · x^{-4} + 6 eine Nullstelle?",
+      "optionen": ["nein, keine", "ja, bei x = 0", "ja, bei x = −2", "ja, zwei Nullstellen"],
+      "antwort": "nein, keine",
+      "tipp": "x^{-4} = 1/x^4. Kann das negativ werden?",
+      "schritte": ["3 · x^{-4} = 3/x^4 ist immer positiv (x ≠ 0)", "3/x^4 + 6 ist also immer größer als 6", "→ f(x) wird nie 0, keine Nullstelle"],
+      "fehler": "Mit negativen x eine negative Zahl erwarten. Bei geradem Exponenten wird alles positiv.",
+      "fehlerJeAntwort": {
+        "ja, bei x = 0": "x = 0 ist gar nicht erlaubt: 1/0^4 gibt es nicht.",
+        "ja, bei x = −2": "f(−2) = 3/16 + 6 > 0. Der Exponent −4 ist gerade, (−2)^4 = 16 ist positiv.",
+        "ja, zwei Nullstellen": "3/x^4 ist immer positiv, plus 6 bleibt es über 6."
+      }
+    },
+    {
+      "id": "ft-26", "stufe": 1, "typ": "auswahl",
+      "frage": "Ein Schwimmbecken wird gleichmäßig gefüllt: jede Minute kommen 200 Liter dazu. Welcher Funktionstyp passt?",
+      "optionen": ["lineare Funktion", "Exponentialfunktion", "quadratische Funktion", "Sinusfunktion"],
+      "antwort": "lineare Funktion",
+      "tipp": "Kommt jede Minute gleich viel dazu oder wird malgenommen?",
+      "schritte": ["Pro Minute + 200 Liter → immer derselbe Summand", "Gleicher Summand pro Schritt → lineare Funktion", "V(t) = 200 · t (+ Startmenge)"],
+      "fehler": "„Wachstum“ automatisch mit Exponentialfunktion verbinden. Gleich viel dazu = linear.",
+      "fehlerJeAntwort": {
+        "Exponentialfunktion": "Exponentiell wäre: jede Minute mal einen festen Faktor. Hier kommt immer gleich viel dazu.",
+        "quadratische Funktion": "Quadratisch würde der Zufluss immer schneller werden.",
+        "Sinusfunktion": "Sinus beschreibt etwas, das sich wiederholt, wie ein Riesenrad."
+      }
+    },
+    {
+      "id": "ft-27", "stufe": 2, "typ": "auswahl",
+      "frage": "Mit welcher Funktion beschreibt man die Höhe einer Gondel im Riesenrad über die Zeit?",
+      "optionen": ["Sinusfunktion", "lineare Funktion", "Exponentialfunktion", "Potenzfunktion"],
+      "antwort": "Sinusfunktion",
+      "tipp": "Was passiert mit der Höhe nach einer vollen Runde?",
+      "schritte": ["Die Gondel fährt hoch, runter, hoch, runter …", "Der Verlauf wiederholt sich nach jeder Runde", "Sich wiederholende Vorgänge → Sinusfunktion"],
+      "fehler": "Nur an „hoch“ denken. Entscheidend ist, dass sich alles wiederholt.",
+      "fehlerJeAntwort": {
+        "lineare Funktion": "Linear ginge es immer gleichmäßig nach oben – die Gondel kommt aber wieder runter.",
+        "Exponentialfunktion": "Exponentiell würde die Höhe immer schneller wachsen.",
+        "Potenzfunktion": "Eine Potenzfunktion wiederholt sich nicht."
+      }
+    }
+  ]
+}
